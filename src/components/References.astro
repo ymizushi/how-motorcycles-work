@@ -2,6 +2,8 @@
 /**
  * 参考文献の一覧（記事の末尾に置く）。番号は配列の順番で、本文の <Cite n={…} /> と対応する。
  */
+import { editUrl, issueUrl, REPO } from '../data/repo';
+
 type Ref =
   | string
   | {
@@ -16,8 +18,12 @@ type Ref =
 
 interface Props {
   items: Ref[];
+  /** このページのソースファイル（リポジトリ内のパス）。編集リンクに使う */
+  source?: string;
+  /** Issue のタイトルに入れるページ名 */
+  pageTitle?: string;
 }
-const { items } = Astro.props;
+const { items, source, pageTitle } = Astro.props;
 
 const KIND: Record<string, string> = {
   book: '書籍',
@@ -71,6 +77,32 @@ const KIND: Record<string, string> = {
           </li>
         ))}
       </ol>
+      <aside class="card mt-6 p-4 text-sm">
+        <p class="tag">誤りを見つけたら</p>
+        <p class="mt-1">
+          このサイトのソースは GitHub で公開しています。間違っている文献・数値・説明に気づいたら、
+          GitHub で Pull Request を出してもらえるとうれしいです。PR が難しければ、Issue で知らせてください。
+        </p>
+        <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1" style="list-style:none;padding-left:0">
+          {source && (
+            <li>
+              <a href={editUrl(source)} target="_blank" rel="noopener noreferrer">
+                このページを GitHub で直す（PR）↗
+              </a>
+            </li>
+          )}
+          <li>
+            <a href={issueUrl(`誤りの報告：${pageTitle ?? ''}`)} target="_blank" rel="noopener noreferrer">
+              Issue で知らせる ↗
+            </a>
+          </li>
+          <li>
+            <a href={REPO.url} target="_blank" rel="noopener noreferrer">
+              GitHub リポジトリ ↗
+            </a>
+          </li>
+        </ul>
+      </aside>
     </section>
   )
 }
