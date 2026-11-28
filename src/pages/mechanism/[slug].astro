@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import References from '../../components/References.astro';
 import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/url';
 
@@ -45,6 +46,7 @@ const related = entry.data.relatedProcesses
     <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_260px]">
       <article class="prose-mm min-w-0">
         <Content />
+        <References items={entry.data.references} />
       </article>
 
       <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
@@ -76,14 +78,10 @@ const related = entry.data.relatedProcesses
         }
         {
           entry.data.references.length > 0 && (
-            <div class="card p-4 text-xs" style="color:var(--ink-soft)">
+            <a class="card block p-4 text-sm" href="#refs-heading">
               <p class="tag">REFERENCES</p>
-              <ul class="mt-2 list-disc space-y-1 pl-5">
-                {entry.data.references.map((s) => (
-                  <li>{s}</li>
-                ))}
-              </ul>
-            </div>
+              <p class="mt-1">参考文献 {entry.data.references.length} 件 ↓</p>
+            </a>
           )
         }
         <a class="btn btn-ghost w-full justify-center" href={url('mechanism/')}>← しくみラボへ戻る</a>

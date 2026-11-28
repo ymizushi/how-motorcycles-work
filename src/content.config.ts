@@ -6,6 +6,28 @@ import { z } from 'astro/zod';
 const depthSchema = z.union([z.literal(1), z.literal(2), z.literal(3)]);
 
 /**
+ * 参考文献。本文から <Cite n={1} /> で番号を参照する（並び順 = 番号）。
+ * 書誌は国立国会図書館サーチ・CiNii・出版社・規格団体のページで実在を確認してから載せる。
+ * 旧形式の文字列もそのまま使える。
+ */
+const referenceSchema = z.union([
+  z.string(),
+  z.object({
+    /** 種類：書籍・論文・規格・公的資料・企業の技術資料・Web 記事 */
+    kind: z.enum(['book', 'paper', 'standard', 'public', 'company', 'web']),
+    title: z.string(),
+    /** 著者・編者・発行団体 */
+    author: z.string().optional(),
+    /** 出版社・掲載誌（巻号・ページを含めてよい） */
+    publisher: z.string().optional(),
+    year: z.union([z.number(), z.string()]).optional(),
+    url: z.url().optional(),
+    /** 本文のどこに使ったか、どの章を読むとよいか */
+    note: z.string().optional(),
+  }),
+]);
+
+/**
  * 工程ページ。1ファイル = 1工程。
  * テンプレートの必須項目をスキーマで縛り、ページごとの抜け漏れを防ぐ。
  */
@@ -24,7 +46,7 @@ const processes = defineCollection({
     /** これを学ぶなら（関連する学科） */
     departments: z.array(z.string()).min(1),
     /** 参考文献・出典 */
-    references: z.array(z.string()).default([]),
+    references: z.array(referenceSchema).default([]),
     /** 読者がまだ深さを選んでいないときの初期の深さ */
     defaultDepth: depthSchema.default(1),
     draft: z.boolean().default(false),
@@ -50,7 +72,7 @@ const mechanisms = defineCollection({
     departments: z.array(z.string()).min(1),
     /** 関連する工程ページの slug */
     relatedProcesses: z.array(z.string()).default([]),
-    references: z.array(z.string()).default([]),
+    references: z.array(referenceSchema).default([]),
     /** 一覧での並び順（小さいほど先） */
     order: z.number().default(100),
     /** 読者がまだ深さを選んでいないときの初期の深さ（数式が主役なので既定は「理解する」） */

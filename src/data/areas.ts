@@ -71,10 +71,10 @@ export const areas: Area[] = [
     summary: '心臓部。ダイカスト・鍛造・精密加工・組立。',
     pos: { col: 3, row: 0 },
     processes: [
-      { id: 'diecast', name: 'ダイカスト' },
-      { id: 'forge', name: '鍛造' },
-      { id: 'machining', name: '機械加工' },
-      { id: 'assy', name: 'エンジン組立' },
+      { id: 'diecast', name: 'ダイカスト', slug: 'engine-diecast' },
+      { id: 'forge', name: '鍛造', slug: 'engine-forge' },
+      { id: 'machining', name: '機械加工', slug: 'engine-machining' },
+      { id: 'assy', name: 'エンジン組立', slug: 'engine-assy' },
     ],
   },
   {

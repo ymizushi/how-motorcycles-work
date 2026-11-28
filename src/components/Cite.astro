@@ -1,0 +1,31 @@
+---
+/** 本文中の文献参照。<Cite n={1} /> や <Cite n={[1, 3]} /> と書くと、末尾の参考文献へのリンクになる。 */
+interface Props {
+  n: number | number[];
+}
+const ns = [Astro.props.n].flat();
+---
+
+<sup class="cite mono">
+  [{
+    ns.map((n, i) => (
+      <>
+        {i > 0 && ','}
+        <a href={`#ref-${n}`} aria-label={`参考文献 ${n}`}>
+          {n}
+        </a>
+      </>
+    ))
+  }]
+</sup>
+
+<style>
+  .cite {
+    font-size: 0.7em;
+    margin-left: 1px;
+    white-space: nowrap;
+  }
+  .cite a {
+    text-decoration: none;
+  }
+</style>

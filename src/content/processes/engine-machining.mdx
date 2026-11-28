@@ -1,0 +1,230 @@
+---
+title: 機械加工
+area: engine
+process: machining
+lead: 鋳造・鍛造でできた「だいたいの形」を、刃物で削って µm（1000 分の 1 mm）の精度に仕上げる。エンジンが回り、オイルが漏れないかどうかは、ここで決まる。
+subjects:
+  - 数学Ⅰ・Ⅱ：円周の長さ（πD）、三平方の定理、2 次関数
+  - 物理基礎：速さ = 距離 ÷ 時間、熱膨張
+  - 数学Ⅰ・B：データの分析、ばらつき
+departments:
+  - 機械工学科（生産加工、切削・研削、機械要素）
+  - 精密工学科（精密加工、計測工学、工作機械）
+  - 生産システム工学科（生産技術、品質管理）
+references:
+  - kind: book
+    title: 機械工作法（増補）
+    author: 平井三友・和田任弘・塚本晃久
+    publisher: コロナ社（機械系 教科書シリーズ）
+    year: 2005
+    note: 切削・研削・ホーニングなど加工法の全体像。高専・大学 1〜2 年生向けの教科書
+  - kind: book
+    title: 切削加工技術者のための知識と理論
+    author: 山根八洲男・帯川利之・Thomas Childs
+    publisher: 日刊工業新聞社
+    year: 2022
+    note: 切削の力学・工具・仕上げ面のでき方。理論表面粗さの考え方
+  - kind: standard
+    title: JIS B 0601 製品の幾何特性仕様（GPS）—表面性状：輪郭曲線方式—用語，定義及び表面性状パラメータ
+    author: 日本産業標準調査会（発行：日本規格協会）
+    note: Ra（算術平均粗さ）・Rz（最大高さ）の定義
+  - kind: book
+    title: Manufacturing Engineering and Technology (8th ed.)
+    author: S. Kalpakjian, S. R. Schmid
+    publisher: Pearson
+    year: 2020
+    note: 切削加工の章（切削速度・送り・仕上げ面粗さ）、研削・ホーニングの章
+  - kind: company
+    title: 表面仕上げ（旋削の計算ツール）
+    author: Kennametal
+    url: https://kennametal.com/jp/ja/resources/engineering-calculators/turning-calculators/surface-finish.html
+    note: 送り・コーナー半径から仕上げ面粗さを求める工具メーカーの計算ツール。理論値であることの注意書きも
+  - kind: web
+    title: Lose The Peaks, Leave The Valleys
+    author: Modern Machine Shop
+    url: https://mmsonline.com/articles/lose-the-peaks-leave-the-valleys
+    note: プラトーホーニング（山を削り、油だまりの谷を残す）のしくみ
+  - kind: book
+    title: Internal Combustion Engine Fundamentals (2nd ed.)
+    author: J. B. Heywood
+    publisher: McGraw-Hill Education
+    year: 2018
+    note: エンジンの摩擦と潤滑の章。ピストンリングとシリンダー壁の油膜
+---
+
+import Depth from '../../components/Depth.astro';
+import Tex from '../../components/Tex.astro';
+import Cite from '../../components/Cite.astro';
+import Figures from '../../components/Figures.astro';
+import SurfaceSim from '../../components/sim/SurfaceSim.tsx';
+import Quiz from '../../components/Quiz.tsx';
+
+## 何をしている工程？
+
+<Depth level={1} title="鉛筆削りの、ものすごく正確なやつ">
+
+鋳造したクランクケースや、鍛造したクランクシャフトは、まだ表面がざらざらで、寸法にも余裕（削りしろ）が残っています。
+これを、回転する刃物や工作物を使って少しずつ削り、<strong>図面どおりの寸法と、なめらかな面</strong>に仕上げるのが機械加工です。
+
+エンジンの中では、髪の毛の太さ（約 0.07 mm）よりずっと小さい<strong>数十 µm のすき間</strong>に油膜をつくって、金属どうしが直接こすれないようにしています。
+そのすき間をつくるのが、この工程です<Cite n={[1, 7]} />。
+
+</Depth>
+
+<Depth level={1} title="エンジンの主な加工">
+
+| 部品 | 主な加工 | 何を決めるか |
+|---|---|---|
+| クランクケース | 合わせ面のフライス削り、軸受け穴の中ぐり、ねじ穴あけ | オイルが漏れない面、クランクがまっすぐ回る穴 |
+| シリンダー | 内面の中ぐり → ホーニング | ピストンとのすき間、油膜の保ち方 |
+| シリンダーヘッド | 燃焼室・バルブシート・カムの軸受けの加工 | 圧縮が漏れないバルブの当たり |
+| クランクシャフト | 旋削 → 研削（ジャーナル・ピン） | 軸受けとのすき間、回転のぶれ |
+
+</Depth>
+
+## なぜこの工法？
+
+<Depth level={1}>
+
+鋳造や鍛造は「形を一気につくる」のは得意ですが、µm の精度は出せません。金型は熱で伸び縮みし、材料は冷えるときに縮むからです。
+そこで、<strong>大まかな形は鋳造・鍛造で、精度が必要な面だけを削る</strong>、という分担になっています。削る量が少ないほど、材料も時間もむだになりません。
+
+</Depth>
+
+<Depth level={2} title="削る・研ぐ・磨く：仕上げの段階">
+
+| 加工 | 道具 | 得意なこと | 面の粗さの目安（Ra） |
+|---|---|---|---|
+| 旋削・フライス・中ぐり | 刃物（バイト、エンドミル） | 形と寸法を速く出す | 数 µm〜1 µm 前後 |
+| 研削 | 回転する砥石 | 硬い材料、高い寸法精度 | 1 µm 以下 |
+| ホーニング | 砥石を押し当てて回しながら往復 | 穴の真円・円筒の精度、油をためる模様 | 1 µm 以下 |
+
+粗さの値（Ra・Rz）は JIS B 0601 で定義されています<Cite n={3} />。先に速く削って形を出し、最後の仕上げだけをゆっくり精密に、というのが基本です<Cite n={[1, 4]} />。
+
+</Depth>
+
+## 原理：刃先の丸みと送りが、面の粗さを決める
+
+<Depth level={2} title="回転数は、切削速度から決める">
+
+刃物と工作物がこすれ合う速さ（<strong>切削速度</strong> <Tex tex="v" />）は、刃物の寿命と面の仕上がりを大きく左右します。直径 <Tex tex="D" />［mm］の工作物を回転数 <Tex tex="n" />［回/分］で回すと
+
+<Tex block tex="v = \frac{\pi D n}{1000}\ \ [\text{m/min}] \quad\Longrightarrow\quad n = \frac{1000\,v}{\pi D}" />
+
+直径 40 mm の軸を <Tex tex="v = 200\ \text{m/min}" /> で削るなら、<Tex tex="n = 200000/(\pi \times 40) \approx 1{,}600" /> 回/分です。
+細いものほど速く回さないと、同じ切削速度になりません<Cite n={[2, 4]} />。
+
+</Depth>
+
+<Depth level={2} title="理論表面粗さ：円弧が並んだ「波」の高さ">
+
+旋削の刃物の先端は、半径 <Tex tex="r" /> の円弧になっています（<strong>ノーズ半径</strong>）。工作物が 1 回転するごとに、刃物は<strong>送り</strong> <Tex tex="f" /> だけ横へずれます。
+すると、削った面には、幅 <Tex tex="f" /> の円弧が並んだ「波」が残ります。
+
+波の高さ <Tex tex="R_z" /> は、三平方の定理から求められます。円弧の中心から、波の山（円弧の端、中心から横に <Tex tex="f/2" />）までを考えると
+
+<Tex block tex="r^2 = \left(\frac{f}{2}\right)^2 + (r - R_z)^2 \quad\Longrightarrow\quad R_z = r - \sqrt{r^2 - \frac{f^2}{4}} \approx \frac{f^2}{8r}" />
+
+（<Tex tex="f" /> は <Tex tex="r" /> よりずっと小さいので近似できます。）平均の粗さ <Tex tex="R_a" /> はおよそ <Tex tex="f^2/(32\sqrt{3}\,r) \approx 0.032\,f^2/r" /> です<Cite n={[2, 4, 5]} />。
+
+たとえば <Tex tex="f = 0.15\ \text{mm}" />、<Tex tex="r = 0.8\ \text{mm}" /> なら
+
+<Tex block tex="R_z \approx \frac{0.15^2}{8 \times 0.8} \approx 0.0035\ \text{mm} = 3.5\ \mu\text{m}" />
+
+<strong>送りを半分にすれば、粗さは 4 分の 1</strong>。でも、削り終わるまでの時間は 2 倍になります。
+
+</Depth>
+
+<SurfaceSim client:visible />
+
+## 現場の目
+
+<Depth level={3} title="シリンダーの内面：わざと「模様」を残す">
+
+シリンダーの内面は、鏡のようにつるつるなら良い、というわけではありません。完全に平らだと、ピストンリングとの間に油がとどまらず、焼き付きやすくなります。
+そこで、仕上げの<strong>ホーニング</strong>で、細かい溝が斜めに交差する<strong>クロスハッチ</strong>模様をつけます。溝が油をためる「田んぼ」の役目をします。
+
+さらに、<strong>プラトーホーニング</strong>では、2 段階目の加工で溝の山の部分だけを平らに削り、<strong>谷（油だまり）は残します</strong>。
+山が先に削れてしまうと、エンジンを使い始めたときにリングが傷みやすく、オイルの消費も増えるためです<Cite n={[6, 7]} />。
+
+</Depth>
+
+<Depth level={3} title="µm を守るための工夫">
+
+- <strong>加工の基準をそろえる</strong>：最初に削った基準面と基準穴を、以後のすべての工程で使い回す。基準を変えるたびに誤差が積み重なるからです。
+- <strong>温度の管理</strong>：アルミは鋼の約 2 倍、温度で伸び縮みします。長さ 100 mm のアルミは、1 °C で約 2 µm 伸びます。加工中の熱、工場の室温、測るときの温度をそろえます（しくみラボ「[マザーマシンと母性原理](../../mechanism/mother-machine/)」の熱膨張のシミュレーターも参照）。
+- <strong>アルミには、ダイヤモンドの刃物</strong>：シリコンを含むアルミ合金は、硬いシリコンの粒が刃物を削ります。量産では、ダイヤモンドの焼結体（PCD）の刃物がよく使われます。
+- <strong>測りながら削る</strong>：仕上げの穴やジャーナルは、機械の中で測定し、寸法が狙いからずれ始めたら刃物の位置を自動で補正します<Cite n={[1, 2]} />。
+
+</Depth>
+
+## 数字で見る
+
+<Figures
+  items={[
+    { value: '数十', unit: 'µm', label: '軸受けやピストンのすき間', note: '油膜で支える部分の一般的な目安' },
+    { value: '≈2', unit: 'µm', label: 'アルミ 100 mm が 1 °C で伸びる量', note: '線膨張係数 約 23×10⁻⁶ /K' },
+    { value: '< 1', unit: 'µm', label: 'ホーニング面の Ra', note: '仕上げ面の粗さの目安' },
+    { value: 'f²/8r', label: '理論表面粗さ', note: '送り f の 2 乗に比例、ノーズ半径 r に反比例' },
+  ]}
+/>
+
+## 現場のリアル：よくある不良と対策
+
+<Depth level={3}>
+
+| 不良 | 原因の例 | 対策の例 |
+|---|---|---|
+| 寸法のずれ（だんだんずれる） | 刃物の摩耗、機械や工作物の熱膨張 | 機械内での測定と自動補正、暖機運転、切削油の温度管理 |
+| びびり（面に細かい波の模様） | 刃物や工作物の振動 | 刃物を短く・太く、回転数を変える、固定の仕方を見直す |
+| 構成刃先（面がむしれる） | 削りくずが刃先にくっつく（アルミで起きやすい） | 切削速度を上げる、刃物のすくい角と表面、切削油 |
+| 巣の露出 | 鋳物の中の巣が、削った面に出てくる | 鋳造側にフィードバック（[ダイカスト](../engine-diecast/)のページを参照）、加工面の位置の見直し |
+| 加工後の変形 | 固定の力、削ったことで内部の応力が解放される | 固定の力を弱く・均一に、荒削りと仕上げの間に時間を置く |
+
+</Depth>
+
+## 高校の勉強とのつながり
+
+<Depth level={1}>
+
+- 回転数の計算は、<strong>円周 = πD</strong> と <strong>速さ = 距離 ÷ 時間</strong> だけでできます。
+- 理論表面粗さの式は、<strong>三平方の定理</strong>から導けます。「送りの 2 乗」に比例するのは、2 次関数の性質そのものです。
+- 「温度が 1 °C 変わると µm 単位で伸びる」のは、物理で習う<strong>熱膨張</strong>です。精密加工の現場では、これがいちばんの敵の一つです。
+
+</Depth>
+
+## つぎの工程へ
+
+<Depth level={1}>
+
+仕上がった部品は、洗浄してから[<strong>エンジン組立</strong>](../engine-assy/)へ。µm の精度で削った部品も、締め付け方が悪ければ台無しです。
+次のページでは、ボルト1本の「締める」を掘り下げます。
+
+</Depth>
+
+## ミニクイズ
+
+<Quiz
+  client:visible
+  stampId="engine-machining"
+  items={[
+    {
+      q: '直径 50 mm の軸を、切削速度 157 m/min で削りたい。回転数はおよそ？',
+      choices: ['約 100 回/分', '約 1,000 回/分', '約 10,000 回/分'],
+      answer: 1,
+      explain: 'n = 1000v/(πD) = 157000/(3.14 × 50) ≈ 1,000 回/分です。',
+    },
+    {
+      q: '送りを 0.2 mm/rev から 0.1 mm/rev に下げると、理論表面粗さはどうなる？',
+      choices: ['1/2 になる', '1/4 になる', '変わらない'],
+      answer: 1,
+      explain: 'Rz ≈ f²/8r なので、送りが 1/2 になると粗さは (1/2)² = 1/4 になります。ただし加工時間は 2 倍です。',
+    },
+    {
+      q: 'シリンダーの内面に、わざとクロスハッチ模様の溝を残す理由は？',
+      choices: ['見た目をよくするため', '溝に油をためて、焼き付きを防ぐため', 'ピストンを軽くするため'],
+      answer: 1,
+      explain: '溝が油だまりになり、ピストンリングとの間の油膜を保ちます。プラトーホーニングでは山だけを平らにして谷を残します。',
+    },
+  ]}
+/>
