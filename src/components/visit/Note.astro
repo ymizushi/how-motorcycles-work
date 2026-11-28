@@ -1,0 +1,57 @@
+---
+/**
+ * 見学レポートの囲み。
+ *  - kind="engineering"：工学の目で見る（しくみラボ・工程ページとつなぐ解説）
+ *  - kind="student"：高校生・学生へのひとこと
+ *  - kind="tips"：見学のヒント（訪問時点の情報である旨を自動で添える）
+ */
+interface Props {
+  kind: 'engineering' | 'student' | 'tips';
+  title?: string;
+}
+const { kind, title } = Astro.props;
+const meta = {
+  engineering: { label: '工学の目で見る', color: 'var(--d2)' },
+  student: { label: '高校生・学生へ', color: 'var(--d1)' },
+  tips: { label: '見学のヒント', color: 'var(--d3)' },
+}[kind];
+---
+
+<aside class="visit-note" style={`--c:${meta.color}`}>
+  <p class="label">{meta.label}{title && <span class="title">{title}</span>}</p>
+  <div class="body"><slot /></div>
+  {kind === 'tips' && <p class="caution">※ 訪問時点の情報です。最新情報は公式サイトで確認してください。</p>}
+</aside>
+
+<style>
+  .visit-note {
+    margin: 1.4em 0;
+    padding: 0.9em 1.2em 0.7em;
+    border: 1px solid color-mix(in oklab, var(--c) 45%, var(--line));
+    border-radius: 10px;
+    background: color-mix(in oklab, var(--c) 6%, var(--card));
+  }
+  .label {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--c);
+  }
+  .title {
+    margin-left: 0.6em;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    letter-spacing: 0;
+    color: var(--ink);
+  }
+  .body :global(> :first-child) {
+    margin-top: 0.4em;
+  }
+  .caution {
+    margin: 0.4em 0 0;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+</style>

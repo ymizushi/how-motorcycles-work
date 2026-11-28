@@ -1,0 +1,139 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+import { KIND_LABEL, visitedLabel } from '../../lib/visits';
+
+const entries = (await getCollection('visits', (e) => !e.data.draft)).sort(
+  (a, b) => b.data.published.getTime() - a.data.published.getTime(),
+);
+const prefectures = [...new Set(entries.map((e) => e.data.prefecture))];
+---
+
+<Base title="リアル見学" description="実在の工場や博物館を訪ねた見学レポート。サイトで学んだことを、本物で確かめよう。">
+  <section class="container-x pt-10">
+    <p class="tag">REAL VISITS</p>
+    <h1 class="text-3xl font-black md:text-4xl">リアル見学</h1>
+    <p class="mt-2 max-w-3xl" style="color:var(--ink-soft)">
+      このサイトの工場「PLANT No.07」は架空ですが、本物の工場や博物館は各地にあります。
+      ここでは、実際に足を運んだ見学の記録を紹介します。サイトで学んだしくみを、本物の機械で確かめてみよう。
+    </p>
+    <p class="mt-3 max-w-3xl text-sm" style="color:var(--ink-soft)">
+      ※ レポートは書き手個人の体験と感想です。施設情報は訪問時点のもので、見学の可否や予約方法などの最新情報は、各施設の公式サイトで確認してください。
+    </p>
+
+    {
+      entries.length > 0 && (
+        <div class="mt-6 flex flex-wrap gap-2" id="visit-filters">
+          <button type="button" class="filter is-active" data-kind="all">
+            すべて
+          </button>
+          <button type="button" class="filter" data-kind="museum">
+            博物館
+          </button>
+          <button type="button" class="filter" data-kind="factory">
+            工場
+          </button>
+          {prefectures.length > 1 && (
+            <select id="visit-pref" aria-label="都道府県で絞り込む" class="filter">
+              <option value="all">すべての地域</option>
+              {prefectures.map((p) => (
+                <option value={p}>{p}</option>
+              ))}
+            </select>
+          )}
+        </div>
+      )
+    }
+
+    <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3" id="visit-list">
+      {
+        entries.map((e) => (
+          <a
+            href={url(`visits/${e.id}/`)}
+            class="card visit-card block overflow-hidden no-underline transition-transform hover:-translate-y-0.5"
+            data-kind={e.data.kind}
+            data-pref={e.data.prefecture}
+          >
+            {e.data.cover && (
+              <Image
+                src={e.data.cover}
+                alt={e.data.coverAlt ?? ''}
+                widths={[400, 800]}
+                sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
+                class="aspect-[16/9] w-full object-cover"
+              />
+            )}
+            <div class="p-5">
+              <p class="tag">
+                {KIND_LABEL[e.data.kind]} · {e.data.prefecture} · {visitedLabel(e.data.visited)}訪問
+              </p>
+              <h2 class="mt-1 text-xl font-black">{e.data.title}</h2>
+              <p class="mt-1 text-sm font-bold">{e.data.place}</p>
+              <p class="mt-2 text-sm" style="color:var(--ink-soft)">
+                {e.data.lead}
+              </p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    {
+      entries.length === 0 && (
+        <div class="card mt-6 p-6">
+          <p class="font-bold">最初の見学レポートを準備中です。</p>
+          <p class="mt-1 text-sm" style="color:var(--ink-soft)">
+            工作機械の博物館を訪ねた記録から始める予定です。それまでは、しくみラボの「工作機械」で予習しておこう。
+          </p>
+          <a class="btn mt-4" href={url('mechanism/')}>
+            しくみラボへ →
+          </a>
+        </div>
+      )
+    }
+  </section>
+</Base>
+
+<style>
+  .filter {
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .filter.is-active {
+    border-color: var(--accent);
+    background: color-mix(in oklab, var(--accent) 14%, transparent);
+  }
+  select.filter {
+    background: var(--card);
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('#visit-filters button[data-kind]');
+  const pref = document.querySelector<HTMLSelectElement>('#visit-pref');
+  let kind = 'all';
+  function apply() {
+    const p = pref?.value ?? 'all';
+    for (const card of document.querySelectorAll<HTMLElement>('.visit-card')) {
+      const ok = (kind === 'all' || card.dataset.kind === kind) && (p === 'all' || card.dataset.pref === p);
+      card.hidden = !ok;
+    }
+  }
+  for (const b of buttons) {
+    b.addEventListener('click', () => {
+      kind = b.dataset.kind ?? 'all';
+      for (const x of buttons) x.classList.toggle('is-active', x === b);
+      apply();
+    });
+  }
+  pref?.addEventListener('change', apply);
+</script>

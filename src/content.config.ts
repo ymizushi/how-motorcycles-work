@@ -59,4 +59,36 @@ const mechanisms = defineCollection({
   }),
 });
 
-export const collections = { processes, mechanisms };
+/**
+ * リアル見学。実在の工場・博物館を訪ねた個人の見学レポート。
+ * サイト本編（架空の工場）とは分けて、日付と書き手のある体験記として書く。
+ */
+const visits = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/visits' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      /** 施設名（正式名称） */
+      place: z.string(),
+      kind: z.enum(['factory', 'museum']),
+      /** 都道府県 */
+      prefecture: z.string(),
+      /** 訪問時期（例：2025-10）。日付まで書かなくてよい */
+      visited: z.string().regex(/^\d{4}(-\d{2})?(-\d{2})?$/),
+      /** 記事の公開日 */
+      published: z.coerce.date(),
+      author: z.string(),
+      lead: z.string(),
+      /** 公式サイト（予約・最新情報の確認先） */
+      officialUrl: z.url(),
+      /** 一覧カードと記事冒頭に使う写真（書き手が撮影したもの） */
+      cover: image().optional(),
+      coverAlt: z.string().optional(),
+      /** 関連する しくみラボ・工程ページ（例：mechanism/mother-machine, process/tank-press） */
+      related: z.array(z.string()).default([]),
+      tags: z.array(z.string()).default([]),
+      draft: z.boolean().default(false),
+    }),
+});
+
+export const collections = { processes, mechanisms, visits };
