@@ -2,6 +2,9 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+/** 解説の深さ：1 = 見る、2 = 理解する、3 = 現場の目 */
+const depthSchema = z.union([z.literal(1), z.literal(2), z.literal(3)]);
+
 /**
  * 工程ページ。1ファイル = 1工程。
  * テンプレートの必須項目をスキーマで縛り、ページごとの抜け漏れを防ぐ。
@@ -22,6 +25,8 @@ const processes = defineCollection({
     departments: z.array(z.string()).min(1),
     /** 参考文献・出典 */
     references: z.array(z.string()).default([]),
+    /** 読者がまだ深さを選んでいないときの初期の深さ */
+    defaultDepth: depthSchema.default(1),
     draft: z.boolean().default(false),
   }),
 });
@@ -48,6 +53,8 @@ const mechanisms = defineCollection({
     references: z.array(z.string()).default([]),
     /** 一覧での並び順（小さいほど先） */
     order: z.number().default(100),
+    /** 読者がまだ深さを選んでいないときの初期の深さ（数式が主役なので既定は「理解する」） */
+    defaultDepth: depthSchema.default(2),
     draft: z.boolean().default(false),
   }),
 });

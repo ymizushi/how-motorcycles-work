@@ -3,6 +3,10 @@
  * 深さレベル付きのブロック。MDX 内で
  *   <Depth level={2} title="...">...</Depth>
  * のように使う。level 1 は常に表示、2・3 はヘッダーの切り替えに従う。
+ *
+ * 選んだ深さより上のレベルのブロックは、消さずに 1 行の見出し（のぞき窓）に折りたたむ。
+ * 見出しを押すと、そのブロックだけを開ける（全体の深さ設定は変えない）。
+ * 表示の切り替えは global.css の html[data-depth] セレクタで行う。
  */
 interface Props {
   level: 1 | 2 | 3;
@@ -14,41 +18,49 @@ const meta = {
   2: { label: '理解する', color: 'var(--d2)' },
   3: { label: '現場の目', color: 'var(--d3)' },
 }[level];
+const peekTitle = title ?? `${meta.label}レベルの解説`;
 ---
 
 <section class={`depth-block depth-${level}`} style={`--c:${meta.color}`}>
-  <div class="head">
-    <span class="badge">LV.{level} {meta.label}</span>
-    {title && <span class="title">{title}</span>}
+  {
+    level > 1 && (
+      <button type="button" class="depth-peek" aria-expanded="false">
+        <span class="depth-peek-icon" aria-hidden="true">
+          ＋
+        </span>
+        <span class="depth-badge">
+          LV.{level} {meta.label}
+        </span>
+        <span class="depth-peek-title">{peekTitle}</span>
+        <span class="depth-peek-hint">タップで表示</span>
+      </button>
+    )
+  }
+  <div class="depth-head">
+    <span class="depth-badge">LV.{level} {meta.label}</span>
+    {title && <span class="depth-title">{title}</span>}
+    {
+      level > 1 && (
+        <button type="button" class="depth-close">
+          閉じる
+        </button>
+      )
+    }
   </div>
-  <div class="body"><slot /></div>
+  <div class="depth-body"><slot /></div>
 </section>
 
-<style>
-  .depth-block {
-    margin: 1.4em 0;
-    border-left: 4px solid var(--c);
-    background: color-mix(in oklab, var(--c) 6%, var(--card));
-    border-radius: 0 10px 10px 0;
-    padding: 0.9em 1.2em 0.6em;
-  }
-  .head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.6em;
-  }
-  .badge {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--c);
-  }
-  .title {
-    font-weight: 700;
-  }
-  .body :global(> :first-child) {
-    margin-top: 0.3em;
-  }
-</style>
+<script>
+  // のぞき窓：押したブロックだけを開閉する（全体の深さ設定は変えない）
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement | null;
+    const peek = target?.closest<HTMLButtonElement>('.depth-peek');
+    const close = target?.closest<HTMLButtonElement>('.depth-close');
+    const block = (peek ?? close)?.closest<HTMLElement>('.depth-block');
+    if (!block) return;
+    const open = Boolean(peek);
+    block.classList.toggle('is-open', open);
+    block.querySelector('.depth-peek')?.setAttribute('aria-expanded', String(open));
+    if (!open) block.querySelector<HTMLButtonElement>('.depth-peek')?.focus();
+  });
+</script>

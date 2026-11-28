@@ -16,7 +16,7 @@ const related = entry.data.relatedProcesses
   .filter((p) => p !== undefined);
 ---
 
-<Base title={entry.data.title} description={entry.data.lead} showDepth>
+<Base title={entry.data.title} description={entry.data.lead} showDepth defaultDepth={entry.data.defaultDepth}>
   <div class="container-x">
     <nav class="mt-6 text-sm" aria-label="パンくず" style="color:var(--ink-soft)">
       <a href={url('mechanism/')}>しくみラボ</a>

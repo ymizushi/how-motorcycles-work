@@ -7,13 +7,16 @@ import { url } from '../lib/url';
 interface Props {
   title: string;
   description?: string;
-  /** 深さ切り替えをヘッダーに出すか（工程ページのみ） */
+  /** 深さ切り替えをヘッダーに出すか（工程ページ・しくみラボ） */
   showDepth?: boolean;
+  /** 読者がまだ深さを選んでいないときの初期の深さ */
+  defaultDepth?: 1 | 2 | 3;
 }
 const {
   title,
   description = '設計から出荷まで、バイク1台ができるまでを工学の目で見学するWebコンテンツ。',
   showDepth = false,
+  defaultDepth = 1,
 } = Astro.props;
 const siteName = 'バイクができるまで';
 const fullTitle = title === siteName ? siteName : `${title}｜${siteName}`;
@@ -27,7 +30,7 @@ const nav = [
 ---
 
 <!doctype html>
-<html lang="ja" data-depth="1">
+<html lang="ja" data-depth={String(defaultDepth)} data-default-depth={String(defaultDepth)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,7 +44,7 @@ const nav = [
       rel="stylesheet"
     />
     <script is:inline>
-      // 深さ設定をちらつきなく復元
+      // 読者が選んだ深さがあれば、ページの初期値より優先して、ちらつきなく復元
       try {
         const d = localStorage.getItem('mm:depth');
         if (d === '1' || d === '2' || d === '3') document.documentElement.dataset.depth = d;
