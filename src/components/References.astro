@@ -1,0 +1,83 @@
+---
+/**
+ * 参考文献の一覧（記事の末尾に置く）。番号は配列の順番で、本文の <Cite n={…} /> と対応する。
+ */
+type Ref =
+  | string
+  | {
+      kind: 'book' | 'paper' | 'standard' | 'public' | 'company' | 'web';
+      title: string;
+      author?: string;
+      publisher?: string;
+      year?: number | string;
+      url?: string;
+      note?: string;
+    };
+
+interface Props {
+  items: Ref[];
+}
+const { items } = Astro.props;
+
+const KIND: Record<string, string> = {
+  book: '書籍',
+  paper: '論文',
+  standard: '規格',
+  public: '公的資料',
+  company: '企業資料',
+  web: 'Web',
+};
+---
+
+{
+  items.length > 0 && (
+    <section class="refs mt-14" aria-labelledby="refs-heading">
+      <h2 id="refs-heading" class="text-xl font-black">
+        参考文献
+      </h2>
+      <p class="mt-1 text-xs" style="color:var(--ink-soft)">
+        本文中の <span class="mono">[1]</span> などの番号はこの一覧に対応します。規格や書籍は、図書館（国立国会図書館・大学図書館）で原典を確認できます。
+      </p>
+      <ol class="mt-4 space-y-3 text-sm">
+        {items.map((r, i) => (
+          <li id={`ref-${i + 1}`} class="refs-item grid grid-cols-[2.2em_1fr] gap-1">
+            <span class="mono" style="color:var(--ink-soft)">
+              [{i + 1}]
+            </span>
+            {typeof r === 'string' ? (
+              <span>{r}</span>
+            ) : (
+              <span>
+                <span class="mono mr-1.5 rounded px-1.5 py-px text-[0.7rem]" style="border:1px solid var(--line);color:var(--ink-soft)">
+                  {KIND[r.kind]}
+                </span>
+                {r.author && <span>{r.author}：</span>}
+                {r.url ? (
+                  <a href={r.url} target="_blank" rel="noopener noreferrer">
+                    {r.kind === 'book' ? `『${r.title}』` : `「${r.title}」`}
+                  </a>
+                ) : (
+                  <span>{r.kind === 'book' ? `『${r.title}』` : `「${r.title}」`}</span>
+                )}
+                {r.publisher && <span>、{r.publisher}</span>}
+                {r.year && <span>、{r.year}</span>}
+                {r.note && (
+                  <span class="mt-0.5 block text-xs" style="color:var(--ink-soft)">
+                    → {r.note}
+                  </span>
+                )}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+<style>
+  .refs-item:target {
+    background: color-mix(in oklab, var(--accent) 12%, transparent);
+    border-radius: 6px;
+  }
+</style>
