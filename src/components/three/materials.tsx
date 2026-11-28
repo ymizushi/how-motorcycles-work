@@ -17,10 +17,16 @@ export type Mats = {
   lens: THREE.MeshStandardMaterial;
   redLens: THREE.MeshStandardMaterial;
   amberLens: THREE.MeshStandardMaterial;
+  /** 樹脂（無塗装の黒い外装部品） */
+  plastic: THREE.MeshStandardMaterial;
+  /** アルマイト（ブロンズ色の陽極酸化アルミ） */
+  anodized: THREE.MeshStandardMaterial;
+  /** スクリーン（ポリカーボネート） */
+  glass: THREE.MeshPhysicalMaterial;
 };
 
 /** 発光（ハイライト）の対象外にするマテリアル */
-const SELF_LIT: (keyof Mats)[] = ['lens', 'redLens', 'amberLens'];
+const SELF_LIT: (keyof Mats)[] = ['lens', 'redLens', 'amberLens', 'glass'];
 
 export function useCreateMats(paintColor: string): Mats {
   const mats = useMemo<Mats>(
@@ -36,6 +42,17 @@ export function useCreateMats(paintColor: string): Mats {
       chrome: new THREE.MeshStandardMaterial({ color: '#e4e8ec', metalness: 1, roughness: 0.12 }),
       alu: new THREE.MeshStandardMaterial({ color: '#b6bec7', metalness: 0.9, roughness: 0.32 }),
       darkMetal: new THREE.MeshStandardMaterial({ color: '#41474f', metalness: 0.7, roughness: 0.42 }),
+      plastic: new THREE.MeshStandardMaterial({ color: '#25282d', metalness: 0.05, roughness: 0.65 }),
+      anodized: new THREE.MeshStandardMaterial({ color: '#b07a3e', metalness: 0.85, roughness: 0.3 }),
+      glass: new THREE.MeshPhysicalMaterial({
+        color: '#cfe3f2',
+        metalness: 0,
+        roughness: 0.04,
+        transparent: true,
+        opacity: 0.32,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      }),
       rubber: new THREE.MeshStandardMaterial({ color: '#151719', metalness: 0, roughness: 0.92 }),
       wire: new THREE.MeshStandardMaterial({ color: '#d9822b', metalness: 0.1, roughness: 0.6 }),
       lens: new THREE.MeshStandardMaterial({

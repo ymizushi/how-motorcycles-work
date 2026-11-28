@@ -110,7 +110,7 @@ export default function ExplodedBike() {
       <div className="card" style={{ position: 'relative', overflow: 'hidden' }}>
         <div style={{ height: 'min(72vh, 600px)', minHeight: 380 }}>
           <Canvas
-            camera={{ position: [2.05, 0.95, 2.5], fov: 34 }}
+            camera={{ position: [2.55, 1.15, 3.0], fov: 34 }}
             dpr={[1, 2]}
             fallback={
               <div style={{ padding: 24 }}>
@@ -122,7 +122,7 @@ export default function ExplodedBike() {
             <Studio />
             <ambientLight intensity={0.25} />
             <directionalLight position={[3, 5, 2]} intensity={1.2} />
-            <group position={[0.05, -0.55, 0]}>
+            <group position={[0.05, -0.68, 0]}>
               {PARTS.map((p) => (
                 <PartGroup
                   key={p.id}
@@ -134,14 +134,14 @@ export default function ExplodedBike() {
                   onHover={setHovered}
                 />
               ))}
-              <ContactShadows position={[0, 0, 0]} opacity={0.55} scale={4} blur={2.4} far={1.6} resolution={512} />
-              <gridHelper args={[4, 20, '#e2561d', '#7d8b99']} position={[0, -0.002, 0]} />
+              <ContactShadows position={[0, 0, 0]} opacity={0.55} scale={5} blur={2.4} far={1.8} resolution={512} />
+              <gridHelper args={[5, 25, '#e2561d', '#7d8b99']} position={[0, -0.002, 0]} />
             </group>
             <OrbitControls
               makeDefault
               enablePan={false}
-              minDistance={1.2}
-              maxDistance={5}
+              minDistance={1.4}
+              maxDistance={6}
               maxPolarAngle={Math.PI * 0.55}
               autoRotate={!reduced && !hovered}
               autoRotateSpeed={0.5}
