@@ -146,11 +146,100 @@ a {
 /* ============================================================
    深さ（3レベル）切り替え：html[data-depth] で表示を制御
    1=見る / 2=理解する / 3=現場の目（累積表示）
+   選んだ深さより上のブロックは 1 行の「のぞき窓」に折りたたむ。
    ============================================================ */
-html[data-depth="1"] .depth-2,
-html[data-depth="1"] .depth-3,
-html[data-depth="2"] .depth-3 {
+.depth-block {
+  margin: 1.4em 0;
+  border-left: 4px solid var(--c);
+  background: color-mix(in oklab, var(--c) 6%, var(--card));
+  border-radius: 0 10px 10px 0;
+  padding: 0.9em 1.2em 0.6em;
+}
+.depth-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6em;
+}
+.depth-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--c);
+  white-space: nowrap;
+}
+.depth-title {
+  font-weight: 700;
+}
+.depth-body > :first-child {
+  margin-top: 0.3em;
+}
+
+.depth-peek,
+.depth-close {
   display: none;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.depth-peek {
+  width: 100%;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2em 0.6em;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+.depth-peek-icon {
+  color: var(--c);
+  font-weight: 900;
+}
+.depth-peek-title {
+  font-weight: 700;
+}
+.depth-peek-hint {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+.depth-peek:hover .depth-peek-title {
+  text-decoration: underline;
+}
+.depth-close {
+  margin-left: auto;
+  padding: 0.1em 0.8em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.78rem;
+}
+
+/* 選んだ深さより上：折りたたむ（.is-open で個別に開ける） */
+html[data-depth="1"] .depth-2:not(.is-open),
+html[data-depth="1"] .depth-3:not(.is-open),
+html[data-depth="2"] .depth-3:not(.is-open) {
+  padding-block: 0.55em;
+  background: transparent;
+  border-left-style: dashed;
+}
+html[data-depth="1"] .depth-2:not(.is-open) > .depth-peek,
+html[data-depth="1"] .depth-3:not(.is-open) > .depth-peek,
+html[data-depth="2"] .depth-3:not(.is-open) > .depth-peek {
+  display: flex;
+}
+html[data-depth="1"] .depth-2:not(.is-open) > :is(.depth-head, .depth-body),
+html[data-depth="1"] .depth-3:not(.is-open) > :is(.depth-head, .depth-body),
+html[data-depth="2"] .depth-3:not(.is-open) > :is(.depth-head, .depth-body) {
+  display: none;
+}
+/* 個別に開いたブロックだけ「閉じる」を出す */
+html[data-depth="1"] .depth-2.is-open .depth-close,
+html[data-depth="1"] .depth-3.is-open .depth-close,
+html[data-depth="2"] .depth-3.is-open .depth-close {
+  display: inline-block;
 }
 
 /* ============================================================

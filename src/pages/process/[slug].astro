@@ -16,7 +16,7 @@ const proc = area?.processes.find((p) => p.id === entry.data.process);
 const idx = area?.processes.findIndex((p) => p.id === entry.data.process) ?? 0;
 ---
 
-<Base title={entry.data.title} description={entry.data.lead} showDepth>
+<Base title={entry.data.title} description={entry.data.lead} showDepth defaultDepth={entry.data.defaultDepth}>
   <div class="container-x">
     <nav class="mt-6 text-sm" aria-label="パンくず" style="color:var(--ink-soft)">
       <a href={url('map/')}>工場マップ</a>
