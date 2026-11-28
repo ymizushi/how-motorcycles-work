@@ -12,12 +12,47 @@ departments:
   - 材料工学科（金属組織、鉄鋼材料）
   - 精密工学・生産システム工学科（金型設計、CAE）
 references:
-  - 日本塑性加工学会 編『プレス加工便覧』など、塑性加工の教科書・便覧
-  - 鉄鋼メーカー各社が公開している薄鋼板の技術資料（成形性・r値）
+  - kind: book
+    title: 板材のプレス成形：曲げ・絞りの基礎と応用
+    author: 日本塑性加工学会 編
+    publisher: コロナ社（新塑性加工技術シリーズ 14）
+    year: 2020
+    url: https://ci.nii.ac.jp/ncid/BC02613122
+    note: 深絞りの力学、しわと割れ、限界絞り比、金型とビード。本ページ全体の骨組み
+  - kind: standard
+    title: JIS G 3141 冷間圧延鋼板及び鋼帯
+    author: 日本産業標準調査会（発行：日本規格協会）
+    year: 2021
+    url: https://webdesk.jsa.or.jp/preview/pre_jis_g_03141_000_000_2021_j_ed10_ch.pdf
+    note: SPCC・SPCD・SPCE など、絞りの程度で分けた冷延鋼板の区分。リンク先は規格票のプレビュー
+  - kind: standard
+    title: JIS Z 2254 薄板金属材料の塑性ひずみ比試験方法
+    author: 日本産業標準調査会（発行：日本規格協会）
+    year: 2021
+    url: https://webdesk.jsa.or.jp/preview/pre_jis_z_02254_000_000_2021_j_ed10_ch.pdf
+    note: r 値（塑性ひずみ比）の定義と測り方。リンク先は規格票のプレビュー
+  - kind: book
+    title: Manufacturing Engineering and Technology (8th ed.)
+    author: S. Kalpakjian, S. R. Schmid
+    publisher: Pearson
+    year: 2020
+    note: 板材成形の章（深絞り、限界絞り比、しわ押さえ、絞り力）
+  - kind: book
+    title: "Metal Forming: Mechanics and Metallurgy (4th ed.)"
+    author: W. F. Hosford, R. M. Caddell
+    publisher: Cambridge University Press
+    year: 2011
+    note: 異方性と r 値、カップ絞りの解析。r 値が限界絞り比を高める理由を式で追える
+  - kind: public
+    title: 素形材産業 業界別ビジョン（金属プレス ほか）
+    author: 経済産業省 素形材産業室
+    url: https://www.meti.go.jp/policy/mono_info_service/mono/sokeizai/d-vision.html
+    note: 金属プレス業の構造と課題。プレスラインや金型をめぐる現場の事情
 ---
 
 import Depth from '../../components/Depth.astro';
 import Tex from '../../components/Tex.astro';
+import Cite from '../../components/Cite.astro';
 import Figures from '../../components/Figures.astro';
 import PressAnimation from '../../components/PressAnimation.astro';
 import DeepDrawSim from '../../components/sim/DeepDrawSim.tsx';
@@ -70,7 +105,7 @@ import Quiz from '../../components/Quiz.tsx';
 外周の円周は <Tex tex="\pi D" /> から <Tex tex="\pi d" /> へと**縮む**ので、外周部は円周方向に圧縮されて「しわ」になろうとします。
 一方、パンチの肩のあたりの側壁は、外周の材料を引っ張り込むために**引張られて**薄くなり、限界を超えると「割れ」ます。
 
-この限界を表す指標が **限界絞り比（LDR）** です。
+この限界を表す指標が **限界絞り比（LDR）** です<Cite n={[1, 4]} />。
 
 <Tex block tex="\beta = \frac{D}{d} \le \mathrm{LDR}\ (\approx 2.0\text{--}2.2\ \text{深絞り用鋼板の目安})" />
 
@@ -78,7 +113,7 @@ import Quiz from '../../components/Quiz.tsx';
 
 <Depth level={2} title="側壁が耐えられる力">
 
-側壁の断面積は、おおよそ周長 × 板厚 = <Tex tex="\pi d t" />。これに材料の引張強さ <Tex tex="\sigma_B" /> をかけたものが、側壁が持ちこたえられる力の上限の目安です。
+側壁の断面積は、おおよそ周長 × 板厚 = <Tex tex="\pi d t" />。これに材料の引張強さ <Tex tex="\sigma_B" /> をかけたものが、側壁が持ちこたえられる力の上限の目安です<Cite n={[4, 5]} />。
 
 <Tex block tex="F_{\text{lim}} \approx \pi\, d\, t\, \sigma_B" />
 
@@ -91,10 +126,10 @@ import Quiz from '../../components/Quiz.tsx';
 
 <Depth level={3} title="成形性を左右するパラメータ">
 
-- **r値（ランクフォード値）**：板の幅方向と厚さ方向のひずみの比。r値が大きいほど板厚が減りにくく、深く絞れる。深絞り用の鋼板は、製鉄所で結晶の向き（集合組織）まで作り込んでr値を高めている。
+- **r値（ランクフォード値）**：板の幅方向と厚さ方向のひずみの比。r値が大きいほど板厚が減りにくく、深く絞れる。深絞り用の鋼板は、製鉄所で結晶の向き（集合組織）まで作り込んでr値を高めている。r値の測り方は JIS で決められ、深絞り用の冷延鋼板は絞りの程度に応じて SPCD・SPCE などの区分がある<Cite n={[2, 3, 5]} />。
 - **しわ押さえ力**：弱いとしわ、強いと割れ。成形中に押さえ力を変える制御（クッションの多段制御）も使われる。
 - **潤滑**：ダイ肩での摩擦が大きいと引き込みが悪くなり割れやすい。防錆油や専用の潤滑油で調整する。
-- **ビード**：金型に設けた小さな突起で、材料の流れ込みを場所ごとに調整する。タンクのような非対称な形では、どこからどれだけ材料を流し込むかが勝負になる。
+- **ビード**：金型に設けた小さな突起で、材料の流れ込みを場所ごとに調整する。タンクのような非対称な形では、どこからどれだけ材料を流し込むかが勝負になる<Cite n={1} />。
 
 </Depth>
 
@@ -111,7 +146,7 @@ import Quiz from '../../components/Quiz.tsx';
 
 <Depth level={3} title="プレスラインの実際">
 
-量産では、抜き（ブランキング）→ 絞り → トリム（不要部の切り落とし）→ ピアス（穴あけ）→ 曲げ、のように**工程を金型ごとに分けて**、数台のプレス機を並べたタンデムラインや、1台の中で搬送するトランスファープレスで流します。
+量産では、抜き（ブランキング）→ 絞り → トリム（不要部の切り落とし）→ ピアス（穴あけ）→ 曲げ、のように**工程を金型ごとに分けて**、数台のプレス機を並べたタンデムラインや、1台の中で搬送するトランスファープレスで流します<Cite n={[1, 6]} />。
 バイクは四輪に比べて車種あたりの生産台数が少ないことが多く、金型費をどう回収するか（型の共用、工程の集約）も生産技術の腕の見せどころです。
 
 </Depth>

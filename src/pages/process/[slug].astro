@@ -64,7 +64,7 @@ const idx = area?.processes.findIndex((p) => p.id === entry.data.process) ?? 0;
     <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_260px]">
       <article class="prose-mm min-w-0">
         <Content />
-        <References items={entry.data.references} />
+        <References items={entry.data.references} source={entry.filePath} pageTitle={entry.data.title} />
       </article>
 
       <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">

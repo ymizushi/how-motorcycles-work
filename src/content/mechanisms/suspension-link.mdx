@@ -18,13 +18,50 @@ departments:
   - 航空宇宙・自動車系学科（車両運動力学）
   - システム制御工学科（ダンピング、制御）
 references:
-  - 機械力学・振動工学の教科書（1自由度系の強制振動、固有振動数と減衰比）
-  - 機構学の教科書（リンク機構、仮想仕事の原理）
+  - kind: book
+    title: 振動学（JSME テキストシリーズ）
+    author: 日本機械学会
+    publisher: 日本機械学会（発売：丸善）
+    year: 2005
+    url: https://ci.nii.ac.jp/ncid/BA73458353
+    note: 1 自由度系の自由振動・強制振動、固有振動数と減衰比。2023 年に第 2 版
+  - kind: book
+    title: Fundamentals of Vehicle Dynamics
+    author: T. D. Gillespie
+    publisher: SAE International（R-114）
+    year: 1992
+    url: https://saemobilus.sae.org/books/fundamentals-vehicle-dynamics-r-114
+    note: 乗り心地の章。1/4 車両モデルと、ばね上の固有振動数
+  - kind: book
+    title: Race Car Vehicle Dynamics
+    author: W. F. Milliken, D. L. Milliken
+    publisher: SAE International
+    year: 1995
+    note: サスペンションの章。レバー比（モーションレシオ）の 2 乗でホイールレートが決まること
+  - kind: book
+    title: Motorcycle Dynamics (2nd ed.)
+    author: V. Cossalter
+    publisher: Lulu.com
+    year: 2006
+    note: 二輪車の運動力学の定番。リアサスペンションの機構と、車体姿勢（キャスター・トレール）の関係
+  - kind: book
+    title: "Motorcycle Handling and Chassis Design: the art and science"
+    author: T. Foale
+    publisher: Tony Foale（自費出版）
+    year: 2002
+    note: リアサスペンションの章。リンク式モノショックのレバー比と、プログレッシブ（ライジングレート）特性
+  - kind: book
+    title: "Numerical Recipes: The Art of Scientific Computing (3rd ed.)"
+    author: W. H. Press, S. A. Teukolsky, W. T. Vetterling, B. P. Flannery
+    publisher: Cambridge University Press
+    year: 2007
+    note: 常微分方程式の数値解法の章（4 次のルンゲ＝クッタ法）
 order: 1
 ---
 
 import Depth from '../../components/Depth.astro';
 import Tex from '../../components/Tex.astro';
+import Cite from '../../components/Cite.astro';
 import LinkageSim from '../../components/sim/LinkageSim.tsx';
 import Quiz from '../../components/Quiz.tsx';
 
@@ -35,7 +72,7 @@ import Quiz from '../../components/Quiz.tsx';
 多くのスポーツバイクやオフロードバイクの後輪は、**スイングアーム**という腕で支えられ、ピボットを中心に上下に動きます。
 その動きを受け止めるのがショック（ばね + ダンパー）です。
 
-ショックをスイングアームに直接つなぐのではなく、間に<strong>リンク（ロッカーとタイロッド）</strong>をはさむ方式を「リンク式モノショック」と呼びます。
+ショックをスイングアームに直接つなぐのではなく、間に<strong>リンク（ロッカーとタイロッド）</strong>をはさむ方式を「リンク式モノショック」と呼びます<Cite n={[4, 5]} />。
 リンクをはさむと、後輪の動きとショックの縮み方の関係を、自由に設計できるようになります。
 
 **ローダウンリンク**は、このタイロッドを長さの違う部品に交換して、シートの高さを下げるための部品です。
@@ -81,7 +118,7 @@ import Quiz from '../../components/Quiz.tsx';
 <Tex block tex="F_w = \frac{k_s}{R^2}\,x + \frac{c_s}{R^2}\,\dot{x} \quad\Longrightarrow\quad k_w = \frac{k_s}{R^2},\qquad c_w = \frac{c_s}{R^2}" />
 
 <Tex tex="R" /> が1回目に効くのは「ショックがあまり縮まないこと」、2回目に効くのは「ショックの力がてこで小さくなって後輪に伝わること」です。
-だから**ばねもダンパーも、レバー比の2乗に反比例して弱くなります**。
+だから**ばねもダンパーも、レバー比の2乗に反比例して弱くなります**<Cite n={[3, 5]} />。
 
 </Depth>
 
@@ -90,7 +127,7 @@ import Quiz from '../../components/Quiz.tsx';
 <Depth level={2} title="1/4車両モデル">
 
 後輪にかかる車体側の質量を <Tex tex="m" />、路面の高さを <Tex tex="y(t)" />、車体の上下変位を <Tex tex="z(t)" /> とします。
-タイヤを剛体とみなし、つり合いの位置のまわりで考えると、運動方程式は次の2階線形微分方程式になります。
+タイヤを剛体とみなし、つり合いの位置のまわりで考えると、運動方程式は次の2階線形微分方程式になります<Cite n={[1, 2]} />。
 
 <Tex block tex="m\ddot{z} + c_w(\dot{z} - \dot{y}) + k_w(z - y) = 0" />
 
@@ -109,7 +146,7 @@ import Quiz from '../../components/Quiz.tsx';
 
 <Depth level={2} title="シミュレーターの中で解いていること">
 
-シミュレーターの段差のグラフは、上の運動方程式を、レバー比が一定でない実際の機構のまま、**4次のルンゲ＝クッタ法**で数値的に解いたものです。
+シミュレーターの段差のグラフは、上の運動方程式を、レバー比が一定でない実際の機構のまま、**4次のルンゲ＝クッタ法**で数値的に解いたものです<Cite n={6} />。
 時間を 0.5 ms ずつ進めながら、その瞬間のリンクの形からばねとダンパーの力を計算しています。
 式で手計算できない問題も、こうして数値計算で確かめるのが、今の設計の現場のやり方です。
 
@@ -128,7 +165,7 @@ import Quiz from '../../components/Quiz.tsx';
 
 <Tex block tex="k_w(x) = \frac{dF_w}{dx} = k_s\Bigl(g'(x)^2 + \bigl(g(x)+s_p\bigr)\,g''(x)\Bigr)" />
 
-第1項 <Tex tex="k_s/R^2" /> が、さっきの単純な式です。第2項は、レバー比がストロークとともに小さくなる（<Tex tex="g'' > 0" />）とき正になり、**奥へ行くほど硬くなる**性質（プログレッシブ特性）を生みます。
+第1項 <Tex tex="k_s/R^2" /> が、さっきの単純な式です。第2項は、レバー比がストロークとともに小さくなる（<Tex tex="g'' > 0" />）とき正になり、**奥へ行くほど硬くなる**性質（プログレッシブ特性）を生みます<Cite n={5} />。
 
 シミュレーターの架空車両では、レバー比はサグ位置で約7%増えますが、ホイールレートの低下は約9%にとどまります。
 単純な <Tex tex="1/R^2" /> の式なら約13%のはずです。差が出るのは、ローダウンで沈み込みが増え、プログレッシブ特性の効く深い位置でつり合うからです。
@@ -139,7 +176,7 @@ import Quiz from '../../components/Quiz.tsx';
 
 - **残りストロークが減る**：サグが増えるぶん、段差で底付きしやすくなる。プリロードやばねレートの見直しが必要になることがある。
 - **減衰も弱くなる**：揺れが収まりにくくなるので、ダンパーの減衰調整（あれば）を強めに合わせ直す。
-- **車体の姿勢が変わる**：後ろだけ下がると、キャスター角が寝てトレールが増え、ハンドリングが重くなる。フロントフォークの突き出し量で前後のバランスを取ることが多い。
+- **車体の姿勢が変わる**：後ろだけ下がると、キャスター角が寝てトレールが増え、ハンドリングが重くなる。フロントフォークの突き出し量で前後のバランスを取ることが多い<Cite n={4} />。
 - **周辺部品**：最低地上高、サイドスタンドの角度、チェーンの張りなども確認が必要。
 
 メーカーが最初からローダウン仕様を設定する場合は、リンクだけでなく、ばねレートや減衰特性まで含めて合わせ込んでいます。
