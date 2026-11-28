@@ -1,0 +1,97 @@
+---
+import { getCollection, render } from 'astro:content';
+import { areaById } from '../../data/areas';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('processes', (e) => !e.data.draft);
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const area = areaById(entry.data.area);
+const proc = area?.processes.find((p) => p.id === entry.data.process);
+const idx = area?.processes.findIndex((p) => p.id === entry.data.process) ?? 0;
+---
+
+<Base title={entry.data.title} description={entry.data.lead} showDepth>
+  <div class="container-x">
+    <nav class="mt-6 text-sm" aria-label="パンくず" style="color:var(--ink-soft)">
+      <a href={url('map/')}>工場マップ</a>
+      <span aria-hidden="true"> / </span>
+      <span>{area?.no}. {area?.name}</span>
+      <span aria-hidden="true"> / </span>
+      <span>{proc?.name}</span>
+    </nav>
+
+    <header class="mt-6 mb-8 grid gap-6 md:grid-cols-[1fr_280px] md:items-end">
+      <div>
+        <p class="tag">AREA {String(area?.no).padStart(2, '0')} · {area?.en} · STEP {idx + 1}</p>
+        <h1 class="mt-1 text-3xl font-black leading-tight md:text-5xl">{entry.data.title}</h1>
+        <p class="mt-4 text-lg" style="max-width:40em">{entry.data.lead}</p>
+      </div>
+      <aside class="card p-4 text-sm">
+        <p class="tag">PROCESS FLOW</p>
+        <ol class="mt-2 space-y-1">
+          {
+            area?.processes.map((p, i) => (
+              <li class="flex items-center gap-2">
+                <span
+                  class="mono inline-flex h-6 w-6 items-center justify-center rounded-full text-xs"
+                  style={
+                    p.id === proc?.id
+                      ? 'background:var(--accent);color:var(--accent-ink)'
+                      : 'border:1px solid var(--line)'
+                  }
+                >
+                  {i + 1}
+                </span>
+                {p.slug ? (
+                  <a href={url(`process/${p.slug}/`)}>{p.name}</a>
+                ) : (
+                  <span style="color:var(--ink-soft)">{p.name}（準備中）</span>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+      </aside>
+    </header>
+
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_260px]">
+      <article class="prose-mm min-w-0">
+        <Content />
+      </article>
+
+      <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
+        <div class="card p-4 text-sm">
+          <p class="tag">高校の教科とつながる</p>
+          <ul class="mt-2 list-disc space-y-1 pl-5">
+            {entry.data.subjects.map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
+        <div class="card p-4 text-sm">
+          <p class="tag">これを学ぶなら</p>
+          <ul class="mt-2 list-disc space-y-1 pl-5">
+            {entry.data.departments.map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
+        {
+          entry.data.references.length > 0 && (
+            <div class="card p-4 text-xs" style="color:var(--ink-soft)">
+              <p class="tag">REFERENCES</p>
+              <ul class="mt-2 list-disc space-y-1 pl-5">
+                {entry.data.references.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+        <a class="btn btn-ghost w-full justify-center" href={url('map/')}>← 工場マップへ戻る</a>
+      </aside>
+    </div>
+  </div>
+</Base>

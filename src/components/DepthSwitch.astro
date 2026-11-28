@@ -1,0 +1,80 @@
+---
+const levels = [
+  { v: '1', label: '見る', hint: '高校生向け', color: 'var(--d1)' },
+  { v: '2', label: '理解する', hint: '工学部生向け', color: 'var(--d2)' },
+  { v: '3', label: '現場の目', hint: '製造業の方向け', color: 'var(--d3)' },
+];
+---
+
+<div class="depth-switch" role="radiogroup" aria-label="解説の深さ">
+  <span class="tag hidden sm:inline">DEPTH</span>
+  {
+    levels.map((l) => (
+      <button type="button" role="radio" data-v={l.v} title={l.hint} style={`--c:${l.color}`}>
+        <span class="dot" aria-hidden="true" />
+        {l.label}
+      </button>
+    ))
+  }
+</div>
+
+<style>
+  .depth-switch {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+  }
+  .depth-switch .tag {
+    padding-inline: 8px 4px;
+  }
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 2px solid var(--c);
+  }
+  button[aria-checked='true'] {
+    background: color-mix(in oklab, var(--c) 16%, transparent);
+    color: var(--ink);
+  }
+  button[aria-checked='true'] .dot {
+    background: var(--c);
+  }
+</style>
+
+<script>
+  function sync() {
+    const cur = document.documentElement.dataset.depth ?? '1';
+    for (const b of document.querySelectorAll<HTMLButtonElement>('.depth-switch button')) {
+      b.setAttribute('aria-checked', String(b.dataset.v === cur));
+    }
+  }
+  for (const b of document.querySelectorAll<HTMLButtonElement>('.depth-switch button')) {
+    b.addEventListener('click', () => {
+      const v = b.dataset.v ?? '1';
+      document.documentElement.dataset.depth = v;
+      try {
+        localStorage.setItem('mm:depth', v);
+      } catch {}
+      sync();
+    });
+  }
+  sync();
+</script>

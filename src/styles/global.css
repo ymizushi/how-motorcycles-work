@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+/* ============================================================
+   デザイントークン：図面（ブループリント）調
+   ライト = 製図用紙 / ダーク = 青焼き
+   ============================================================ */
+:root {
+  --paper: #f4f1ea;
+  --paper-2: #ebe6db;
+  --ink: #1b2a3a;
+  --ink-soft: #4a5a6b;
+  --line: #c9c1b0;
+  --grid: rgb(27 42 58 / 0.06);
+  --accent: #e2561d; /* 安全オレンジ */
+  --accent-ink: #ffffff;
+  --cyan: #0f6f8c;
+  --ok: #2c7a4b;
+  --ng: #b3261e;
+  --card: #fffdf8;
+  --shadow: 0 1px 0 rgb(27 42 58 / 0.08), 0 8px 24px -12px rgb(27 42 58 / 0.25);
+
+  --d1: #2c7a4b; /* 見る */
+  --d2: #0f6f8c; /* 理解する */
+  --d3: #9a4b00; /* 現場の目 */
+
+  --font-sans: "Noto Sans JP", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0d1b2a;
+    --paper-2: #12263a;
+    --ink: #e3edf5;
+    --ink-soft: #9db2c4;
+    --line: #2a4560;
+    --grid: rgb(140 190 230 / 0.07);
+    --accent: #ff7a3d;
+    --accent-ink: #0d1b2a;
+    --cyan: #5fc4e2;
+    --ok: #63c98a;
+    --ng: #ff8a80;
+    --card: #10223a;
+    --shadow: 0 1px 0 rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+    --d1: #63c98a;
+    --d2: #5fc4e2;
+    --d3: #f0a35a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0d1b2a;
+  --paper-2: #12263a;
+  --ink: #e3edf5;
+  --ink-soft: #9db2c4;
+  --line: #2a4560;
+  --grid: rgb(140 190 230 / 0.07);
+  --accent: #ff7a3d;
+  --accent-ink: #0d1b2a;
+  --cyan: #5fc4e2;
+  --ok: #63c98a;
+  --ng: #ff8a80;
+  --card: #10223a;
+  --shadow: 0 1px 0 rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --d1: #63c98a;
+  --d2: #5fc4e2;
+  --d3: #f0a35a;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  background: var(--paper);
+}
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.container-x {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+.mono {
+  font-family: var(--font-mono);
+}
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.7em 1.3em;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+/* ============================================================
+   深さ（3レベル）切り替え：html[data-depth] で表示を制御
+   1=見る / 2=理解する / 3=現場の目（累積表示）
+   ============================================================ */
+html[data-depth="1"] .depth-2,
+html[data-depth="1"] .depth-3,
+html[data-depth="2"] .depth-3 {
+  display: none;
+}
+
+/* ============================================================
+   記事本文
+   ============================================================ */
+.prose-mm {
+  font-size: 1.02rem;
+}
+.prose-mm h2 {
+  font-size: 1.45rem;
+  margin: 2.6em 0 0.6em;
+  padding-bottom: 0.3em;
+  border-bottom: 2px solid var(--ink);
+  line-height: 1.4;
+}
+.prose-mm h3 {
+  font-size: 1.15rem;
+  margin: 1.8em 0 0.4em;
+}
+.prose-mm p,
+.prose-mm ul,
+.prose-mm ol {
+  margin: 0.8em 0;
+}
+.prose-mm ul {
+  list-style: disc;
+  padding-left: 1.4em;
+}
+.prose-mm ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+.prose-mm strong {
+  background: linear-gradient(transparent 62%, color-mix(in oklab, var(--accent) 28%, transparent) 0);
+}
+.prose-mm table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  margin: 1em 0;
+  display: block;
+  overflow-x: auto;
+}
+.prose-mm th,
+.prose-mm td {
+  border: 1px solid var(--line);
+  padding: 0.5em 0.8em;
+  text-align: left;
+  vertical-align: top;
+}
+.prose-mm th {
+  background: var(--paper-2);
+  white-space: nowrap;
+}
+.prose-mm code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--paper-2);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

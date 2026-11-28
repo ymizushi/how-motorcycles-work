@@ -1,0 +1,21 @@
+---
+/** ビルド時に KaTeX で数式を HTML 化する（ブラウザ側 JS 不要）。 */
+import katex from 'katex';
+
+interface Props {
+  tex: string;
+  /** true でブロック表示（中央寄せ・独立行） */
+  block?: boolean;
+}
+const { tex, block = false } = Astro.props;
+const html = katex.renderToString(tex, { displayMode: block, throwOnError: false });
+---
+
+{block ? <div class="tex-block" set:html={html} /> : <span set:html={html} />}
+
+<style>
+  .tex-block {
+    overflow-x: auto;
+    padding: 0.4em 0;
+  }
+</style>

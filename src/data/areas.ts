@@ -1,0 +1,155 @@
+/**
+ * 工場のエリア（大工程）と、その中の工程の一覧。
+ * マップ・ナビゲーション・分解ビューはすべてここを参照する。
+ * 工程ページ（MDX）があるものは `slug` を持ち、`src/content/processes/<slug>.mdx` と対応する。
+ */
+
+export type Process = {
+  id: string;
+  name: string;
+  /** 対応する MDX の slug。まだページが無ければ undefined。 */
+  slug?: string;
+};
+
+export type Area = {
+  id: string;
+  no: number;
+  name: string;
+  en: string;
+  summary: string;
+  /** マップ上の配置（グリッド座標, 列×行） */
+  pos: { col: number; row: number };
+  processes: Process[];
+};
+
+export const areas: Area[] = [
+  {
+    id: 'design',
+    no: 0,
+    name: '企画・設計',
+    en: 'DESIGN',
+    summary: '要求仕様をまとめ、CAD/CAEで形と強さを決める。',
+    pos: { col: 0, row: 0 },
+    processes: [
+      { id: 'spec', name: '要求仕様' },
+      { id: 'cad', name: 'CAD・CAE解析' },
+      { id: 'proto', name: '試作・評価' },
+    ],
+  },
+  {
+    id: 'material',
+    no: 1,
+    name: '素材',
+    en: 'MATERIAL',
+    summary: '鋼・アルミ・樹脂…部品ごとに最適な材料を選ぶ。',
+    pos: { col: 1, row: 0 },
+    processes: [
+      { id: 'steel', name: '鋼板・鋼管' },
+      { id: 'alloy', name: 'アルミ合金' },
+      { id: 'resin', name: '樹脂・複合材' },
+    ],
+  },
+  {
+    id: 'frame',
+    no: 2,
+    name: 'フレーム',
+    en: 'FRAME',
+    summary: '車体の骨格。曲げ・鋳造・溶接でつくる。',
+    pos: { col: 2, row: 0 },
+    processes: [
+      { id: 'bend', name: 'パイプ曲げ' },
+      { id: 'cast', name: '鋳造' },
+      { id: 'weld', name: '溶接' },
+      { id: 'coat', name: '塗装' },
+    ],
+  },
+  {
+    id: 'engine',
+    no: 3,
+    name: 'エンジン',
+    en: 'ENGINE',
+    summary: '心臓部。ダイカスト・鍛造・精密加工・組立。',
+    pos: { col: 3, row: 0 },
+    processes: [
+      { id: 'diecast', name: 'ダイカスト' },
+      { id: 'forge', name: '鍛造' },
+      { id: 'machining', name: '機械加工' },
+      { id: 'assy', name: 'エンジン組立' },
+    ],
+  },
+  {
+    id: 'tank',
+    no: 4,
+    name: '燃料タンク',
+    en: 'FUEL TANK',
+    summary: '一枚の鋼板を、継ぎ目の少ない立体へ。',
+    pos: { col: 3, row: 1 },
+    processes: [
+      { id: 'press', name: 'プレス（深絞り）', slug: 'tank-press' },
+      { id: 'seam', name: 'シーム溶接' },
+      { id: 'polish', name: '研磨' },
+    ],
+  },
+  {
+    id: 'exterior',
+    no: 5,
+    name: '外装',
+    en: 'EXTERIOR',
+    summary: 'カウルやカバーを樹脂で成形し、塗装する。',
+    pos: { col: 2, row: 1 },
+    processes: [
+      { id: 'mold', name: '射出成形' },
+      { id: 'paint', name: '塗装' },
+    ],
+  },
+  {
+    id: 'electric',
+    no: 6,
+    name: '電装',
+    en: 'ELECTRICAL',
+    summary: 'ハーネス・ECU・センサで車体に神経を通す。',
+    pos: { col: 1, row: 1 },
+    processes: [
+      { id: 'harness', name: 'ワイヤーハーネス' },
+      { id: 'ecu', name: 'ECU・センサ' },
+    ],
+  },
+  {
+    id: 'assembly',
+    no: 7,
+    name: '組み立て',
+    en: 'ASSEMBLY',
+    summary: '数百点の部品を、決められた時間内に一台へ。',
+    pos: { col: 0, row: 1 },
+    processes: [
+      { id: 'line', name: 'ライン方式' },
+      { id: 'cell', name: 'セル方式' },
+    ],
+  },
+  {
+    id: 'inspection',
+    no: 8,
+    name: '検査',
+    en: 'INSPECTION',
+    summary: '走る・止まる・曲がるを、全数で確かめる。',
+    pos: { col: 0, row: 2 },
+    processes: [
+      { id: 'final', name: '完成車検査' },
+      { id: 'qa', name: '品質保証・SPC' },
+    ],
+  },
+  {
+    id: 'beyond',
+    no: 9,
+    name: '出荷とその先',
+    en: 'BEYOND',
+    summary: '届けて、使われて、また素材へ還る。',
+    pos: { col: 1, row: 2 },
+    processes: [
+      { id: 'logistics', name: '物流' },
+      { id: 'recycle', name: 'リサイクル' },
+    ],
+  },
+];
+
+export const areaById = (id: string) => areas.find((a) => a.id === id);

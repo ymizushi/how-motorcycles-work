@@ -1,0 +1,192 @@
+---
+import { areas } from '../../data/areas';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const W = 220;
+const H = 150;
+const G = 24;
+const O = 24;
+const x = (c: number) => O + c * (W + G);
+const y = (r: number) => O + r * (H + G);
+const cx = (c: number) => x(c) + W / 2;
+const cy = (r: number) => y(r) + H / 2;
+const route = areas.map((a, i) => `${i === 0 ? 'M' : 'L'}${cx(a.pos.col)} ${cy(a.pos.row)}`).join(' ');
+const vbW = O * 2 + 4 * W + 3 * G;
+const vbH = O * 2 + 3 * H + 2 * G;
+const allSlugs = areas.flatMap((a) => a.processes.filter((p) => p.slug).map((p) => p.slug as string));
+---
+
+<Base title="工場マップ">
+  <section class="container-x pt-10">
+    <p class="tag">FACTORY MAP — PLANT No.07</p>
+    <h1 class="text-3xl font-black md:text-4xl">工場マップ</h1>
+    <p class="mt-2" style="color:var(--ink-soft)">
+      オレンジの線が見学ルート。エリアを選ぶと、その中の工程が下に表示されます。
+      <span class="mono text-sm">●</span> は公開中のページがあるエリアです。
+    </p>
+
+    <div class="card mt-6 overflow-hidden p-2 md:p-4">
+      <svg viewBox={`0 0 ${vbW} ${vbH}`} class="block h-auto w-full" role="group" aria-label="工場の平面図">
+        <defs>
+          <pattern id="floor" width="12" height="12" patternUnits="userSpaceOnUse">
+            <path d="M12 0H0V12" fill="none" stroke="var(--line)" stroke-width="0.5"></path>
+          </pattern>
+        </defs>
+        <rect x="4" y="4" width={vbW - 8} height={vbH - 8} rx="14" fill="url(#floor)" stroke="var(--ink)" stroke-width="2"></rect>
+
+        <path d={route} fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.22"></path>
+        <path id="route" d={route} fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="8 8" stroke-linejoin="round">
+          <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite"></animate>
+        </path>
+
+        {
+          areas.map((a) => {
+            const ready = a.processes.some((p) => p.slug);
+            return (
+              <a href={`#area-${a.id}`} class="zone" data-area={a.id} aria-label={`${a.no}. ${a.name}`}>
+                <rect x={x(a.pos.col)} y={y(a.pos.row)} width={W} height={H} rx="10" class="zone-bg" />
+                <text x={x(a.pos.col) + 16} y={y(a.pos.row) + 30} class="zone-no">
+                  {String(a.no).padStart(2, '0')} {a.en}
+                </text>
+                <text x={x(a.pos.col) + 16} y={y(a.pos.row) + 64} class="zone-name">
+                  {a.name}
+                </text>
+                <text x={x(a.pos.col) + 16} y={y(a.pos.row) + 92} class="zone-sub">
+                  {a.processes.length} 工程
+                </text>
+                {ready && <circle cx={x(a.pos.col) + W - 22} cy={y(a.pos.row) + 24} r="7" fill="var(--accent)" />}
+                <g class="stamp" data-stamp-area={a.id} opacity="0">
+                  <circle cx={x(a.pos.col) + W - 40} cy={y(a.pos.row) + H - 38} r="24" fill="none" stroke="var(--ng)" stroke-width="3" />
+                  <text x={x(a.pos.col) + W - 40} y={y(a.pos.row) + H - 33} text-anchor="middle" class="stamp-t">
+                    見学済
+                  </text>
+                </g>
+              </a>
+            );
+          })
+        }
+
+        <g transform={`translate(${x(2)} ${y(2)})`}>
+          <rect width={W * 2 + G} height={H} rx="10" fill="none" stroke="var(--line)" stroke-dasharray="6 6"></rect>
+          <text x="20" y="40" class="zone-no">STAMP CARD</text>
+          <text x="20" y="80" class="zone-name" id="stamp-count">0 / {allSlugs.length}</text>
+          <text x="20" y="110" class="zone-sub">各工程ページのミニクイズに全問正解でスタンプ</text>
+        </g>
+
+        <circle r="7" fill="var(--accent)">
+          <animateMotion dur="14s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#route"></mpath>
+          </animateMotion>
+        </circle>
+      </svg>
+    </div>
+  </section>
+
+  <section class="container-x mt-10">
+    <h2 class="text-2xl font-black">エリアと工程</h2>
+    <div class="mt-4 grid gap-4 md:grid-cols-2">
+      {
+        areas.map((a) => (
+          <div id={`area-${a.id}`} class="card area-card scroll-mt-24 p-5">
+            <p class="mono text-xs" style="color:var(--ink-soft)">
+              AREA {String(a.no).padStart(2, '0')} · {a.en}
+            </p>
+            <h3 class="text-xl font-black">{a.name}</h3>
+            <p class="mt-1 text-sm" style="color:var(--ink-soft)">
+              {a.summary}
+            </p>
+            <ol class="mt-3 space-y-1 text-sm">
+              {a.processes.map((p, i) => (
+                <li class="flex gap-2">
+                  <span class="mono" style="color:var(--ink-soft)">
+                    {a.no}-{i + 1}
+                  </span>
+                  {p.slug ? (
+                    <a href={url(`process/${p.slug}/`)} class="font-bold" style="color:var(--accent)">
+                      {p.name} →
+                    </a>
+                  ) : (
+                    <span>
+                      {p.name} <span style="color:var(--ink-soft)">（準備中）</span>
+                    </span>
+                  )}
+                  {p.slug && (
+                    <span class="stamp-inline mono text-xs" data-stamp={p.slug} hidden>
+                      ✔ 見学済
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .zone {
+    cursor: pointer;
+  }
+  .zone-bg {
+    fill: var(--card);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    transition: fill 0.15s;
+  }
+  .zone:hover .zone-bg,
+  .zone:focus-visible .zone-bg {
+    fill: color-mix(in oklab, var(--accent) 12%, var(--card));
+  }
+  .zone-no {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    fill: var(--ink-soft);
+  }
+  .zone-name {
+    font-size: 26px;
+    font-weight: 900;
+    fill: var(--ink);
+  }
+  .zone-sub {
+    font-size: 14px;
+    fill: var(--ink-soft);
+  }
+  .stamp-t {
+    font-size: 12px;
+    font-weight: 900;
+    fill: var(--ng);
+  }
+  .area-card:target {
+    outline: 3px solid var(--accent);
+  }
+  .stamp-inline {
+    color: var(--ok);
+  }
+</style>
+
+<script>
+  import { areas } from '../../data/areas';
+  import { getStamps } from '../../lib/stamps';
+
+  function paint() {
+    const s = new Set(getStamps());
+    const total = areas.flatMap((a) => a.processes.filter((p) => p.slug)).length;
+    const done = areas.flatMap((a) => a.processes.filter((p) => p.slug && s.has(p.slug))).length;
+    const c = document.getElementById('stamp-count');
+    if (c) c.textContent = `${done} / ${total}`;
+    for (const a of areas) {
+      const slugs = a.processes.filter((p) => p.slug).map((p) => p.slug as string);
+      const any = slugs.some((x) => s.has(x));
+      document.querySelector(`[data-stamp-area="${a.id}"]`)?.setAttribute('opacity', any ? '1' : '0');
+    }
+    for (const el of document.querySelectorAll<HTMLElement>('[data-stamp]')) {
+      el.hidden = !s.has(el.dataset.stamp ?? '');
+    }
+  }
+  paint();
+  window.addEventListener('mm:stamps', paint);
+</script>

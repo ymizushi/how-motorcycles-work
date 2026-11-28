@@ -1,0 +1,91 @@
+---
+import '../styles/global.css';
+import 'katex/dist/katex.min.css';
+import DepthSwitch from '../components/DepthSwitch.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** 深さ切り替えをヘッダーに出すか（工程ページのみ） */
+  showDepth?: boolean;
+}
+const {
+  title,
+  description = '設計から出荷まで、バイク1台ができるまでを工学の目で見学するWebコンテンツ。',
+  showDepth = false,
+} = Astro.props;
+const siteName = 'バイクができるまで';
+const fullTitle = title === siteName ? siteName : `${title}｜${siteName}`;
+const path = Astro.url.pathname;
+const nav = [
+  { href: url('map/'), label: '工場マップ', match: '/map' },
+  { href: url('parts/'), label: '分解ビュー', match: '/parts' },
+  { href: url('about/'), label: 'このサイトについて', match: '/about' },
+];
+---
+
+<!doctype html>
+<html lang="ja" data-depth="1">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      // 深さ設定をちらつきなく復元
+      try {
+        const d = localStorage.getItem('mm:depth');
+        if (d === '1' || d === '2' || d === '3') document.documentElement.dataset.depth = d;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only">本文へスキップ</a>
+    <header class="sticky top-0 z-30 border-b backdrop-blur" style="border-color:var(--line);background:color-mix(in oklab,var(--paper) 86%,transparent)">
+      <div class="container-x flex flex-wrap items-center gap-x-6 gap-y-2 py-3">
+        <a href={url()} class="flex items-center gap-2 no-underline">
+          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="8" cy="22" r="6" fill="none" stroke="currentColor" stroke-width="2.2"></circle>
+            <circle cx="24" cy="22" r="6" fill="none" stroke="currentColor" stroke-width="2.2"></circle>
+            <path d="M8 22 L14 12 H20 L24 22 M14 12 L12 8 H9 M20 12 L22 8" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-black tracking-wide">{siteName}</span>
+        </a>
+        <nav class="flex gap-4 text-sm" aria-label="メイン">
+          {
+            nav.map((n) => (
+              <a
+                href={n.href}
+                class="no-underline hover:underline"
+                aria-current={path.includes(n.match) ? 'page' : undefined}
+                style={path.includes(n.match) ? 'color:var(--accent);font-weight:700' : ''}
+              >
+                {n.label}
+              </a>
+            ))
+          }
+        </nav>
+        {showDepth && <div class="ml-auto"><DepthSwitch /></div>}
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="mt-24 border-t py-10 text-sm" style="border-color:var(--line);color:var(--ink-soft)">
+      <div class="container-x flex flex-wrap justify-between gap-4">
+        <p>© バイクができるまで プロジェクト ── 架空の工場・架空の車種で、ものづくりの原理を紹介しています。</p>
+        <p>記載の数値は一般的な目安です。</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+---
+/**
+ * 深さレベル付きのブロック。MDX 内で
+ *   <Depth level={2} title="...">...</Depth>
+ * のように使う。level 1 は常に表示、2・3 はヘッダーの切り替えに従う。
+ */
+interface Props {
+  level: 1 | 2 | 3;
+  title?: string;
+}
+const { level, title } = Astro.props;
+const meta = {
+  1: { label: '見る', color: 'var(--d1)' },
+  2: { label: '理解する', color: 'var(--d2)' },
+  3: { label: '現場の目', color: 'var(--d3)' },
+}[level];
+---
+
+<section class={`depth-block depth-${level}`} style={`--c:${meta.color}`}>
+  <div class="head">
+    <span class="badge">LV.{level} {meta.label}</span>
+    {title && <span class="title">{title}</span>}
+  </div>
+  <div class="body"><slot /></div>
+</section>
+
+<style>
+  .depth-block {
+    margin: 1.4em 0;
+    border-left: 4px solid var(--c);
+    background: color-mix(in oklab, var(--c) 6%, var(--card));
+    border-radius: 0 10px 10px 0;
+    padding: 0.9em 1.2em 0.6em;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6em;
+  }
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--c);
+  }
+  .title {
+    font-weight: 700;
+  }
+  .body :global(> :first-child) {
+    margin-top: 0.3em;
+  }
+</style>

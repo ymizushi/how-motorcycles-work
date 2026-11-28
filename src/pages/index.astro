@@ -1,0 +1,81 @@
+---
+import { areas } from '../data/areas';
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+
+const depths = [
+  {
+    lv: 1,
+    name: '見る',
+    who: '高校生・はじめての人',
+    text: '何をしているのか、なぜそうするのかを図とアニメで。',
+    color: 'var(--d1)',
+  },
+  {
+    lv: 2,
+    name: '理解する',
+    who: '工学部生・工学部をめざす人',
+    text: '原理・材料・数式・ほかの工法との比較まで。',
+    color: 'var(--d2)',
+  },
+  {
+    lv: 3,
+    name: '現場の目',
+    who: '製造業で働く人',
+    text: '公差・サイクルタイム・不良対策・カイゼンの話。',
+    color: 'var(--d3)',
+  },
+];
+---
+
+<Base title="バイクができるまで">
+  <section class="container-x pt-16 pb-12 md:pt-24">
+    <p class="tag">ONLINE FACTORY TOUR — FICTIONAL PLANT No.07</p>
+    <h1 class="mt-3 text-4xl leading-tight font-black md:text-7xl">
+      一枚の板が、<br />
+      <span style="color:var(--accent)">走りだす</span>まで。
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg" style="color:var(--ink-soft)">
+      設計、素材、フレーム、エンジン、そして検査と出荷。架空のバイク工場を歩きながら、
+      ものづくりを支える工学を、あなたに合った深さで見学しよう。
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn" href={url('map/')}>工場マップから見学する →</a>
+      <a class="btn btn-ghost" href={url('parts/')}>分解ビューで部品から探す</a>
+    </div>
+  </section>
+
+  <section class="container-x py-10">
+    <h2 class="text-2xl font-black">3つの深さで見学できます</h2>
+    <p class="mt-2" style="color:var(--ink-soft)">各工程ページの右上で、いつでも切り替えられます。</p>
+    <div class="mt-6 grid gap-4 md:grid-cols-3">
+      {
+        depths.map((d) => (
+          <div class="card p-5" style={`border-top:4px solid ${d.color}`}>
+            <p class="mono text-xs font-bold" style={`color:${d.color}`}>LV.{d.lv}</p>
+            <p class="text-xl font-black">{d.name}</p>
+            <p class="mt-1 text-sm font-bold" style="color:var(--ink-soft)">{d.who}</p>
+            <p class="mt-3 text-sm">{d.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container-x py-10">
+    <h2 class="text-2xl font-black">見学ルート</h2>
+    <ol class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      {
+        areas.map((a) => (
+          <li class="card p-4">
+            <p class="mono text-xs" style="color:var(--ink-soft)">
+              {String(a.no).padStart(2, '0')} · {a.en}
+            </p>
+            <p class="font-black">{a.name}</p>
+            <p class="mt-1 text-xs leading-relaxed" style="color:var(--ink-soft)">{a.summary}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</Base>

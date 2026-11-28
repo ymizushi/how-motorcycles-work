@@ -1,0 +1,55 @@
+---
+/** 「数字で見る」用の数値カード群。 */
+interface Props {
+  items: { value: string; unit?: string; label: string; note?: string }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="figs">
+  {
+    items.map((it) => (
+      <div class="fig card">
+        <div class="v mono">
+          {it.value}
+          {it.unit && <span class="u">{it.unit}</span>}
+        </div>
+        <div class="l">{it.label}</div>
+        {it.note && <div class="n">{it.note}</div>}
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .figs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 1.2em 0;
+  }
+  .fig {
+    padding: 14px 16px;
+  }
+  .v {
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--accent);
+  }
+  .u {
+    font-size: 0.85rem;
+    margin-left: 0.2em;
+    color: var(--ink-soft);
+  }
+  .l {
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-top: 4px;
+  }
+  .n {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+</style>
