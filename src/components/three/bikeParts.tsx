@@ -937,6 +937,8 @@ export type PartDef = {
   dir: V3;
   /** 塗装色 */
   color: string;
+  /** しくみラボの関連ページ（slug） */
+  mechanism?: string;
   Model: () => ReactNode;
 };
 
@@ -1020,6 +1022,7 @@ export const PARTS: PartDef[] = [
     note: '後輪を支えて上下に動くスイングアームと、ばね・ダンパーで衝撃を吸収するリアショック。',
     dir: [-0.45, 0, 0],
     color: '#1d2026',
+    mechanism: 'suspension-link',
     Model: RearEnd,
   },
 ];

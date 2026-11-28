@@ -26,4 +26,30 @@ const processes = defineCollection({
   }),
 });
 
-export const collections = { processes };
+/**
+ * しくみラボ。製品の「なぜそう動くか」を、物理・数学で掘り下げるページ。
+ * 工程ページと同じく 3 つの深さで書く。
+ */
+const mechanisms = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/mechanisms' }),
+  schema: z.object({
+    title: z.string(),
+    /** 一覧カード用の短い問い（例：なぜ柔らかくなる？） */
+    question: z.string(),
+    lead: z.string(),
+    /** 分類（足回り、エンジン、車体 など） */
+    category: z.string(),
+    /** 使う数学・物理のキーワード */
+    keywords: z.array(z.string()).min(1),
+    subjects: z.array(z.string()).min(1),
+    departments: z.array(z.string()).min(1),
+    /** 関連する工程ページの slug */
+    relatedProcesses: z.array(z.string()).default([]),
+    references: z.array(z.string()).default([]),
+    /** 一覧での並び順（小さいほど先） */
+    order: z.number().default(100),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { processes, mechanisms };

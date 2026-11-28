@@ -190,6 +190,15 @@ export default function ExplodedBike() {
             </div>
             <div style={{ fontSize: '1.3rem', fontWeight: 900, marginTop: 2 }}>{part.name}</div>
             <p style={{ fontSize: '0.9rem', marginTop: 6 }}>{part.note}</p>
+            {part.mechanism && (
+              <a
+                href={url(`mechanism/${part.mechanism}/`)}
+                className="btn"
+                style={{ marginTop: 10, fontSize: '0.85rem', padding: '0.45em 1em' }}
+              >
+                しくみラボで動きを見る →
+              </a>
+            )}
             {area && (
               <>
                 <div style={{ fontSize: '0.82rem', fontWeight: 700, marginTop: 10 }}>

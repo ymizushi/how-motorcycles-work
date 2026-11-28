@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const entries = (await getCollection('mechanisms', (e) => !e.data.draft)).sort((a, b) => a.data.order - b.data.order);
+
+/** これから追加したいテーマ（準備中として表示） */
+const upcoming = [
+  {
+    category: 'エンジン',
+    title: 'クランク機構',
+    question: 'ピストンの往復が、なぜなめらかな回転になる？',
+    keywords: ['三角関数', '慣性力'],
+  },
+  {
+    category: '車体',
+    title: 'キャスター角とトレール',
+    question: '手を離しても、なぜまっすぐ走れる？',
+    keywords: ['モーメント', 'ジャイロ効果'],
+  },
+  { category: '駆動', title: 'ギヤ比と加速', question: 'ローギヤは、なぜ力強い？', keywords: ['トルク', '仕事率'] },
+];
+---
+
+<Base title="しくみラボ" description="バイクの「なぜそう動くのか」を、物理と数学で掘り下げるページ集。">
+  <section class="container-x pt-10">
+    <p class="tag">MECHANISM LAB</p>
+    <h1 class="text-3xl font-black md:text-4xl">しくみラボ</h1>
+    <p class="mt-2 max-w-3xl" style="color:var(--ink-soft)">
+      工場で組み上がったバイクは、なぜそう動くのか。部品の「しくみ」を、高校の物理・数学から微分方程式まで、
+      3つの深さで掘り下げます。シミュレーターで数字を動かしながら確かめてみよう。
+    </p>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {
+        entries.map((e) => (
+          <a href={url(`mechanism/${e.id}/`)} class="card group block p-5 no-underline transition-transform hover:-translate-y-0.5">
+            <p class="tag">{e.data.category}</p>
+            <h2 class="mt-1 text-xl font-black">{e.data.title}</h2>
+            <p class="mt-2 font-bold" style="color:var(--accent)">
+              {e.data.question}
+            </p>
+            <p class="mt-2 text-sm" style="color:var(--ink-soft)">
+              {e.data.lead}
+            </p>
+            <ul class="mt-3 flex flex-wrap gap-1.5">
+              {e.data.keywords.map((k) => (
+                <li class="mono rounded-full px-2 py-0.5 text-xs" style="border:1px solid var(--line)">
+                  {k}
+                </li>
+              ))}
+            </ul>
+          </a>
+        ))
+      }
+      {
+        upcoming.map((u) => (
+          <div class="card p-5" style="opacity:0.6">
+            <p class="tag">{u.category} · 準備中</p>
+            <h2 class="mt-1 text-xl font-black">{u.title}</h2>
+            <p class="mt-2 font-bold">{u.question}</p>
+            <ul class="mt-3 flex flex-wrap gap-1.5">
+              {u.keywords.map((k) => (
+                <li class="mono rounded-full px-2 py-0.5 text-xs" style="border:1px solid var(--line)">
+                  {k}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Base>
