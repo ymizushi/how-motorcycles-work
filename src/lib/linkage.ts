@@ -107,6 +107,30 @@ export type Travel = {
   rows: TravelRow[];
 };
 
+/**
+ * スイングアーム角 alpha でのリンク姿勢。computeTravel と同じ解の枝をたどるため、
+ * 伸び切り側（alpha = 0.35）から少しずつ角度を動かして解く。3D モデルの配置に使う。
+ */
+export function poseAtAlpha(alpha: number, L: number = GEOM.L0): Pose | null {
+  let guess = 0;
+  for (let g = -3.1; g < 3.1; g += 0.05) {
+    const p = pose(0.35, L, g);
+    if (p) {
+      guess = p.psi;
+      break;
+    }
+  }
+  const steps = 200;
+  let last: Pose | null = null;
+  for (let i = 0; i <= steps; i++) {
+    const a = 0.35 + ((alpha - 0.35) * i) / steps;
+    last = pose(a, L, guess);
+    if (!last) return null;
+    guess = last.psi;
+  }
+  return last;
+}
+
 /** タイロッド長 L でのトラベル特性を計算する */
 export function computeTravel(L: number): Travel | null {
   const poses: Pose[] = [];

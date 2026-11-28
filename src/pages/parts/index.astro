@@ -1,16 +1,52 @@
 ---
 import ExplodedBike from '../../components/three/ExplodedBike.tsx';
+import { displacementCC, SPEC, specRows } from '../../data/bikeSpec';
 import Base from '../../layouts/Base.astro';
+
+const groups = specRows();
 ---
 
-<Base title="分解ビュー" description="バイクを部品に分解し、その部品がどの工程でつくられるかをたどる3Dビュー。">
+<Base
+  title="分解ビュー"
+  description="架空のアドベンチャーバイク「Model A7」を部品に分解し、その部品がどの工程でつくられるかをたどる3Dビュー。"
+>
   <section class="container-x pt-10">
-    <p class="tag">EXPLODED VIEW — PROTOTYPE</p>
+    <p class="tag">EXPLODED VIEW — PLANT No.07 {SPEC.name}</p>
     <h1 class="text-3xl font-black md:text-4xl">分解ビュー</h1>
-    <p class="mt-2 mb-6" style="color:var(--ink-soft)">
-      ドラッグで回転、ホイールで拡大。部品をクリックすると、その部品をつくる工程へ進めます。
-      <span class="text-sm">（形状は説明用の簡略モデルです）</span>
+    <p class="mt-2 mb-6 max-w-3xl" style="color:var(--ink-soft)">
+      PLANT No.07 でつくる架空の{SPEC.category}「{SPEC.name}」（水冷並列2気筒・{Math.round(displacementCC())} cm³）。
+      ドラッグで回転、ホイールで拡大。部品をクリックすると、その部品をつくる工程やしくみへ進めます。
     </p>
     <ExplodedBike client:only="react" />
+  </section>
+
+  <section class="container-x mt-12">
+    <h2 class="text-2xl font-black">主要諸元</h2>
+    <p class="mt-1 text-sm" style="color:var(--ink-soft)">
+      架空の車両です。数値はミドルクラス・アドベンチャーの典型的な範囲をもとに決めたもので、3Dモデルの寸法もこの諸元から計算しています。
+    </p>
+    <div class="mt-4 grid gap-4 lg:grid-cols-3">
+      {
+        groups.map((g) => (
+          <div class="card p-4">
+            <p class="tag">{g.group}</p>
+            <table class="mt-2 w-full text-sm" style="border-collapse:collapse">
+              <tbody>
+                {g.rows.map(([k, v]) => (
+                  <tr>
+                    <th class="py-1.5 pr-3 text-left align-top font-normal whitespace-nowrap" style="color:var(--ink-soft);border-bottom:1px solid var(--line)">
+                      {k}
+                    </th>
+                    <td class="py-1.5 align-top" style="border-bottom:1px solid var(--line)">
+                      {v}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))
+      }
+    </div>
   </section>
 </Base>
