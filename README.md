@@ -34,19 +34,24 @@ pnpm format     # Biome で整形
 src/
   data/areas.ts            工場のエリア・工程一覧（マップ・ナビ・分解ビューの元データ）
   content/processes/*.mdx  工程ページ（1ファイル = 1工程）
+  content/mechanisms/*.mdx しくみラボ（製品・機械のしくみの解説）
+  content/visits/*.mdx     リアル見学（実在の工場・博物館の見学レポート）
   components/
     Depth.astro            深さレベル付きブロック
     Tex.astro              数式
     Figures.astro          「数字で見る」カード
     PressAnimation.astro   SVG アニメーション例
     Quiz.tsx               ミニクイズ（全問正解で見学スタンプ）
-    sim/                   シミュレーター
+    sim/                   シミュレーター・計算ツール
+    visit/                 見学レポート用の部品（Photo, Note）
     three/                 3D コンポーネント
   pages/
     index.astro            トップ
     map/                   工場マップ
     parts/                 3D 分解ビュー
     process/[slug].astro   工程ページのテンプレート
+    mechanism/             しくみラボ（一覧・テンプレート）
+    visits/                リアル見学（一覧・テンプレート）
 ```
 
 ## 工程ページの追加方法
@@ -57,6 +62,16 @@ src/
 3. `src/data/areas.ts` の該当工程に `slug: '<slug>'` を追加する。マップと分解ビューにリンクが出ます。
 
 本文では、`<Depth level={1|2|3}>` で深さごとにブロックを分けます。
+フロントマターの `defaultDepth` で、読者がまだ深さを選んでいないときの初期値を決められます（工程ページは 1、しくみラボは 2 が既定）。
+
+## 見学レポートの追加方法
+
+1. `src/content/visits/<slug>.mdx` を作る（`machine-tool-museum.mdx` の下書きをひな形に）。
+2. 写真は同じフォルダの `images/` に置き、`import p1 from './images/xxx.jpg'` → `<Photo src={p1} alt="…" caption="…" />` で入れる。
+   書き手が撮影し、施設の撮影・公開ルールで問題ないものだけを使う。
+3. `<Note kind="engineering|student|tips">` で「工学の目で見る」「高校生・学生へ」「見学のヒント」の囲みを入れる。
+4. 施設の事実（沿革・展示内容）は公式情報で確認し、`officialUrl` に公式サイトを入れる。
+5. 書き上がったら `draft: true` を外すと公開される。
 
 ## デプロイ（GitHub Pages）
 

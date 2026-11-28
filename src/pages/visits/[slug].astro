@@ -1,0 +1,124 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+import { KIND_LABEL, relatedKind, visitedLabel } from '../../lib/visits';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('visits', (e) => !e.data.draft);
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+
+const mechanisms = await getCollection('mechanisms');
+const processes = await getCollection('processes');
+const related = d.related
+  .map((r) => {
+    const k = relatedKind(r);
+    if (!k) return null;
+    const list = k.collection === 'mechanisms' ? mechanisms : processes;
+    const hit = list.find((e) => e.id === k.slug);
+    if (!hit) return null;
+    return {
+      href: url(`${k.collection === 'mechanisms' ? 'mechanism' : 'process'}/${k.slug}/`),
+      label: hit.data.title,
+      kind: k.collection === 'mechanisms' ? 'しくみラボ' : '工程',
+    };
+  })
+  .filter((r) => r !== null);
+const published = d.published.toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<Base title={d.title} description={d.lead}>
+  <div class="container-x">
+    <nav class="mt-6 text-sm" aria-label="パンくず" style="color:var(--ink-soft)">
+      <a href={url('visits/')}>リアル見学</a>
+      <span aria-hidden="true"> / </span>
+      <span>{d.place}</span>
+    </nav>
+
+    <header class="mt-6 mb-8">
+      <p class="tag">REAL VISIT · {KIND_LABEL[d.kind]} · {d.prefecture}</p>
+      <h1 class="mt-1 text-3xl leading-tight font-black md:text-5xl">{d.title}</h1>
+      <p class="mt-3 text-lg" style="max-width:42em">{d.lead}</p>
+      <p class="mt-3 text-sm" style="color:var(--ink-soft)">
+        文：{d.author} ／ {visitedLabel(d.visited)}訪問 ／ {published} 公開
+      </p>
+    </header>
+
+    {
+      d.cover && (
+        <figure class="mb-10">
+          <Image
+            src={d.cover}
+            alt={d.coverAlt ?? ''}
+            widths={[640, 1120, 1600]}
+            sizes="(min-width: 1120px) 1088px, 100vw"
+            class="card w-full object-cover"
+            style="max-height:520px"
+          />
+        </figure>
+      )
+    }
+
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <article class="prose-mm min-w-0">
+        <Content />
+      </article>
+
+      <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
+        <div class="card p-4 text-sm">
+          <p class="tag">施設情報（訪問時点）</p>
+          <dl class="mt-2 space-y-1">
+            <div class="flex gap-2">
+              <dt class="w-14 shrink-0" style="color:var(--ink-soft)">施設</dt>
+              <dd class="font-bold">{d.place}</dd>
+            </div>
+            <div class="flex gap-2">
+              <dt class="w-14 shrink-0" style="color:var(--ink-soft)">種別</dt>
+              <dd>{KIND_LABEL[d.kind]}</dd>
+            </div>
+            <div class="flex gap-2">
+              <dt class="w-14 shrink-0" style="color:var(--ink-soft)">所在地</dt>
+              <dd>{d.prefecture}</dd>
+            </div>
+            <div class="flex gap-2">
+              <dt class="w-14 shrink-0" style="color:var(--ink-soft)">訪問</dt>
+              <dd>{visitedLabel(d.visited)}</dd>
+            </div>
+          </dl>
+          <a class="btn mt-3 w-full justify-center" href={d.officialUrl} target="_blank" rel="noopener noreferrer">
+            公式サイトで最新情報を見る ↗
+          </a>
+          <p class="mt-2 text-xs" style="color:var(--ink-soft)">
+            見学の可否・予約・開館日などは変わることがあります。訪問前に必ず公式サイトで確認してください。
+          </p>
+        </div>
+        {
+          related.length > 0 && (
+            <div class="card p-4 text-sm">
+              <p class="tag">このサイトで予習・復習</p>
+              <ul class="mt-2 space-y-1.5">
+                {related.map((r) => (
+                  <li>
+                    <span class="tag">{r.kind}</span>
+                    <br />
+                    <a href={r.href}>{r.label} →</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+        <p class="text-xs" style="color:var(--ink-soft)">
+          このレポートは書き手個人の体験と感想で、施設やメーカーによる公式の情報・推薦ではありません。
+        </p>
+        <a class="btn btn-ghost w-full justify-center" href={url('visits/')}>← リアル見学へ戻る</a>
+      </aside>
+    </div>
+  </div>
+</Base>
