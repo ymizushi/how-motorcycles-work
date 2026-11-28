@@ -43,12 +43,6 @@ references:
     year: 2021
     url: https://monoist.itmedia.co.jp/mn/articles/2106/14/news007_3.html
     note: 締付けトルクが、ねじ面の摩擦・座面の摩擦・軸力を生む分に分かれることの解説
-  - kind: book
-    title: Manufacturing Engineering and Technology (8th ed.)
-    author: S. Kalpakjian, S. R. Schmid
-    publisher: Pearson
-    year: 2020
-    note: 機械的な締結と組立の章、品質管理（ばらつきと工程能力）の章
   - kind: company
     title: 埼玉製作所 小川エンジン工場（工場見学の案内）
     author: 本田技研工業
@@ -110,7 +104,7 @@ import Quiz from '../../components/Quiz.tsx';
 
 <Tex block tex="T = K\,d\,F \quad\Longleftrightarrow\quad F = \frac{T}{K\,d}" />
 
-<Tex tex="K" /> は潤滑の状態でおよそ 0.15〜0.25 の範囲で変わります。M8（<Tex tex="d = 8\ \text{mm}" />）のボルトに <Tex tex="F = 20\ \text{kN}" /> の軸力を出したいとき、<Tex tex="K = 0.18" /> なら
+<Tex tex="K" /> は潤滑の状態でおよそ 0.15〜0.25 の範囲で変わり、実際の値は締付け試験で確かめます<Cite n={[1, 2]} />。M8（<Tex tex="d = 8\ \text{mm}" />）のボルトに <Tex tex="F = 20\ \text{kN}" /> の軸力を出したいとき、<Tex tex="K = 0.18" /> なら
 
 <Tex block tex="T = 0.18 \times 0.008\ \text{m} \times 20000\ \text{N} \approx 29\ \text{N·m}" />
 
@@ -200,7 +194,7 @@ import Quiz from '../../components/Quiz.tsx';
 <Depth level={1}>
 
 完成したエンジンは、フレームに積まれ、車体の組み立てラインで1台のバイクになります。
-エンジンができるまでの流れを、[ダイカスト](../engine-diecast/)・[鍛造](../engine-forge/)・[機械加工](../engine-machining/)のページでもう一度たどってみてください。
+エンジンができるまでの流れを、[ダイカスト](../engine-diecast/)・[鍛造](../engine-forge/)・[機械加工](../engine-machining/)のページでもう一度たどってみてください。実際のエンジン工場には、鋳造から組立までを見学できるところもあります<Cite n={6} />。
 
 </Depth>
 

@@ -50,7 +50,3 @@ references:
 - [ ] 計算例をもう一度手で検算した
 - [ ] `areas.ts` の工程に `slug` を付けた
 - [ ] `pnpm lint` と `pnpm build` が通る
-
-## まだ基準に合わせていないページ
-
-- `tank-press.mdx`、`suspension-link.mdx`、`mother-machine.mdx`：参考文献が文字列 2 件のまま。

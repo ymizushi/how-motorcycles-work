@@ -20,13 +20,54 @@ departments:
 relatedProcesses:
   - tank-press
 references:
-  - 精密工学・生産加工の教科書（工作機械の構造、母性原理、熱変位）
-  - 計測工学の教科書（誤差とばらつき、平均化効果）
+  - kind: book
+    title: 機械工作法（増補）
+    author: 平井三友・和田任弘・塚本晃久
+    publisher: コロナ社（機械系 教科書シリーズ）
+    year: 2005
+    note: 工作機械の種類と構造、切削・研削・きさげなどの仕上げ。高専・大学 1〜2 年生向け
+  - kind: book
+    title: Foundations of Mechanical Accuracy
+    author: W. R. Moore
+    publisher: Moore Special Tool Co.
+    year: 1970
+    url: https://mooretool.com/product/foundat
+    note: 3 枚すり合わせによる平面のつくり方、直定規・直角・円の分割。「精度はどこから来るか」の古典
+  - kind: book
+    title: Principles of Precision Engineering
+    author: H. Nakazawa（中沢弘）、R. Takeguchi 訳
+    publisher: Oxford University Press（原著『やさしい精密工学』の英訳）
+    year: 1994
+    note: 精密機械の設計原理を体系的にまとめた本。誤差の伝わり方と、それを小さくする考え方
+  - kind: standard
+    title: JCGM 100:2008 Evaluation of measurement data — Guide to the expression of uncertainty in measurement（GUM）
+    author: JCGM（BIPM ほか国際機関の合同委員会）
+    year: 2008
+    url: https://www.bipm.org/en/doi/10.59161/jcgm100-2008e
+    note: 測定の不確かさの国際的な指針。独立なばらつきの平均の標準偏差が σ/√N になること
+  - kind: standard
+    title: ISO 1:2022 Geometrical product specifications (GPS) — Standard reference temperature for the specification of geometrical and dimensional properties
+    author: ISO
+    year: 2022
+    note: 長さ・形の仕様の標準参照温度を 20 ℃ と定める規格
+  - kind: paper
+    title: International Status of Thermal Error Research (1990)
+    author: J. B. Bryan
+    publisher: CIRP Annals, Vol. 39, No. 2, pp. 645–656
+    year: 1990
+    url: https://doi.org/10.1016/S0007-8506(07)63001-7
+    note: 工作機械の熱変形による誤差の研究をまとめた基調論文。熱変位対策の考え方
+  - kind: book
+    title: 理科年表
+    author: 国立天文台 編
+    publisher: 丸善出版（毎年刊行）
+    note: 物理化学部の「線膨張率」の表。鉄・鋼の値（約 1.2×10⁻⁵ /K）
 order: 2
 ---
 
 import Depth from '../../components/Depth.astro';
 import Tex from '../../components/Tex.astro';
+import Cite from '../../components/Cite.astro';
 import AveragingSim from '../../components/sim/AveragingSim.tsx';
 import ThermalSim from '../../components/sim/ThermalSim.tsx';
 import Quiz from '../../components/Quiz.tsx';
@@ -54,7 +95,7 @@ import Quiz from '../../components/Quiz.tsx';
 
 工作機械で削った部品の形は、工作機械そのものの動きを写しとったものです。
 機械の案内面（刃物や台を動かすレール）がわずかに曲がっていれば、削った面もそのとおりに曲がります。
-このように「つくられたものの精度は、つくった機械の精度を超えにくい」ことを**母性原理**（転写原理）と呼びます。
+このように「つくられたものの精度は、つくった機械の精度を超えにくい」ことを**母性原理**（転写原理）と呼びます<Cite n={[1, 3]} />。
 
 コピー機でコピーをくり返すと、だんだん画質が落ちていくのと似ています。
 そうだとすると、ふしぎなことが起きます。**一番最初の精密な機械は、何でつくったのでしょう？**
@@ -72,7 +113,7 @@ import Quiz from '../../components/Quiz.tsx';
 
 そこで、**3枚**の板を用意して、A と B、B と C、C と A を順番にすり合わせます。
 3つの組み合わせがどれもぴったり合うのは、3枚とも**真っ平ら**なときだけです。
-お手本の平面がなくても、平面をつくり出せる。19世紀のイギリスで、モーズリーやホイットワースらが広めた方法です。
+お手本の平面がなくても、平面をつくり出せる。19世紀のイギリスで、モーズリーやホイットワースらが広めた方法です<Cite n={2} />。
 
 </Depth>
 
@@ -99,7 +140,7 @@ import Quiz from '../../components/Quiz.tsx';
 そのため、すり合わせのたびに板を 90° 回して重ね、ねじれを打ち消していきます。
 
 現在も、高精度な工作機械の案内面や測定用の定盤では、**きさげ**（きさげ刃で表面をわずかずつ手で削り取る作業）が使われています。
-赤い塗料を薄く塗った基準面とこすり合わせ、当たりが出た点を削る作業をくり返して、面の精度とともに、油をためる細かいくぼみもつくります。
+赤い塗料を薄く塗った基準面とこすり合わせ、当たりが出た点を削る作業をくり返して、面の精度とともに、油をためる細かいくぼみもつくります<Cite n={[1, 2]} />。
 
 </Depth>
 
@@ -111,7 +152,7 @@ import Quiz from '../../components/Quiz.tsx';
 
 <Tex block tex="\sigma_{\bar{e}} = \frac{\sigma}{\sqrt{N}}" />
 
-に小さくなります。すり合わせやラップ仕上げで、面全体がたくさんの点で同時に当たるようにすると、1点1点の誤差より、ずっと正確な面や軸が得られます。
+に小さくなります<Cite n={4} />。すり合わせやラップ仕上げで、面全体がたくさんの点で同時に当たるようにすると、1点1点の誤差より、ずっと正確な面や軸が得られます。
 精度の低い道具から、より精度の高いものを生み出せる、もう一つの理由です。
 
 </Depth>
@@ -124,7 +165,7 @@ import Quiz from '../../components/Quiz.tsx';
 
 今の工作機械は、NC（数値制御）で刃物の位置を決めます。モーターの回転だけを信じて動かす（オープンループ）と、ねじの誤差やすき間がそのまま形に出てしまいます。
 そこで、**リニアスケール**（ものさしの役目をするセンサー）で実際の位置を測り、目標との差をなくすようにモーターを動かします（クローズドループ）。
-「より正確な機械」ではなく「より正確に測れるセンサー」があれば、精度を上げられるのです。
+「より正確な機械」ではなく「より正確に測れるセンサー」があれば、精度を上げられるのです<Cite n={1} />。
 
 </Depth>
 
@@ -134,11 +175,11 @@ import Quiz from '../../components/Quiz.tsx';
 
 <Tex block tex="\Delta L = \alpha\, L\, \Delta T" />
 
-鋼の線膨張係数は <Tex tex="\alpha \approx 11.7\times 10^{-6}\ \mathrm{K^{-1}}" /> なので、長さ 1 m の部材が 1 ℃ 温まるだけで、約 12 µm 伸びます。
+鋼の線膨張係数は <Tex tex="\alpha \approx 11.7\times 10^{-6}\ \mathrm{K^{-1}}" /> なので<Cite n={7} />、長さ 1 m の部材が 1 ℃ 温まるだけで、約 12 µm 伸びます。
 µm 単位の精度が求められる加工では、これは無視できない大きさです。
 
-- 長さの基準になる温度は国際規格で 20 ℃ と決められていて、精密な測定や加工は温度を管理した部屋で行います。
-- 主軸のモーターや軸受けは回るほど発熱します。機械の中に温度センサーを置き、伸びを予測して刃物の位置を補正する機能（熱変位補正）が使われています。
+- 長さの基準になる温度は国際規格で 20 ℃ と決められていて、精密な測定や加工は温度を管理した部屋で行います<Cite n={5} />。
+- 主軸のモーターや軸受けは回るほど発熱します。機械の中に温度センサーを置き、伸びを予測して刃物の位置を補正する機能（熱変位補正）が使われています<Cite n={6} />。
 - 構造を左右対称にして、温まっても中心がずれにくい設計にするのも工夫の一つです。
 
 </Depth>
