@@ -21,6 +21,7 @@ const path = Astro.url.pathname;
 const nav = [
   { href: url('map/'), label: '工場マップ', match: '/map' },
   { href: url('parts/'), label: '分解ビュー', match: '/parts' },
+  { href: url('mechanism/'), label: 'しくみラボ', match: '/mechanism' },
   { href: url('about/'), label: 'このサイトについて', match: '/about' },
 ];
 ---
@@ -59,12 +60,12 @@ const nav = [
           </svg>
           <span class="font-black tracking-wide">{siteName}</span>
         </a>
-        <nav class="flex gap-4 text-sm" aria-label="メイン">
+        <nav class="flex flex-wrap gap-x-4 gap-y-1 text-sm" aria-label="メイン">
           {
             nav.map((n) => (
               <a
                 href={n.href}
-                class="no-underline hover:underline"
+                class="whitespace-nowrap no-underline hover:underline"
                 aria-current={path.includes(n.match) ? 'page' : undefined}
                 style={path.includes(n.match) ? 'color:var(--accent);font-weight:700' : ''}
               >
