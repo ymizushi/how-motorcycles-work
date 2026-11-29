@@ -58,7 +58,7 @@ export const areas: Area[] = [
     pos: { col: 2, row: 0 },
     processes: [
       { id: 'bend', name: 'パイプ曲げ' },
-      { id: 'cast', name: '鋳造' },
+      { id: 'cast', name: '鋳造', slug: 'frame-cast' },
       { id: 'weld', name: '溶接', slug: 'frame-weld' },
       { id: 'coat', name: '塗装', slug: 'frame-coat' },
     ],
@@ -99,7 +99,7 @@ export const areas: Area[] = [
     pos: { col: 2, row: 1 },
     processes: [
       { id: 'mold', name: '射出成形', slug: 'exterior-mold' },
-      { id: 'paint', name: '塗装' },
+      { id: 'paint', name: '塗装', slug: 'exterior-paint' },
     ],
   },
   {
@@ -122,7 +122,7 @@ export const areas: Area[] = [
     summary: '数百点の部品を、決められた時間内に一台へ。',
     pos: { col: 0, row: 1 },
     processes: [
-      { id: 'line', name: 'ライン方式' },
+      { id: 'line', name: 'ライン方式', slug: 'assembly-line' },
       { id: 'cell', name: 'セル方式' },
     ],
   },
