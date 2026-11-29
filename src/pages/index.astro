@@ -1,4 +1,5 @@
 ---
+import SiteSearch from '../components/SiteSearch.astro';
 import { areas } from '../data/areas';
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/url';
@@ -39,7 +40,10 @@ const depths = [
       設計、素材、フレーム、エンジン、そして検査と出荷。架空のバイク工場を歩きながら、
       ものづくりを支える工学を、あなたに合った深さで見学しよう。
     </p>
-    <div class="mt-8 flex flex-wrap gap-3">
+    <div class="mt-8">
+      <SiteSearch />
+    </div>
+    <div class="mt-6 flex flex-wrap gap-3">
       <a class="btn" href={url('map/')}>工場マップから見学する →</a>
       <a class="btn btn-ghost" href={url('parts/')}>分解ビューで部品から探す</a>
     </div>

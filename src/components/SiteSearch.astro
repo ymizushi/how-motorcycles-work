@@ -1,0 +1,276 @@
+---
+/**
+ * サイト内検索（用語集・工程ページ・しくみラボ）。
+ * 索引はビルド時につくってページに埋め込み、絞り込みはブラウザで行う。
+ */
+import { getCollection } from 'astro:content';
+import { areaById } from '../data/areas';
+import { glossary } from '../data/glossary';
+import { makeKey, normalize, type SearchItem } from '../lib/search';
+import { url } from '../lib/url';
+
+const termById = new Map(glossary.map((t) => [t.id, t]));
+const short = (s: string, n = 64) => (s.length > n ? `${s.slice(0, n)}…` : s);
+
+/** MDX 本文から、小見出しと <Term> の用語を拾う（本文全体は重いので入れない） */
+function bodyWords(body: string): string {
+  const headings = [...body.matchAll(/^#{2,3}\s+(.+)$/gm)].map((m) => m[1]);
+  const depthTitles = [...body.matchAll(/<Depth[^>]*title="([^"]+)"/g)].map((m) => m[1]);
+  const terms = [...body.matchAll(/<Term\s+id="([^"]+)">([^<]*)<\/Term>/g)].flatMap((m) => {
+    const t = termById.get(m[1]);
+    return [m[2], t?.term ?? '', ...(t?.aliases ?? [])];
+  });
+  const strong = [...body.matchAll(/<strong>([^<]+)<\/strong>/g)].map((m) => m[1]);
+  return normalize([...headings, ...depthTitles, ...terms, ...strong].join(' '));
+}
+
+const items: SearchItem[] = [
+  ...glossary.map((t) => ({
+    kind: 'term' as const,
+    title: t.term,
+    sub: short(t.desc),
+    href: `${url('glossary/')}#${t.id}`,
+    key: makeKey([t.term, t.reading, ...(t.aliases ?? [])]),
+    body: normalize(t.desc),
+  })),
+  ...(await getCollection('processes', (e) => !e.data.draft)).map((e) => ({
+    kind: 'process' as const,
+    title: e.data.title,
+    sub: `${areaById(e.data.area)?.name ?? ''}｜${short(e.data.lead, 48)}`,
+    href: url(`process/${e.id}/`),
+    key: makeKey([e.data.title]),
+    body: `${normalize(e.data.lead)} ${bodyWords(e.body ?? '')}`,
+  })),
+  ...(await getCollection('mechanisms', (e) => !e.data.draft)).map((e) => ({
+    kind: 'mechanism' as const,
+    title: e.data.title,
+    sub: e.data.question,
+    href: url(`mechanism/${e.id}/`),
+    key: makeKey([e.data.title]),
+    body: `${normalize([e.data.question, e.data.lead, ...e.data.keywords].join(' '))} ${bodyWords(e.body ?? '')}`,
+  })),
+];
+---
+
+<div class="site-search" data-glossary={url('glossary/')}>
+  <label for="site-search-q" class="site-search-label">用語やページをさがす</label>
+  <div class="site-search-box">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+      <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+      <path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <input
+      id="site-search-q"
+      type="search"
+      role="combobox"
+      aria-autocomplete="list"
+      aria-expanded="false"
+      aria-controls="site-search-list"
+      autocomplete="off"
+      enterkeyhint="search"
+      placeholder="例：鋳造、ボルト、くらんく、タクトタイム"
+    />
+  </div>
+  <ul id="site-search-list" class="site-search-list card" role="listbox" aria-label="検索結果" hidden></ul>
+  <p id="site-search-status" class="sr-only" aria-live="polite"></p>
+  <script type="application/json" id="site-search-data" set:html={JSON.stringify(items)} />
+</div>
+
+<style>
+  .site-search {
+    position: relative;
+    max-width: 36rem;
+  }
+  .site-search-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 0.4rem;
+  }
+  .site-search-box {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink-soft);
+  }
+  .site-search-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 25%, transparent);
+  }
+  .site-search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.75em 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+  }
+  .site-search-list {
+    position: absolute;
+    z-index: 30;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    max-height: min(70vh, 28rem);
+    overflow-y: auto;
+  }
+  .site-search-list :global(li) {
+    border-radius: 8px;
+  }
+  .site-search-list :global(a) {
+    display: block;
+    padding: 0.5rem 0.7rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .site-search-list :global(li[aria-selected='true']),
+  .site-search-list :global(li:hover) {
+    background: color-mix(in oklab, var(--accent) 14%, transparent);
+  }
+  .site-search-list :global(.ss-kind) {
+    display: inline-block;
+    margin-right: 0.5em;
+    padding: 0 0.5em;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    vertical-align: 0.1em;
+  }
+  .site-search-list :global(.ss-title) {
+    font-weight: 800;
+  }
+  .site-search-list :global(.ss-sub) {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+  .site-search-list :global(.ss-more a) {
+    font-size: 0.85rem;
+    color: var(--accent);
+  }
+  .site-search-list :global(.ss-empty) {
+    padding: 0.6rem 0.7rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+</style>
+
+<script>
+  import { type SearchItem, search } from '../lib/search';
+
+  const KIND: Record<SearchItem['kind'], string> = { term: '用語', process: '工程', mechanism: 'しくみラボ' };
+
+  const root = document.querySelector<HTMLElement>('.site-search');
+  const input = document.querySelector<HTMLInputElement>('#site-search-q');
+  const list = document.querySelector<HTMLUListElement>('#site-search-list');
+  const status = document.querySelector<HTMLElement>('#site-search-status');
+  const raw = document.querySelector('#site-search-data')?.textContent ?? '[]';
+  const items: SearchItem[] = JSON.parse(raw);
+  const glossaryUrl = root?.dataset.glossary ?? '/glossary/';
+
+  let results: SearchItem[] = [];
+  let active = -1;
+
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  function close() {
+    if (!list || !input) return;
+    list.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+    active = -1;
+  }
+
+  function setActive(i: number) {
+    if (!list || !input) return;
+    const opts = [...list.querySelectorAll<HTMLLIElement>('[role="option"]')];
+    if (opts.length === 0) return;
+    active = (i + opts.length) % opts.length;
+    opts.forEach((o, k) => o.setAttribute('aria-selected', String(k === active)));
+    input.setAttribute('aria-activedescendant', opts[active].id);
+    opts[active].scrollIntoView({ block: 'nearest' });
+  }
+
+  function render() {
+    if (!list || !input) return;
+    const q = input.value.trim();
+    results = search(items, q);
+    list.replaceChildren();
+    active = -1;
+    input.removeAttribute('aria-activedescendant');
+    if (!q) {
+      close();
+      if (status) status.textContent = '';
+      return;
+    }
+    results.forEach((r, i) => {
+      const li = el('li');
+      li.id = `ss-opt-${i}`;
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', 'false');
+      const a = el('a');
+      a.href = r.href;
+      a.tabIndex = -1;
+      a.append(el('span', 'ss-kind', KIND[r.kind]), el('span', 'ss-title', r.title), el('span', 'ss-sub', r.sub));
+      li.append(a);
+      list.append(li);
+    });
+    if (results.length === 0) {
+      list.append(el('li', 'ss-empty', '見つかりませんでした。ひらがなの読みや、別の言葉で試してみてください。'));
+    }
+    const more = el('li', 'ss-more');
+    const a = el('a', undefined, '用語集でさがす →');
+    a.href = `${glossaryUrl}?q=${encodeURIComponent(q)}`;
+    a.tabIndex = -1;
+    more.append(a);
+    list.append(more);
+    list.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    if (status) status.textContent = results.length ? `${results.length} 件見つかりました` : '見つかりませんでした';
+  }
+
+  input?.addEventListener('input', render);
+  input?.addEventListener('focus', () => {
+    if (input.value.trim()) render();
+  });
+  input?.addEventListener('keydown', (e) => {
+    if (e.isComposing) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (list?.hidden) render();
+      setActive(active + 1);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActive(active - 1);
+    } else if (e.key === 'Enter') {
+      const target = active >= 0 ? results[active] : results[0];
+      if (target) {
+        e.preventDefault();
+        location.href = target.href;
+      }
+    } else if (e.key === 'Escape') {
+      if (list && !list.hidden) close();
+      else input.value = '';
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (root && !root.contains(e.target as Node)) close();
+  });
+</script>

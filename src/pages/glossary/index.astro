@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { glossary, glossaryCategories } from '../../data/glossary';
 import Base from '../../layouts/Base.astro';
+import { normalize } from '../../lib/search';
 import { url } from '../../lib/url';
 
 /** 本文の <Term id="..."> を数えて、用語ごとに「出てくるページ」を集める */
@@ -73,7 +74,7 @@ const groups = glossaryCategories
               const home = t.home ? pageByPath.get(t.home) : undefined;
               const used = (usedIn.get(t.id) ?? []).filter((u) => u.href !== home?.href);
               const related = (t.related ?? []).map((id) => termById.get(id)).filter((r) => r !== undefined);
-              const search = [t.term, t.reading, ...(t.aliases ?? []), t.desc].join(' ').toLowerCase();
+              const search = normalize([t.term, t.reading, ...(t.aliases ?? []), t.desc].join(' '));
               return (
                 <article class="card glossary-item p-4" id={t.id} data-search={search}>
                   <h3 class="flex flex-wrap items-baseline gap-x-2">
@@ -158,13 +159,16 @@ const groups = glossaryCategories
 </style>
 
 <script>
+  import { normalize } from '../../lib/search';
+
   const q = document.querySelector<HTMLInputElement>('#glossary-q');
   const count = document.querySelector<HTMLElement>('#glossary-count');
   const empty = document.querySelector<HTMLElement>('#glossary-empty');
   const items = [...document.querySelectorAll<HTMLElement>('.glossary-item')];
   const groups = [...document.querySelectorAll<HTMLElement>('.glossary-group')];
-  q?.addEventListener('input', () => {
-    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  function filter() {
+    if (!q) return;
+    const words = q.value.trim().split(/\s+/).map(normalize).filter(Boolean);
     let shown = 0;
     for (const it of items) {
       const hit = words.every((w) => (it.dataset.search ?? '').includes(w));
@@ -174,5 +178,13 @@ const groups = glossaryCategories
     for (const g of groups) g.hidden = !g.querySelector('.glossary-item:not([hidden])');
     if (count) count.textContent = words.length ? `${shown} / ${items.length} 語` : `${items.length} 語`;
     if (empty) empty.hidden = shown > 0;
-  });
+  }
+  q?.addEventListener('input', filter);
+
+  // トップページの検索から ?q=... で来たときは、その言葉で絞り込んでおく
+  const initial = new URLSearchParams(location.search).get('q');
+  if (q && initial) {
+    q.value = initial;
+    filter();
+  }
 </script>
