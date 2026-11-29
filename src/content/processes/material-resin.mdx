@@ -1,0 +1,220 @@
+---
+title: 樹脂・複合材
+area: material
+process: resin
+lead: カウルやカバー、スクリーンは樹脂でできている。軽さだけでなく、形の自由さ、さびないこと、色をつけて塗装を省けること。最近は、リサイクル材や植物由来の樹脂への置きかえも進んでいる。
+subjects:
+  - 化学：高分子化合物（熱可塑性樹脂）、有機化合物の原料
+  - 物理基礎：力と変形
+  - 数学Ⅰ：累乗根（3 乗根）
+departments:
+  - 応用化学科（高分子化学、材料設計）
+  - 機械工学科（材料力学、成形加工）
+  - 環境工学科（資源循環）
+references:
+  - kind: company
+    title: 新開発原材料「環境対応型リサイクルポリプロピレン材」を採用
+    author: ヤマハ発動機（ニュースリリース）
+    year: 2023
+    url: https://global.yamaha-motor.com/jp/news/2023/0411/corporate.html
+    note: 二輪車の外装に使う樹脂のうち PP が約半分であること、製造工程で出たパージ材・端材だけを原料にしたリサイクル PP を主要な外装部品に採用（アセアン向けコミューターの 2023 年型から）
+  - kind: company
+    title: 植物由来のバイオエンプラ「DURABIO」がHonda二輪車の外装と透明フロントスクリーンに採用
+    author: 三菱ケミカルグループ（ニュースリリース）
+    year: 2024
+    url: https://www.mcgc.com/news_release/02148.html
+    note: X-ADV・FORZA 750・NC750X の外装（カウル・カバー）とスクリーンへの採用。着色剤を混ぜるだけで光沢のある外観になり、塗装工程を省ける。二輪車の塗装レスの外装は初めて
+  - kind: company
+    title: NC750X（Honda Design Award）
+    author: 本田技研工業
+    year: 2025
+    url: https://global.honda/jp/design/award/2025nc750x
+    note: フェアリングに植物由来のバイオプラスチックを採用し、塗装工程を廃止して CO2 排出を削減
+  - kind: company
+    title: バイオエンプラ DURABIO（製品情報）
+    author: 三菱ケミカル
+    url: https://www.m-chemical.co.jp/products/departments/mcc/pc/product/1200363_9344.html
+    note: 植物由来のイソソルバイドが主原料。透明性・光による黄変の少なさ・表面硬度の特長と物性表（密度 1.31〜1.36 g/cm³、曲げ弾性率 2,050〜2,700 MPa などの代表値）
+  - kind: company
+    title: 植物由来の次世代素材を水上オートバイ部品へ採用
+    author: ヤマハ発動機（ニュースリリース）
+    year: 2022
+    url: https://global.yamaha-motor.com/jp/news/2022/1116/pwc.html
+    note: セルロースナノファイバー（CNF）でポリプロピレンなどを強化した樹脂。既存の樹脂より 25 % 以上の軽量化。水上オートバイ・ボートのエンジン部品に採用、二輪車への展開も検討
+  - kind: company
+    title: Stiffness optimization process using topology optimization techniques and lattice structures
+    author: 永本洋之・小林光司・藤田英之（ヤマハ発動機）
+    publisher: ヤマハ発動機技報, No.57
+    year: 2022
+    url: https://global.yamaha-motor.com/jp/design_technology/technical/thesis/pdf/browse/57gr03.pdf
+    note: シミュレーターの鋼のヤング率（205 GPa）
+  - kind: book
+    title: Manufacturing Engineering and Technology (8th ed.)
+    author: S. Kalpakjian, S. R. Schmid
+    publisher: Pearson
+    year: 2020
+    note: 高分子材料の章（熱可塑性樹脂・熱硬化性樹脂、添加剤）と、複合材料の章（繊維強化）
+---
+
+import Depth from '../../components/Depth.astro';
+import Tex from '../../components/Tex.astro';
+import Cite from '../../components/Cite.astro';
+import Figures from '../../components/Figures.astro';
+import PanelSim from '../../components/sim/PanelSim.tsx';
+import Quiz from '../../components/Quiz.tsx';
+import Term from '../../components/Term.astro';
+
+## 何をしている工程？
+
+<Depth level={1} title="外装の多くは、樹脂でできている">
+
+カウル、サイドカバー、フェンダー、ウインドスクリーン…。バイクの外側に見える部品の多くは、樹脂（プラスチック）でできています。
+ヤマハ発動機によると、二輪車の外装部品には多くの樹脂が使われていて、そのうち約半分を<strong>ポリプロピレン（PP）</strong>が占めています<Cite n={1} />。
+
+樹脂の部品は、温めると柔らかくなる<strong>熱可塑性樹脂</strong>を金型に流し込んでつくります（[射出成形](../exterior-mold/)）<Cite n={7} />。
+材料を選ぶ工程では、部品に必要なかたさ・衝撃への強さ・熱への強さ・見た目と、値段や環境への負担のつり合いを考えて、樹脂の種類とグレードを決めます。
+
+</Depth>
+
+<Depth level={1} title="材料の「出どころ」も変わってきた">
+
+最近は、樹脂を石油からつくる代わりに、<strong>リサイクルした樹脂</strong>や<strong>植物からつくった樹脂</strong>を使う動きが進んでいます。
+
+- ヤマハ発動機は、石油化学メーカーや成形メーカーの工程で出るパージ材（材料を切り替えるときに出る中間の材料）や端材だけを原料にしたリサイクル PP を、主要な外装部品に使いはじめました。製造の履歴をたどれ、従来のリサイクル材より強さや見た目の質を上げたため、見た目が大事な部位にも使えるとしています<Cite n={1} />。
+- Honda は、植物由来の樹脂「DURABIO」を、X-ADV や NC750X などの外装やスクリーンに使っています<Cite n={2} />。
+
+</Depth>
+
+## なぜこの材料？
+
+<Depth level={1}>
+
+樹脂は、複雑な曲面を一度の成形でつくれ、さびず、色をつけることもできます。
+植物由来の DURABIO の例では、<strong>着色剤を混ぜるだけで光沢のある外観</strong>になるので、これまで必要だった<strong>塗装の工程を省けます</strong>。二輪車の塗装しない外装に DURABIO が使われたのは初めてだと発表されています<Cite n={2} />。
+Honda は NC750X で、塗装の工程をなくすことで CO2 の排出を減らしたとしています<Cite n={3} />（塗装のエネルギーと溶剤については[外装の塗装](../exterior-paint/)を参照）。
+
+</Depth>
+
+<Depth level={2} title="外装に使われる樹脂の例">
+
+| 樹脂 | 例 | 特徴 |
+|---|---|---|
+| ポリプロピレン（PP） | 外装部品の約半分<Cite n={1} /> | 外装の樹脂の主要な材料。リサイクル材の利用が進む<Cite n={1} /> |
+| 植物由来のポリカーボネート系（DURABIO） | カウル、カバー、スクリーン<Cite n={2} /> | 石油由来のポリカーボネートより透明で、表面が硬く傷つきにくい。衝撃への強さはポリカーボネートと同じくらい<Cite n={4} /> |
+| CNF 強化樹脂（Cellenpia Plas） | 水上オートバイのエンジン部品<Cite n={5} /> | 植物由来の細い繊維（セルロースナノファイバー）を PP などに混ぜて強くする。既存の樹脂より 25 % 以上軽くできる<Cite n={5} /> |
+
+植物由来といっても、DURABIO は土の中で分解される樹脂ではなく、長く使える丈夫な樹脂として設計されています<Cite n={4} />。
+
+</Depth>
+
+## 原理：同じかたさにすると、どれが軽い？
+
+<Depth level={2} title="板のかたさは、厚さの 3 乗で効く">
+
+樹脂は鋼よりずっと軽い材料です。DURABIO の密度は約 1.36 g/cm³（代表値）<Cite n={4} />で、鋼の約 7.8 g/cm³ の 6 分の 1 ほど。
+ところが、かたさ（弾性率）は、DURABIO の曲げ弾性率が約 2.7 GPa<Cite n={4} />、鋼のヤング率が約 205 GPa<Cite n={6} /> で、<strong>約 75 分の 1</strong> しかありません。
+
+幅の同じ板を曲げたときのかたさ（曲げ剛性）は、弾性率 <Tex tex="E" /> と厚さ <Tex tex="t" /> の 3 乗に比例します。
+
+<Tex block tex="\text{曲げ剛性} \propto E\,t^3" />
+
+厚さ 0.8 mm の鋼板と同じかたさの樹脂の板の厚さは
+
+<Tex block tex="t = 0.8 \times \sqrt[3]{\frac{205}{2.7}} \approx 0.8 \times 4.24 \approx 3.4\ \text{mm}" />
+
+重さは「密度 × 厚さ」に比例するので、鋼板の <Tex tex="7.8 \times 0.8 = 6.24" />（kg/m²）に対して、樹脂の板は <Tex tex="1.36 \times 3.4 \approx 4.6" />（kg/m²）。<strong>同じかたさでも、鋼の約 4 分の 3 の重さ</strong>になります。
+
+</Depth>
+
+<PanelSim client:visible />
+
+## 現場の目
+
+<Depth level={3} title="リサイクル材は「どこから来たか」が大事">
+
+使い終わった製品を集めて砕いた樹脂は、いろいろな種類や添加剤が混ざり、強さや見た目がばらつきます。ヤマハ発動機のリサイクル PP は、原料を石油化学メーカーや成形メーカーの工程内で出たパージ材・端材（製品になる前に出た材料）だけに限っています。製造の履歴がたどれ、環境に有害な物質が入る心配もないとしています<Cite n={1} />。
+同社は、二輪車でリサイクル材を使う割合を高め、二輪車以外の製品にも段階的に広げる計画です<Cite n={1} />。
+
+</Depth>
+
+<Depth level={3} title="塗装しない外装は、材料で見た目をつくる">
+
+塗装する外装なら、成形品の表面の小さな傷や色むらは、塗装で隠せます。塗装しない外装では、<strong>成形したままの表面がそのまま製品の顔</strong>になります。
+DURABIO は、色がよく出て、傷がつきにくく、光による黄ばみが少ないことが特長とされています<Cite n={[2, 4]} />。NC750X では、黒以外の色で初めて採用されました<Cite n={2} />。
+
+</Depth>
+
+<Depth level={3} title="繊維で強くする：複合材">
+
+樹脂に細い繊維を混ぜて強くした材料を<strong>複合材料</strong>といいます<Cite n={7} />。ヤマハ発動機は、植物からとれるセルロースナノファイバー（CNF）を PP などに練り込んだ樹脂を、輸送機器の部品として初めて実用化し、水上オートバイやボートのエンジン部品に使っています。二輪車を含むほかの製品への展開も検討しているとしています<Cite n={5} />。
+
+</Depth>
+
+## 数字で見る
+
+<Figures
+  items={[
+    { value: '約半分', label: '外装の樹脂のうち PP', note: 'ヤマハ発動機の二輪車の場合' },
+    { value: '1.36', unit: 'g/cm³', label: 'DURABIO の密度', note: '代表値（グレード D7340R）。鋼は約 7.8' },
+    { value: '約 1/75', label: '樹脂のかたさ（鋼とくらべて）', note: '曲げ弾性率 2.7 GPa ÷ ヤング率 205 GPa' },
+    { value: '25 %以上', label: 'CNF 強化樹脂の軽量化', note: '既存の樹脂材料とくらべて' },
+  ]}
+/>
+
+## 現場のリアル：よくある問題と対策
+
+<Depth level={3}>
+
+| 問題 | 起きること・原因 | 対策の例 |
+|---|---|---|
+| リサイクル材の品質のばらつき | 種類や添加剤のちがう樹脂が混ざる | 履歴をたどれる工程内の材料だけを使う<Cite n={1} /> |
+| 塗装しない外装の傷・色むら | 成形品の表面がそのまま見える | 傷つきにくく発色のよい材料、成形条件の管理<Cite n={[2, 4]} /> |
+| 樹脂がやわらかい | 弾性率が鋼の 75 分の 1 ほど | 厚くする、リブや曲面で形の剛性を上げる、繊維で強化する<Cite n={[5, 7]} /> |
+| 熱でやわらかくなる | 温度が上がると弾性率が下がる | 荷重たわみ温度などを確かめて、熱源の近くの部品は材料を選ぶ<Cite n={4} /> |
+
+</Depth>
+
+## 高校の勉強とのつながり
+
+<Depth level={1}>
+
+- PP やポリカーボネートは、化学で習う<strong>高分子化合物</strong>です。温めると柔らかくなる熱可塑性樹脂だから、溶かして型に流し込めます。
+- 同じかたさの板の厚さは、弾性率の比の<strong>3 乗根</strong>で決まります。
+- 植物からつくる樹脂は、石油と同じ「炭素を骨組みにした有機化合物」を、ちがう原料からつくっているものです。
+
+</Depth>
+
+## ほかのページへ
+
+<Depth level={1}>
+
+樹脂を形にする工程は[射出成形](../exterior-mold/)、色をつける工程は[外装の塗装](../exterior-paint/)。金属の材料は[鋼板・鋼管](../material-steel/)と[アルミ合金](../material-alloy/)で。
+
+</Depth>
+
+## ミニクイズ
+
+<Quiz
+  client:visible
+  stampId="material-resin"
+  items={[
+    {
+      q: '板の厚さを 2 倍にすると、曲げのかたさ（曲げ剛性）は何倍になる？',
+      choices: ['2 倍', '4 倍', '8 倍'],
+      answer: 2,
+      explain: '曲げ剛性は厚さの 3 乗に比例するので、2³ = 8 倍です。',
+    },
+    {
+      q: 'DURABIO の外装で、塗装の工程を省けるのはなぜ？',
+      choices: ['樹脂が透明だから', '着色剤を混ぜるだけで光沢のある外観になるから', '塗料が樹脂にくっつかないから'],
+      answer: 1,
+      explain: '材料そのものに色をつけて、成形したままで製品の外観にできるからです。塗装のエネルギーや溶剤も減らせます。',
+    },
+    {
+      q: 'ヤマハ発動機のリサイクル PP が、原料を工程内のパージ材や端材に限っている主な理由は？',
+      choices: ['値段が安いから', '製造の履歴がたどれて、品質と安全を確かめやすいから', '色がきれいだから'],
+      answer: 1,
+      explain: 'どこから来た材料かわかるので、強さや見た目のばらつき、有害物質の心配を抑えられます。',
+    },
+  ]}
+/>
