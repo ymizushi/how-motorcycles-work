@@ -22,6 +22,13 @@ const prefectures = [...new Set(entries.map((e) => e.data.prefecture))];
     <p class="mt-3 max-w-3xl text-sm" style="color:var(--ink-soft)">
       ※ レポートは書き手個人の体験と感想です。施設情報は訪問時点のもので、見学の可否や予約方法などの最新情報は、各施設の公式サイトで確認してください。
     </p>
+    <a href={url('visits/places/')} class="card mt-6 block max-w-3xl p-5 no-underline">
+      <p class="tag">PLACES</p>
+      <p class="mt-1 text-lg font-black">見学できる工場・ミュージアムの一覧 →</p>
+      <p class="mt-1 text-sm" style="color:var(--ink-soft)">
+        二輪・四輪の工場と企業ミュージアム。だれが申し込めるか、受付状況、Google マップへのリンクつき。
+      </p>
+    </a>
 
     {
       entries.length > 0 && (

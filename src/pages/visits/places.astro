@@ -1,0 +1,248 @@
+---
+import { getCollection } from 'astro:content';
+import {
+  ACCESS_LABEL,
+  CATEGORY_LABEL,
+  CHECKED_AT,
+  MY_MAPS_EMBED,
+  mapsUrl,
+  shareholderTours,
+  type TourAccess,
+  type TourCategory,
+  tours,
+} from '../../data/tours';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const [y, m, d] = CHECKED_AT.split('-').map(Number);
+const checked = `${y}年${m}月${d}日`;
+
+/** related（process/xxx・mechanism/xxx）を、ページ名つきのリンクにする */
+const pages = new Map<string, string>([
+  ...(await getCollection('processes', (e) => !e.data.draft)).map(
+    (e) => [`process/${e.id}`, e.data.title] as [string, string],
+  ),
+  ...(await getCollection('mechanisms', (e) => !e.data.draft)).map(
+    (e) => [`mechanism/${e.id}`, e.data.title] as [string, string],
+  ),
+]);
+
+const categories = Object.keys(CATEGORY_LABEL) as TourCategory[];
+const accessOrder: TourAccess[] = ['individual', 'group', 'school', 'paused'];
+const sorted = [...tours].sort(
+  (a, b) =>
+    categories.indexOf(a.category) - categories.indexOf(b.category) ||
+    accessOrder.indexOf(a.access) - accessOrder.indexOf(b.access),
+);
+---
+
+<Base
+  title="見学できる工場・ミュージアム"
+  description="一般の人が見学できる、バイク・クルマの工場と企業ミュージアムの一覧。申し込み方法と受付状況、Google マップへのリンクつき。"
+>
+  <section class="container-x pt-10">
+    <p class="tag"><a href={url('visits/')}>REAL VISITS</a> / PLACES</p>
+    <h1 class="text-3xl font-black md:text-4xl">見学できる工場・ミュージアム</h1>
+    <p class="mt-2 max-w-3xl" style="color:var(--ink-soft)">
+      一般の人が見学できる、バイクとクルマの工場、企業ミュージアムをまとめました。
+      クルマの工場も入れているのは、プレス・溶接・塗装・組立といった工程が、バイクと共通しているからです。
+    </p>
+    <div class="card mt-4 max-w-3xl p-4 text-sm">
+      <p>
+        <strong>{checked}</strong>
+        時点で、各社の公式ページで確かめた内容です。見学の受付は月ごとに変わり、休止や再開もよくあります。
+        行く前に、かならず公式ページで最新の情報を確認してください。
+      </p>
+    </div>
+
+    {
+      MY_MAPS_EMBED && (
+        <div class="card mt-6 overflow-hidden">
+          <iframe
+            src={MY_MAPS_EMBED}
+            title="見学できる工場・ミュージアムの地図"
+            loading="lazy"
+            class="block h-[420px] w-full border-0"
+          />
+        </div>
+      )
+    }
+
+    <div class="mt-6 flex flex-wrap gap-2" id="place-filters" role="group" aria-label="絞り込み">
+      <button type="button" class="filter is-active" data-cat="all" aria-pressed="true">すべて</button>
+      {
+        categories.map((c) => (
+          <button type="button" class="filter" data-cat={c} aria-pressed="false">
+            {CATEGORY_LABEL[c]}
+          </button>
+        ))
+      }
+      <label class="filter flex items-center gap-1.5">
+        <input type="checkbox" id="place-individual" />
+        個人で行けるものだけ
+      </label>
+    </div>
+
+    <div class="mt-6 grid gap-4 md:grid-cols-2" id="place-list">
+      {
+        sorted.map((t) => (
+          <article class="card place-card p-5" data-cat={t.category} data-access={t.access}>
+            <p class="flex flex-wrap gap-1.5 text-xs">
+              <span class="badge">{CATEGORY_LABEL[t.category]}</span>
+              <span class="badge">{t.kind === 'factory' ? '工場見学' : '企業ミュージアム'}</span>
+              <span class={`badge access-${t.access}`}>{ACCESS_LABEL[t.access]}</span>
+            </p>
+            <h2 class="mt-2 text-xl font-black">{t.name}</h2>
+            <p class="text-sm" style="color:var(--ink-soft)">
+              {t.prefecture}
+              {t.address && <>｜{t.address}</>}
+            </p>
+            <dl class="place-dl mt-3 text-sm">
+              <dt>だれが</dt>
+              <dd>{t.who}</dd>
+              <dt>申し込み</dt>
+              <dd>{t.howTo}</dd>
+              <dt>見られるもの</dt>
+              <dd>{t.see}</dd>
+              {t.fee && (
+                <>
+                  <dt>料金</dt>
+                  <dd>{t.fee}</dd>
+                </>
+              )}
+              <dt>受付状況</dt>
+              <dd class="font-bold">{t.status}</dd>
+            </dl>
+            <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              <a href={t.url} target="_blank" rel="noopener noreferrer">
+                公式ページ ↗
+              </a>
+              <a href={mapsUrl(t)} target="_blank" rel="noopener noreferrer">
+                Google マップで開く ↗
+              </a>
+            </p>
+            {t.related && t.related.some((r) => pages.has(r)) && (
+              <p class="mt-2 text-xs" style="color:var(--ink-soft)">
+                予習するなら：
+                {t.related
+                  .filter((r) => pages.has(r))
+                  .map((r, i) => (
+                    <>
+                      {i > 0 && '、'}
+                      <a href={url(`${r}/`)}>{pages.get(r)}</a>
+                    </>
+                  ))}
+              </p>
+            )}
+          </article>
+        ))
+      }
+    </div>
+    <p id="place-empty" class="mt-6" style="color:var(--ink-soft)" hidden>この条件に合う施設はありません。</p>
+
+    <h2 class="mt-14 text-2xl font-black">株主向けの見学会</h2>
+    <p class="mt-2 max-w-3xl text-sm" style="color:var(--ink-soft)">
+      株主だけが応募できる見学会もあります。場所や日程が毎回変わるので、地図には載せていません。
+    </p>
+    <ul class="mt-4 grid gap-3 md:grid-cols-2">
+      {
+        shareholderTours.map((s) => (
+          <li class="card p-4 text-sm">
+            <p class="font-black">{s.name}</p>
+            <p class="mt-1">{s.detail}</p>
+            <a class="mt-2 inline-block" href={s.url} target="_blank" rel="noopener noreferrer">
+              公式ページ ↗
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2 class="mt-14 text-2xl font-black">Google マイマップに取り込む</h2>
+    <p class="mt-2 max-w-3xl text-sm">
+      この一覧は CSV でダウンロードできます。Google マイマップに読み込むと、自分用の地図に全施設をまとめて表示できます。
+    </p>
+    <ol class="mt-3 max-w-3xl list-decimal space-y-1 pl-6 text-sm">
+      <li><a href={url('visits/places.csv')} download="factory-tours.csv">CSV をダウンロード</a>する</li>
+      <li>
+        <a href="https://www.google.com/maps/d/" target="_blank" rel="noopener noreferrer">Google マイマップ ↗</a
+        >で「新しい地図を作成」→ レイヤの「インポート」を選び、CSV を読み込む
+      </li>
+      <li>目印の位置には「場所」の列、タイトルには「名前」の列を選ぶ</li>
+    </ol>
+    <p class="mt-2 max-w-3xl text-xs" style="color:var(--ink-soft)">
+      ※ 住所が公式ページで確認できなかった施設は、施設名で位置を探します。読み込んだあと、目印の位置が正しいか確かめてください。
+    </p>
+  </section>
+</Base>
+
+<style>
+  .filter {
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .filter.is-active {
+    border-color: var(--accent);
+    background: color-mix(in oklab, var(--accent) 14%, transparent);
+  }
+  .badge {
+    padding: 1px 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink-soft);
+  }
+  .badge.access-individual {
+    border-color: var(--ok);
+    color: var(--ok);
+  }
+  .badge.access-paused {
+    border-color: var(--ng);
+    color: var(--ng);
+  }
+  .place-dl {
+    display: grid;
+    grid-template-columns: 6.5em 1fr;
+    gap: 4px 10px;
+  }
+  .place-dl dt {
+    color: var(--ink-soft);
+  }
+  .place-dl dd {
+    margin: 0;
+  }
+</style>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('#place-filters button[data-cat]')];
+  const individual = document.querySelector<HTMLInputElement>('#place-individual');
+  const empty = document.querySelector<HTMLElement>('#place-empty');
+  let cat = 'all';
+  function apply() {
+    let shown = 0;
+    for (const card of document.querySelectorAll<HTMLElement>('.place-card')) {
+      const ok =
+        (cat === 'all' || card.dataset.cat === cat) && (!individual?.checked || card.dataset.access === 'individual');
+      card.hidden = !ok;
+      if (ok) shown++;
+    }
+    if (empty) empty.hidden = shown > 0;
+  }
+  for (const b of buttons) {
+    b.addEventListener('click', () => {
+      cat = b.dataset.cat ?? 'all';
+      for (const x of buttons) {
+        x.classList.toggle('is-active', x === b);
+        x.setAttribute('aria-pressed', String(x === b));
+      }
+      apply();
+    });
+  }
+  individual?.addEventListener('change', apply);
+</script>
