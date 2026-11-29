@@ -44,9 +44,9 @@ export const areas: Area[] = [
     summary: '鋼・アルミ・樹脂…部品ごとに最適な材料を選ぶ。',
     pos: { col: 1, row: 0 },
     processes: [
-      { id: 'steel', name: '鋼板・鋼管' },
-      { id: 'alloy', name: 'アルミ合金' },
-      { id: 'resin', name: '樹脂・複合材' },
+      { id: 'steel', name: '鋼板・鋼管', slug: 'material-steel' },
+      { id: 'alloy', name: 'アルミ合金', slug: 'material-alloy' },
+      { id: 'resin', name: '樹脂・複合材', slug: 'material-resin' },
     ],
   },
   {
