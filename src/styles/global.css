@@ -243,6 +243,91 @@ html[data-depth="2"] .depth-3.is-open .depth-close {
 }
 
 /* ============================================================
+   用語（<Term>）：点線の下線。タップで画面下に説明カードを出す
+   ============================================================ */
+.term {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in oklab, var(--cyan) 70%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  cursor: help;
+}
+.term:hover {
+  text-decoration-style: solid;
+}
+.term:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.term-pop {
+  position: fixed;
+  inset: auto 16px 16px;
+  margin: 0 auto;
+  width: auto;
+  max-width: 32rem;
+  height: auto;
+  padding: 14px 16px 12px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--cyan);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 12px 40px -12px rgb(0 0 0 / 0.45);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.7;
+  text-align: left;
+}
+.term-pop:popover-open {
+  display: block;
+}
+.term-pop::backdrop {
+  background: rgb(0 0 0 / 0.18);
+}
+.term-pop-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2em 0.7em;
+}
+.term-pop-word {
+  font-weight: 900;
+  font-size: 1.1rem;
+}
+.term-pop-reading {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.term-pop-close {
+  margin-left: auto;
+  padding: 0.1em 0.8em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.term-pop-desc {
+  display: block;
+  margin-top: 0.4em;
+}
+.term-pop-link {
+  display: inline-block;
+  margin-top: 0.5em;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* ============================================================
    記事本文
    ============================================================ */
 .prose-mm {

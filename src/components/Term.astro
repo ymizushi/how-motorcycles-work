@@ -1,0 +1,36 @@
+---
+/**
+ * 用語の説明。MDX 内で
+ *   <Term id="forging">鍛造</Term>
+ * のように使う。語に点線の下線が付き、タップすると短い説明のカードが出る。
+ * 中身を省くと、用語集の見出し語をそのまま表示する。
+ *
+ * 説明は src/data/glossary.ts から引く。id が見つからないときはビルドを止める（打ち間違い防止）。
+ * 段落（<p>）の中に置かれるので、ブロック要素（div など）は使わず span だけで組む。
+ */
+import { glossaryById } from '../data/glossary';
+import { url } from '../lib/url';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const t = glossaryById.get(id);
+if (!t) {
+  throw new Error(`<Term id="${id}"> が src/data/glossary.ts に見つかりません`);
+}
+const popId = `term-${id}-${Math.random().toString(36).slice(2, 8)}`;
+const hasSlot = Astro.slots.has('default');
+---
+
+<button type="button" class="term" popovertarget={popId} aria-label={`${t.term}（用語の説明を開く）`}
+  >{hasSlot ? <slot /> : t.term}</button
+><span popover id={popId} class="term-pop" role="dialog" aria-label={`用語：${t.term}`}>
+  <span class="term-pop-head">
+    <span class="term-pop-word">{t.term}</span>
+    {t.reading !== t.term && <span class="term-pop-reading">{t.reading}</span>}
+    <button type="button" class="term-pop-close" popovertarget={popId} popovertargetaction="hide">閉じる</button>
+  </span>
+  <span class="term-pop-desc">{t.desc}</span>
+  <a class="term-pop-link" href={`${url('glossary/')}#${t.id}`}>用語集で見る →</a>
+</span>
