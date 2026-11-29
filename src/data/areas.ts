@@ -31,9 +31,9 @@ export const areas: Area[] = [
     summary: '要求仕様をまとめ、CAD/CAEで形と強さを決める。',
     pos: { col: 0, row: 0 },
     processes: [
-      { id: 'spec', name: '要求仕様' },
+      { id: 'spec', name: '要求仕様', slug: 'design-spec' },
       { id: 'cad', name: 'CAD・CAE解析', slug: 'design-cad' },
-      { id: 'proto', name: '試作・評価' },
+      { id: 'proto', name: '試作・評価', slug: 'design-proto' },
     ],
   },
   {
