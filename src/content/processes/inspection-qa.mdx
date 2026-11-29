@@ -1,0 +1,244 @@
+---
+title: 品質保証・SPC
+area: inspection
+process: qa
+lead: 1 万個つくって 1 万個が同じであるために。測ったデータの「ばらつき」を統計で見張り、不良品ができる前に工程の異常に気づく。
+subjects:
+  - 数学Ⅰ：データの分析（平均、分散、標準偏差、ヒストグラム）
+  - 数学B：統計的な推測（正規分布、標本平均の分布）
+departments:
+  - 経営工学科・管理工学科（品質管理、統計的工程管理、信頼性工学）
+  - 機械工学科（計測工学、生産工学）
+  - 数理・情報系の学科（統計学、データサイエンス）
+references:
+  - kind: standard
+    title: JIS Z 9020-2 管理図－第2部：シューハート管理図
+    author: 日本産業標準調査会（発行：日本規格協会）
+    year: 2023
+    note: 管理図の種類（X̄–R 管理図など）、管理限界の決め方、異常を見つけるためのルール。ISO 7870-2 に対応
+  - kind: standard
+    title: JIS Z 8101-2 統計－用語及び記号－第2部：統計の応用
+    author: 日本産業標準調査会（発行：日本規格協会）
+    year: 2015
+    note: 管理図・工程能力などの用語。ISO 3534-2:2006 と一致
+  - kind: book
+    title: Introduction to Statistical Quality Control (8th ed.)
+    author: D. C. Montgomery
+    publisher: Wiley
+    year: 2019
+    note: 管理図と工程能力分析の定番の教科書。工程能力指数の推奨値の考え方
+  - kind: book
+    title: Economic Control of Quality of Manufactured Product
+    author: W. A. Shewhart
+    publisher: D. Van Nostrand
+    year: 1931
+    note: 管理図を体系的に示した最初の本。「管理限界」の考え方の出発点
+  - kind: web
+    title: 'NIST/SEMATECH e-Handbook of Statistical Methods, 6.1.6 What is Process Capability?'
+    author: National Institute of Standards and Technology
+    url: https://itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm
+    note: 工程能力指数 Cp・Cpk の定義と意味（英語）
+  - kind: company
+    title: Statistical Process Control (SPC) Reference Manual (2nd ed.)
+    author: AIAG（DaimlerChrysler・Ford・General Motors）
+    year: 2005
+    note: 自動車業界のサプライヤー向けの SPC の手引き。管理図の運用と工程能力の評価
+---
+
+import Depth from '../../components/Depth.astro';
+import Tex from '../../components/Tex.astro';
+import Cite from '../../components/Cite.astro';
+import Figures from '../../components/Figures.astro';
+import SpcSim from '../../components/sim/SpcSim.tsx';
+import Quiz from '../../components/Quiz.tsx';
+import Term from '../../components/Term.astro';
+
+## 何をしている工程？
+
+<Depth level={1} title="同じものは、2 つとつくれない">
+
+同じ機械で、同じ材料を、同じように削っても、できあがる寸法は 1 個ずつ少しずつ違います。刃物は少しずつすり減り、室温は朝と昼で変わり、材料の硬さも 1 本ずつわずかに違うからです。
+この「少しずつの違い」を<strong>ばらつき</strong>といいます。ばらつきをゼロにはできません。
+
+そこで図面には、「この寸法は 40.000 mm ± 0.010 mm の範囲なら合格」のように、許される範囲（<Term id="tolerance">公差</Term>、規格）が書かれています。
+品質保証の仕事は、すべての製品をこの範囲に入れること。そして、<strong>範囲から外れそうになったら、外れる前に気づく</strong>ことです。
+
+</Depth>
+
+<Depth level={1} title="「全部測る」だけでは足りない">
+
+不良品を出さないいちばん単純な方法は、全部を測って、外れたものを捨てることです。でも、それでは不良品をつくった材料と時間がむだになります。
+それに、強さや中身のように、壊さないと確かめられない性質もあります。
+
+そこで、<strong>工程のデータを統計で見張り、不良品をつくらない状態を保つ</strong>という考え方が生まれました。
+これを<strong>統計的工程管理（SPC：Statistical Process Control）</strong>といいます。1920〜30 年代にアメリカのシューハートが<strong>管理図</strong>を考え出したのが始まりです<Cite n={4} />。
+
+</Depth>
+
+## なぜこの方法？
+
+<Depth level={1}>
+
+ばらつきには 2 種類あります<Cite n={[1, 4]} />。
+
+- <strong>いつもある、小さなばらつき</strong>：たくさんの小さな原因が重なって出るもの。工程を変えない限り、なくせない。
+- <strong>いつもと違う、特別なばらつき</strong>：刃物が欠けた、材料のロットが変わった、機械の設定がずれた、など。原因をつきとめて取り除ける。
+
+管理図は、この 2 つを見分ける道具です。いつものばらつきの範囲を超えたら「何か起きた」と考え、原因を探しに行きます。
+
+</Depth>
+
+<Depth level={2} title="規格と管理限界は、別のもの">
+
+| 線 | 誰が決める？ | 意味 |
+|---|---|---|
+| <strong>規格（上限・下限）</strong> | 設計者（図面） | 製品として許される範囲。外れたら不良品 |
+| <strong>管理限界（UCL・LCL）</strong> | 工程のデータ | いつものばらつきの範囲。外れたら工程に異常が起きた合図 |
+
+管理限界は、工程そのもののばらつきから計算します。規格の中に余裕をもって入っている工程なら、<strong>管理限界を外れた時点ではまだ不良品は出ていない</strong>ことが多く、手を打つ時間があります<Cite n={[1, 3]} />。
+
+</Depth>
+
+## 原理：正規分布と ±3σ
+
+<Depth level={2} title="ばらつきを、標準偏差 σ で測る">
+
+小さな原因がたくさん重なってできるばらつきは、多くの場合、平均 <Tex tex="\mu" /> を中心にした左右対称のつりがね形の分布、<strong>正規分布</strong>に近くなります。
+ばらつきの大きさは<strong>標準偏差</strong> <Tex tex="\sigma" /> で表します。正規分布では
+
+- 平均 ± 1σ の中に、約 68.3 %
+- 平均 ± 2σ の中に、約 95.4 %
+- 平均 ± 3σ の中に、約 99.73 %
+
+が入ります。±3σ の外に出るのは、1,000 個に 3 個ほど（約 0.27 %）です。
+
+</Depth>
+
+<Depth level={2} title="工程能力指数：規格に対して、どれだけ余裕がある？">
+
+規格の幅（上限 USL − 下限 LSL）が、ばらつき（6σ）の何倍あるかを表すのが<strong>工程能力指数</strong> <Tex tex="C_p" /> です<Cite n={[3, 5]} />。
+
+<Tex block tex="C_p = \frac{\text{USL} - \text{LSL}}{6\sigma}" />
+
+ただし <Tex tex="C_p" /> は、平均が規格の中心からずれていても変わりません。そこで、平均から<strong>近いほうの規格</strong>までの距離で評価するのが <Tex tex="C_{pk}" /> です。
+
+<Tex block tex="C_{pk} = \frac{\min(\text{USL} - \mu,\ \mu - \text{LSL})}{3\sigma}" />
+
+たとえば、架空の工場 PLANT No.07 の<Term id="crankshaft">クランクシャフト</Term>の<Term id="journal">ジャーナル</Term>径が、規格 40.000 ± 0.010 mm、<Tex tex="\sigma = 0.002\ \text{mm}" /> だったとします。
+
+<Tex block tex="C_p = \frac{0.020}{6 \times 0.002} \approx 1.67" />
+
+ここで刃物の摩耗で平均が 0.003 mm 大きいほうへずれると、上限までの距離は 0.007 mm になり
+
+<Tex block tex="C_{pk} = \frac{0.007}{3 \times 0.002} \approx 1.17" />
+
+ばらつきは同じでも、ずれた分だけ余裕が減ったことが数字でわかります。
+<Tex tex="C_{pk}" /> は 1.33 以上（近いほうの規格まで 4σ 以上の余裕）を一つの目安にすることが多く、安全にかかわる部品などではさらに高い値を求めることがあります<Cite n={[3, 6]} />。
+
+</Depth>
+
+<Depth level={2} title="管理図：平均の平均は、ばらつきが小さい">
+
+管理図では、1 個ずつではなく、続けてつくった <Tex tex="n" /> 個（たとえば 5 個）を 1 つの群として、その<strong>平均</strong> <Tex tex="\bar{X}" /> を打点していきます。
+<Tex tex="n" /> 個の平均のばらつきは、1 個ずつのばらつきより小さく、標準偏差は <Tex tex="\sigma/\sqrt{n}" /> になります（数学 B で学ぶ標本平均の分布）。そこで
+
+<Tex block tex="\text{UCL},\ \text{LCL} = \mu \pm 3\,\frac{\sigma}{\sqrt{n}}" />
+
+を管理限界とします<Cite n={1} />。平均がわずかにずれただけでも、群の平均なら限界の外に出やすくなり、変化に早く気づけます。
+
+</Depth>
+
+<SpcSim client:visible />
+
+## 現場の目
+
+<Depth level={3} title="管理限界の外に出なくても「異常」">
+
+点が管理限界の中にあっても、並び方がおかしければ異常のサインです。JIS の管理図の規格には、たとえば次のような判定のルールが示されています<Cite n={1} />。
+
+- 中心線の片側に、点が長く続く（平均が少しずれた可能性）
+- 点が続けて上がり続ける、または下がり続ける（刃物の摩耗のような、だんだん進む変化）
+- 点が中心線のまわりにばかり集まる、または周期的に上下する（測り方やデータのとり方に問題がある可能性）
+
+大事なのは、ルールに当てはまったら<strong>まず工程を見に行く</strong>ことです。数字だけ見て機械の設定をいじると、かえってばらつきを大きくしてしまうことがあります。
+
+</Depth>
+
+<Depth level={3} title="SPC は、ほかの工程とつながっている">
+
+- <strong>機械加工</strong>：寸法が狙いからずれ始めたら刃物の位置を自動で補正する（[機械加工](../engine-machining/)）のは、管理図の「だんだん進む変化」を、機械がその場で直しているともいえます。
+- <strong>組立</strong>：ボルトの締付け<Term id="torque">トルク</Term>と角度の記録（[エンジン組立](../engine-assy/)）も、工程のデータです。記録があれば、あとから「どの製品が、どんな条件でつくられたか」をたどれます。
+- <strong>測定そのもののばらつき</strong>：測定器や測る人によるばらつきが大きいと、工程のばらつきを正しく評価できません。工程を見張る前に、測定のばらつきが十分小さいかを確かめます<Cite n={3} />。
+
+</Depth>
+
+## 数字で見る
+
+<Figures
+  items={[
+    { value: '99.73', unit: '%', label: '±3σ の中に入る割合', note: '正規分布の場合' },
+    { value: '≈2,700', unit: 'ppm', label: 'Cp = 1.00（中心）のときの規格外', note: '100 万個あたり。両側の合計' },
+    { value: '≈32', unit: 'ppm', label: 'Cpk = 1.33 のときの片側の規格外', note: '近いほうの規格まで 4σ' },
+    { value: '1931', unit: '年', label: 'シューハートの本の出版', note: '管理図を体系的に示した最初の本' },
+  ]}
+/>
+
+## 現場のリアル：よくある失敗と対策
+
+<Depth level={3}>
+
+| 失敗 | 何が起きる？ | 対策の例 |
+|---|---|---|
+| 規格の線を管理限界として使う | 異常に気づくのが遅れ、気づいたときには不良品が出ている | 管理限界は工程のデータから計算する |
+| 1 点外れるたびに機械を調整する | いつものばらつきにまで反応して、かえってばらつきが増える | ルールに当てはまったら、まず原因を調べる |
+| 工程が不安定なまま Cpk を計算する | 数字が実態を表さない | 先に管理図で安定を確かめてから工程能力を評価する |
+| 測定のばらつきが大きい | 良品を不良と、不良を良品と判定してしまう | 測定器の校正、測定方法の統一、測定のばらつきの評価 |
+| データを記録するだけで見ない | 異常があっても誰も動かない | 誰が、いつ、何を見て、どう動くかを決めておく |
+
+</Depth>
+
+## 高校の勉強とのつながり
+
+<Depth level={1}>
+
+- 平均・分散・<strong>標準偏差</strong>は、数学Ⅰの「データの分析」で学ぶ内容そのものです。
+- 「±3σ に 99.73 % が入る」は、数学 B で学ぶ<strong>正規分布</strong>の性質です。
+- 群の平均のばらつきが <Tex tex="\sigma/\sqrt{n}" /> になるのは、数学 B の<strong>標本平均の分布</strong>。工場では、この式が毎日使われています。
+
+</Depth>
+
+## ほかのページへ
+
+<Depth level={1}>
+
+SPC で見張る寸法の多くは、[機械加工](../engine-machining/)でつくられます。たくさん測って平均をとると精度が上がる話は、しくみラボ「[マザーマシンと母性原理](../../mechanism/mother-machine/)」の「誤差は平均される」でも扱っています。
+部品のばらつきを、組み合わせで打ち消す「選択組付け」は[エンジン組立](../engine-assy/)のページへ。
+
+</Depth>
+
+## ミニクイズ
+
+<Quiz
+  client:visible
+  stampId="inspection-qa"
+  items={[
+    {
+      q: '規格が 50.00 ± 0.06 mm、標準偏差 σ = 0.01 mm、平均はちょうど 50.00 mm。Cp はいくつ？',
+      choices: ['1.00', '2.00', '6.00'],
+      answer: 1,
+      explain: 'Cp = (USL − LSL) ÷ 6σ = 0.12 ÷ 0.06 = 2.00 です。平均が中心なので Cpk も 2.00 です。',
+    },
+    {
+      q: '上の工程で、平均だけが 50.03 mm にずれました。Cpk はいくつ？',
+      choices: ['1.00', '1.50', '2.00'],
+      answer: 0,
+      explain: '近いほうの上限までは 0.03 mm。Cpk = 0.03 ÷ (3 × 0.01) = 1.00。Cp は 2.00 のままです。',
+    },
+    {
+      q: '5 個ずつの平均を打点する管理図。1 個ずつの σ が 2 µm のとき、平均の標準偏差は？',
+      choices: ['約 0.4 µm', '約 0.9 µm', '約 2 µm'],
+      answer: 1,
+      explain: 'σ/√n = 2 ÷ √5 ≈ 0.89 µm。平均をとると、ばらつきは √n 分の 1 になります。',
+    },
+  ]}
+/>
