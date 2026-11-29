@@ -87,7 +87,7 @@ export const areas: Area[] = [
     processes: [
       { id: 'press', name: 'プレス（深絞り）', slug: 'tank-press' },
       { id: 'seam', name: 'シーム溶接', slug: 'tank-seam' },
-      { id: 'polish', name: '研磨' },
+      { id: 'polish', name: '研磨', slug: 'tank-polish' },
     ],
   },
   {
