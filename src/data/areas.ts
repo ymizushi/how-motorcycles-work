@@ -32,7 +32,7 @@ export const areas: Area[] = [
     pos: { col: 0, row: 0 },
     processes: [
       { id: 'spec', name: '要求仕様' },
-      { id: 'cad', name: 'CAD・CAE解析' },
+      { id: 'cad', name: 'CAD・CAE解析', slug: 'design-cad' },
       { id: 'proto', name: '試作・評価' },
     ],
   },
@@ -57,7 +57,7 @@ export const areas: Area[] = [
     summary: '車体の骨格。曲げ・鋳造・溶接でつくる。',
     pos: { col: 2, row: 0 },
     processes: [
-      { id: 'bend', name: 'パイプ曲げ' },
+      { id: 'bend', name: 'パイプ曲げ', slug: 'frame-bend' },
       { id: 'cast', name: '鋳造', slug: 'frame-cast' },
       { id: 'weld', name: '溶接', slug: 'frame-weld' },
       { id: 'coat', name: '塗装', slug: 'frame-coat' },
