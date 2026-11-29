@@ -59,8 +59,8 @@ export const areas: Area[] = [
     processes: [
       { id: 'bend', name: 'パイプ曲げ' },
       { id: 'cast', name: '鋳造' },
-      { id: 'weld', name: '溶接' },
-      { id: 'coat', name: '塗装' },
+      { id: 'weld', name: '溶接', slug: 'frame-weld' },
+      { id: 'coat', name: '塗装', slug: 'frame-coat' },
     ],
   },
   {
@@ -98,7 +98,7 @@ export const areas: Area[] = [
     summary: 'カウルやカバーを樹脂で成形し、塗装する。',
     pos: { col: 2, row: 1 },
     processes: [
-      { id: 'mold', name: '射出成形' },
+      { id: 'mold', name: '射出成形', slug: 'exterior-mold' },
       { id: 'paint', name: '塗装' },
     ],
   },
@@ -135,7 +135,7 @@ export const areas: Area[] = [
     pos: { col: 0, row: 2 },
     processes: [
       { id: 'final', name: '完成車検査' },
-      { id: 'qa', name: '品質保証・SPC' },
+      { id: 'qa', name: '品質保証・SPC', slug: 'inspection-qa' },
     ],
   },
   {
