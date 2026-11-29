@@ -1,0 +1,209 @@
+---
+title: リサイクル
+area: beyond
+process: recycle
+lead: 使い終わったバイクを、メーカー各社のしくみで引き取り、金属や部品を再び資源にする。重さで 97 % 以上が資源にもどっている。その次の課題は、もどした材料を、また製品に使えるようにすること。
+subjects:
+  - 数学Ⅰ：割合（重量ベースの比率）
+  - 化学基礎：金属の製錬とエネルギー
+  - 公共：循環型社会、企業の社会的責任
+departments:
+  - 環境工学科（資源循環、ライフサイクルアセスメント）
+  - 材料工学科（リサイクル材料）
+  - 経済学部・法学部（環境政策）
+references:
+  - kind: public
+    title: 二輪車リサイクル自主取り組み実施報告（2025 年 9 月）
+    author: 二輪車リサイクル自主取り組み参加事業者連絡会（環境省 審議会資料）
+    year: 2025
+    url: https://www.env.go.jp/council/content/03recycle03/000338376.pdf
+    note: 2004 年 10 月に始まった広域認定制度によるシステム、2024 年度の引取台数 1,017 台とその内訳、全施設平均の再資源化率 97.8 %、参加事業者、シュレッダーダストの減量の検討。本ページの中心
+  - kind: public
+    title: 二輪車リサイクル 費用・持込先
+    author: 公益財団法人 自動車リサイクル促進センター（JARC）
+    url: https://www.jarc.or.jp/motorcycle/fee/
+    note: リサイクル料金は無料（指定引取場所に直接持ち込む場合）、指定引取窓口は全国約 160 か所、廃棄二輪車取扱店は全国約 7,000 店
+  - kind: company
+    title: 二輪車リサイクル自主取組み 2025年度の進捗状況
+    author: 本田技研工業
+    url: https://www.honda.co.jp/motor-recycle/report2025.html
+    note: 2025 年度の引取台数 401 台、再資源化率 98.0 %（重量ベース、13 施設）
+  - kind: company
+    title: 二輪車リサイクルシステム 2025年度の進捗状況
+    author: ヤマハ発動機
+    year: 2026
+    url: https://global.yamaha-motor.com/jp/sustainability/environment/mc-recycle/0024.html
+    note: 2004 年 10 月から国内向け全車にリサイクルマーク、2025 年度の処理台数 256 台、再資源化の割合 97.9 %
+  - kind: public
+    title: アルミニウム VISION 2050（本文）
+    author: 日本アルミニウム協会
+    year: 2020
+    url: https://www.aluminum.or.jp/wp-content/themes/dp-colors/img/VISION2050_main.pdf
+    note: 新地金と再生地金の CO2 原単位（9.24 と 0.309 kg-CO2/kg）
+  - kind: company
+    title: 新開発原材料「環境対応型リサイクルポリプロピレン材」を採用
+    author: ヤマハ発動機（ニュースリリース）
+    year: 2023
+    url: https://global.yamaha-motor.com/jp/news/2023/0411/corporate.html
+    note: 二輪車の外装部品へのリサイクル PP の採用
+  - kind: company
+    title: Effect of Impurity Elements in Recycled Ingots on Seizure Properties of Die-cast Cylinders made of Hypereutectic Al-Si Alloy
+    author: 大和田純史・鈴木貴晴（ヤマハ発動機）
+    publisher: ヤマハ発動機技報, No.59
+    year: 2024
+    url: https://global.yamaha-motor.com/jp/design_technology/technical/thesis/pdf/browse/59gr07.pdf
+    note: 再生地金に含まれる不純物が部品の性能に与える影響と、再生地金を使うための条件
+---
+
+import Depth from '../../components/Depth.astro';
+import Tex from '../../components/Tex.astro';
+import Cite from '../../components/Cite.astro';
+import Figures from '../../components/Figures.astro';
+import EndOfLifeSim from '../../components/sim/EndOfLifeSim.tsx';
+import Quiz from '../../components/Quiz.tsx';
+import Term from '../../components/Term.astro';
+
+## 何をしている工程？
+
+<Depth level={1} title="使い終わったバイクを、メーカーが引き取る">
+
+日本では、国内の二輪車メーカー 4 社と輸入事業者が参加して、使い終わったバイク（廃棄二輪車）を引き取ってリサイクルする<strong>二輪車リサイクルシステム</strong>を運営しています。2004 年 10 月に始まりました<Cite n={1} />。
+
+持ち主は、全国約 160 か所の<strong>指定引取場所</strong>に直接持ち込めば、リサイクル料金はかかりません。全国約 7,000 店の<strong>廃棄二輪車取扱店</strong>に運んでもらうこともできます（その場合は、廃車の手続きや運搬などの実費がかかります）<Cite n={2} />。
+2004 年 10 月から、国内向けの車両にはリサイクルマークが貼られています<Cite n={4} />。
+
+</Depth>
+
+<Depth level={1} title="重さで 97 % 以上が、資源にもどる">
+
+引き取られたバイクは、処理・再資源化施設で部品や材料に分けられ、金属などが資源として回収されます。どれだけ資源にもどったかは、重さの割合（<strong>再資源化率</strong>）で表します。
+2024 年度の全施設の平均は <strong>97.8 %</strong> でした。目標の「2015 年度までに 95 %」は 2013 年に達成し、その後も 95 % を上回っています<Cite n={1} />。
+
+</Depth>
+
+## なぜこの工程？
+
+<Depth level={1}>
+
+バイクには、鉄、アルミ、銅、樹脂などがたくさん使われています。捨ててしまえば資源のむだになり、正しく処理しないと環境を汚すおそれもあります。
+とくにアルミは、鉱石から新しくつくると 1 kg あたり約 9.24 kg の CO2 を出しますが、くずから再生すると約 0.309 kg で済みます<Cite n={5} />。回収した材料をまた使うことが、CO2 を減らすことにもつながります。
+
+</Depth>
+
+<Depth level={2} title="2024 年度の引き取りの内訳">
+
+| 項目 | 台数 |
+|---|---|
+| 引取台数（合計） | 1,017 台（前年度 1,025 台） |
+| 個人からの排出 | 414 台 |
+| 事業者からの排出 | 143 台 |
+| 自治体からの引き取り | 460 台（70 自治体） |
+| 指定引取場所への直接の持ち込み | 962 台 |
+| 廃棄二輪車取扱店を通した持ち込み | 55 台 |
+| リサイクルマーク付きの車両（システム開始後に売られた車両） | 307 台（約 3 割） |
+
+数字は、参加事業者連絡会の実施報告によります<Cite n={1} />。メーカー別では、Honda は 2025 年度に 401 台を引き取り、再資源化率は 98.0 %<Cite n={3} />、ヤマハ発動機は 256 台で 97.9 % と報告しています<Cite n={4} />。
+
+</Depth>
+
+## 原理：割合は「重さ」で数える
+
+<Depth level={2} title="再資源化率の計算">
+
+再資源化率は、引き取った重さのうち、資源としてもどった重さの割合です（重量ベース）<Cite n={1} />。
+
+<Tex block tex="\text{再資源化率} = \frac{\text{資源としてもどった重さ}}{\text{引き取った重さ}} \times 100\ [\%]" />
+
+重さ 150 kg（仮の値）のバイクなら、97.8 % は約 146.7 kg。残りの約 3.3 kg には、細かく砕いたあとに残る<strong>シュレッダーダスト</strong>が含まれます。
+業界では、タイヤを先に分けるなどしてシュレッダーダストを減らし、再資源化率をさらに上げることを検討しています<Cite n={1} />。
+
+</Depth>
+
+<EndOfLifeSim client:visible />
+
+## 現場の目
+
+<Depth level={3} title="もどした材料を、また製品に">
+
+再資源化率が 97 % をこえたいま、次の課題は「回収した材料を、またバイクの部品に使う」ことです。
+
+- <strong>樹脂</strong>：ヤマハ発動機は、二輪車の外装部品にリサイクル PP を使いはじめました。ただし原料は、石油化学メーカーや成形メーカーの工程で出たパージ材や端材に限っていて、品質と履歴を管理しています<Cite n={6} />（[樹脂・複合材](../material-resin/)）。
+- <strong>アルミ</strong>：再生地金には、もとの製品からいろいろな元素が混ざります。ヤマハ発動機は、再生地金のニッケルなどがシリンダーの焼き付きやすさに影響することを調べ、再生地金を使うにはニッケルの量を制限する必要があるとしています<Cite n={7} />（[アルミ合金](../material-alloy/)）。
+
+使い終わった製品から集めた材料ほど、混ざりものが多く、品質がばらつきます。<strong>集め方と分け方</strong>が、材料をまた製品に使えるかどうかを左右します。
+
+</Depth>
+
+<Depth level={3} title="電動バイクのバッテリー">
+
+2024 年度には、駆動用のリチウムイオン電池を積んだままの電動バイクの引き取りが 6 台ありました（国内メーカーの車両に限る）<Cite n={1} />。電動化が進むと、電池の回収とリサイクルの重みが増していきます。
+
+</Depth>
+
+## 数字で見る
+
+<Figures
+  items={[
+    { value: '97.8', unit: '%', label: '再資源化率（全施設平均）', note: '2024 年度、重量ベース' },
+    { value: '1,017', unit: '台', label: '引取台数', note: '2024 年度' },
+    { value: '約 160', unit: 'か所', label: '指定引取窓口', note: '直接持ち込めばリサイクル料金は無料' },
+    { value: '1/30', label: '再生アルミの CO2', note: '新地金とくらべて（0.309 ÷ 9.24）' },
+  ]}
+/>
+
+## 現場のリアル：よくある課題と対策
+
+<Depth level={3}>
+
+| 課題 | 中身 | 取り組みの例 |
+|---|---|---|
+| システムを知らない人がいる | 廃棄のときに使われないと、適正な処理につながらない | 自治体の広報、JARC のホームページやイベントでの周知<Cite n={1} /> |
+| シュレッダーダスト | 資源にもどらない残り | タイヤの事前選別などで減らすことを検討<Cite n={1} /> |
+| 再生材の品質 | 混ざりものによる性能のばらつき | 原料の履歴の管理<Cite n={6} />、不純物の上限を決める<Cite n={7} /> |
+
+</Depth>
+
+## 高校の勉強とのつながり
+
+<Depth level={1}>
+
+- 再資源化率は、重さで数える<strong>割合</strong>です。何を分母・分子にするかで、数字の意味が変わります。
+- 新しいアルミをつくるのに大量の電気が要るのは、化学で習う<strong>電気分解（溶融塩電解）</strong>でアルミを取り出すからです。
+- 製品をつくった会社が、使い終わったあとの処理にも関わるしくみは、<strong>循環型社会</strong>の具体的な例です。
+
+</Depth>
+
+## ほかのページへ
+
+<Depth level={1}>
+
+材料の選び方は[鋼板・鋼管](../material-steel/)、[アルミ合金](../material-alloy/)、[樹脂・複合材](../material-resin/)へ。バイクづくりは、ここからまた素材にもどっていきます。
+
+</Depth>
+
+## ミニクイズ
+
+<Quiz
+  client:visible
+  stampId="beyond-recycle"
+  items={[
+    {
+      q: '200 kg のバイクの再資源化率が 98 % なら、資源にもどらない重さは？',
+      choices: ['2 kg', '4 kg', '20 kg'],
+      answer: 1,
+      explain: '200 × (1 − 0.98) = 4 kg です。',
+    },
+    {
+      q: 'アルミ 20 kg を、新地金の代わりに再生地金でつくると、CO2 はおよそ何 kg 減る？（新地金 9.24、再生地金 0.309 kg-CO2/kg）',
+      choices: ['約 18 kg', '約 179 kg', '約 1,790 kg'],
+      answer: 1,
+      explain: '20 × (9.24 − 0.309) ≈ 179 kg です。',
+    },
+    {
+      q: '使い終わったバイクを、指定引取場所に自分で持ち込んだときのリサイクル料金は？',
+      choices: ['無料', '1 万円', '車両の重さで決まる'],
+      answer: 0,
+      explain: '二輪車リサイクルシステムでは、指定引取場所に直接持ち込めばリサイクル料金はかかりません。',
+    },
+  ]}
+/>
