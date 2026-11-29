@@ -62,13 +62,14 @@ import Cite from '../../components/Cite.astro';
 import Figures from '../../components/Figures.astro';
 import UpsetSim from '../../components/sim/UpsetSim.tsx';
 import Quiz from '../../components/Quiz.tsx';
+import Term from '../../components/Term.astro';
 
 ## 何をしている工程？
 
 <Depth level={1} title="粘土をこねるように、鋼をつぶして形にする">
 
-鋼の棒を<strong>約 1,200 °C</strong> まで加熱すると、オレンジ色に光り、粘土のように形を変えられるようになります。
-これを上下の金型ではさみ、<strong>数百〜数千トン</strong>の力で押しつぶして形をつくるのが鍛造です<Cite n={[1, 4]} />。
+<Term id="steel">鋼</Term>の棒を<strong>約 1,200 °C</strong> まで加熱すると、オレンジ色に光り、粘土のように形を変えられるようになります。
+これを上下の<Term id="die">金型</Term>ではさみ、<strong>数百〜数千トン</strong>の力で押しつぶして形をつくるのが鍛造です<Cite n={[1, 4]} />。
 
 日本刀を「鍛える」のと同じ字のとおり、鍛造は形をつくるだけでなく、<strong>材料そのものを強くする</strong>加工でもあります<Cite n={2} />。
 
@@ -80,8 +81,8 @@ import Quiz from '../../components/Quiz.tsx';
 2. <strong>加熱</strong>：誘導加熱（IH と同じしくみ）で、数十秒のうちに約 1,200 °C へ
 3. <strong>荒地（あらじ）・粗打ち</strong>：材料を大まかに振り分ける（太いところに多く、細いところに少なく）
 4. <strong>仕上げ打ち</strong>：最終形状の金型で打つ。まわりに薄い「バリ」がはみ出す
-5. <strong>バリ抜き</strong>：バリをプレスで切り落とす
-6. <strong>冷却・熱処理</strong>：冷やし方で強さを調整する
+5. <strong>バリ抜き</strong>：バリを<Term id="press">プレス</Term>で切り落とす
+6. <strong>冷却・<Term id="heat-treatment">熱処理</Term></strong>：冷やし方で強さを調整する
 7. <strong>ショットブラスト</strong>：表面の酸化膜（スケール）を鋼の粒をぶつけて落とす
 
 </Depth>
@@ -90,8 +91,8 @@ import Quiz from '../../components/Quiz.tsx';
 
 <Depth level={1}>
 
-クランクシャフトは、ピストンが押す力を回転に変える部品です。エンジンが 1 分間に 9,000 回転すれば、1 秒間に 150 回、曲げられ、ねじられます。
-こうしたくり返しの力で壊れること（<strong>疲労破壊</strong>）に強いのが、鍛造品の特長です。
+<Term id="crankshaft">クランクシャフト</Term>は、ピストンが押す力を回転に変える部品です。エンジンが 1 分間に 9,000 回転すれば、1 秒間に 150 回、曲げられ、ねじられます。
+こうしたくり返しの力で壊れること（<strong><Term id="fatigue">疲労破壊</Term></strong>）に強いのが、鍛造品の特長です。
 
 </Depth>
 
@@ -99,8 +100,8 @@ import Quiz from '../../components/Quiz.tsx';
 
 | 工法 | 中身の状態 | 疲労への強さ | 向いている部品 |
 |---|---|---|---|
-| <strong>鍛造</strong> | 押しつぶされて巣がなく、結晶が細かい。繊維のような流れ（<strong>鍛流線</strong>）が形に沿う | ◎ | クランクシャフト、コンロッド、変速機のギア |
-| 鋳造 | 固まるときの巣が残ることがある。結晶は比較的粗い | △〜○ | ケース、カバー、ヘッド（形が複雑で、力は面で受ける部品） |
+| <strong>鍛造</strong> | 押しつぶされて巣がなく、結晶が細かい。繊維のような流れ（<strong>鍛流線</strong>）が形に沿う | ◎ | クランクシャフト、<Term id="conrod">コンロッド</Term>、変速機のギア |
+| <Term id="casting">鋳造</Term> | 固まるときの巣が残ることがある。結晶は比較的粗い | △〜○ | ケース、カバー、ヘッド（形が複雑で、力は面で受ける部品） |
 | 削り出し（棒材から） | 鍛流線が途中で切れる | ○ | 試作、少量生産 |
 
 鍛流線は、木の板の「木目」に似ています。木目に沿った方向は割れにくく、木目を横切る方向は割れやすい。
@@ -123,13 +124,13 @@ import Quiz from '../../components/Quiz.tsx';
 <Depth level={2} title="摩擦が「横に逃げる」のをじゃまする">
 
 材料は、上下から押されると横へ広がろうとします。ところが、金型との接触面には<strong>摩擦</strong>が働き、横への流れを引き止めます。
-摩擦係数を <Tex tex="\mu" />、材料が変形し始める応力（流動応力）を <Tex tex="\sigma_f" /> とすると、接触面の平均の圧力はおよそ次のようになります（スラブ法による近似<Cite n={3} />）。
+摩擦係数を <Tex tex="\mu" />、材料が変形し始める<Term id="stress">応力</Term>（流動応力）を <Tex tex="\sigma_f" /> とすると、接触面の平均の圧力はおよそ次のようになります（スラブ法による近似<Cite n={3} />）。
 
 <Tex block tex="p_{\text{avg}} \approx \sigma_f\left(1 + \frac{2\mu r}{3h}\right),\qquad F = p_{\text{avg}}\,\pi r^2" />
 
 かっこの中の <Tex tex="2\mu r / 3h" /> が摩擦による割り増しです。<strong>薄く広くつぶすほど（<Tex tex="r/h" /> が大きいほど）</strong>、この項が急に大きくなります。
 
-たとえば直径 40 mm・高さ 60 mm の鋼を熱間（<Tex tex="\sigma_f \approx 80\ \text{MPa}" />、<Tex tex="\mu = 0.15" />）で高さ 18 mm までつぶすと、
+たとえば直径 40 mm・高さ 60 mm の鋼を<Term id="hot-cold">熱間</Term>（<Tex tex="\sigma_f \approx 80\ \text{MPa}" />、<Tex tex="\mu = 0.15" />）で高さ 18 mm までつぶすと、
 <Tex tex="r = 20\sqrt{60/18} \approx 36.5\ \text{mm}" /> なので
 
 <Tex block tex="F \approx 80 \times \left(1 + \frac{2 \times 0.15 \times 36.5}{3 \times 18}\right) \times \pi \times 36.5^2 \approx 4.0\times10^{5}\ \text{N}\ (\approx 41\ \text{t})" />
@@ -152,7 +153,7 @@ import Quiz from '../../components/Quiz.tsx';
 
 <Depth level={3} title="熱処理を減らす：非調質鋼">
 
-鍛造品は、強さとねばり強さをそろえるために、鍛造のあとで<strong>焼入れ・焼戻し（調質）</strong>をするのが従来の方法でした。
+鍛造品は、強さとねばり強さをそろえるために、鍛造のあとで<strong><Term id="quench-temper">焼入れ・焼戻し</Term>（調質）</strong>をするのが従来の方法でした。
 いまは、バナジウムなどをわずかに加えた<strong>非調質鋼</strong>を使い、鍛造の熱が残っているうちに<strong>冷やし方を制御</strong>することで、調質を省くことが広く行われています。
 加熱炉が 1 回減るので、エネルギーもコストも下がります。ホンダは、小型汎用エンジンのクランクシャフトに、鉛を使わずに削りやすさも確保した非調質鋼を開発したと報告しています<Cite n={6} />。
 
@@ -187,10 +188,10 @@ import Quiz from '../../components/Quiz.tsx';
 | 不良 | 原因の例 | 対策の例 |
 |---|---|---|
 | 欠肉（型の隅が埋まらない） | 材料の配分不足、温度低下、バリ道が厚すぎる | 荒地の形の見直し、加熱温度、バリ道の寸法 |
-| かぶり（しわ・巻き込み） | 材料が折れ重なって流れる | 粗打ちの形を変え、流れの順番を整える（CAE で確認） |
+| かぶり（しわ・巻き込み） | 材料が折れ重なって流れる | 粗打ちの形を変え、流れの順番を整える（<Term id="cae">CAE</Term> で確認） |
 | 割れ | 温度が下がりすぎた、引張の向きの変形 | 加熱・搬送時間の管理、型の角の丸みを大きく |
 | スケールの押し込み | 表面の酸化膜を巻き込んだまま打つ | 打つ前の高圧水でのスケール落とし |
-| 金型の摩耗・割れ | 高温と荷重のくり返し | 型の冷却・潤滑、型材と表面処理、型の定期交換 |
+| 金型の摩耗・割れ | 高温と荷重のくり返し | 型の冷却・<Term id="lubrication">潤滑</Term>、型材と表面処理、型の定期交換 |
 
 鍛造の金型は、1,200 °C の材料と触れては冷やされることを、1日に何千回もくり返します。
 <strong>金型の寿命</strong>はコストに直結するので、「何個打ったら型を替えるか」の管理と、型を長持ちさせる工夫が、現場の大きなテーマです<Cite n={[1, 5]} />。
@@ -212,7 +213,7 @@ import Quiz from '../../components/Quiz.tsx';
 <Depth level={1}>
 
 鍛造したクランクシャフトは、まだ表面がざらざらで、寸法も 1 mm 近い余裕（削りしろ）を残しています。
-このあと[<strong>機械加工</strong>](../engine-machining/)で、軸受けが当たる面を µm 単位に仕上げます。
+このあと[<strong>機械加工</strong>](../engine-machining/)で、<Term id="bearing">軸受け</Term>が当たる面を <Term id="micrometer">µm</Term> 単位に仕上げます。
 
 </Depth>
 

@@ -1,0 +1,178 @@
+---
+import { getCollection } from 'astro:content';
+import { glossary, glossaryCategories } from '../../data/glossary';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+/** 本文の <Term id="..."> を数えて、用語ごとに「出てくるページ」を集める */
+const pages = [
+  ...(await getCollection('processes', (e) => !e.data.draft)).map((e) => ({
+    href: url(`process/${e.id}/`),
+    path: `process/${e.id}`,
+    title: e.data.title,
+    body: e.body ?? '',
+  })),
+  ...(await getCollection('mechanisms', (e) => !e.data.draft)).map((e) => ({
+    href: url(`mechanism/${e.id}/`),
+    path: `mechanism/${e.id}`,
+    title: e.data.title,
+    body: e.body ?? '',
+  })),
+];
+const usedIn = new Map<string, { href: string; title: string }[]>();
+for (const p of pages) {
+  const ids = new Set([...p.body.matchAll(/<Term\s+id="([^"]+)"/g)].map((m) => m[1]));
+  for (const id of ids) usedIn.set(id, [...(usedIn.get(id) ?? []), { href: p.href, title: p.title }]);
+}
+const pageByPath = new Map(pages.map((p) => [p.path, p]));
+const termById = new Map(glossary.map((t) => [t.id, t]));
+
+const groups = glossaryCategories
+  .map((c) => ({
+    category: c,
+    terms: glossary.filter((t) => t.category === c).sort((a, b) => a.reading.localeCompare(b.reading, 'ja')),
+  }))
+  .filter((g) => g.terms.length > 0);
+---
+
+<Base title="用語集" description="工程ページやしくみラボに出てくる、ものづくりの専門用語を高校生向けに説明します。">
+  <section class="container-x pt-10">
+    <p class="tag">GLOSSARY</p>
+    <h1 class="text-3xl font-black md:text-4xl">用語集</h1>
+    <p class="mt-2 max-w-3xl" style="color:var(--ink-soft)">
+      工程ページやしくみラボに出てくる、ものづくりの専門用語をまとめました。
+      本文の中で<span class="glossary-sample">点線の下線</span>がついた言葉は、タップするとその場で説明が出ます。
+    </p>
+
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <label class="glossary-search">
+        <span class="sr-only">用語をさがす</span>
+        <input id="glossary-q" type="search" placeholder="用語をさがす（例：金型、ちゅうぞう）" autocomplete="off" />
+      </label>
+      <p id="glossary-count" class="text-sm" style="color:var(--ink-soft)" aria-live="polite">{glossary.length} 語</p>
+    </div>
+
+    <nav class="mt-4 flex flex-wrap gap-2" aria-label="分類">
+      {
+        groups.map((g) => (
+          <a href={`#cat-${g.category}`} class="glossary-chip">
+            {g.category}
+          </a>
+        ))
+      }
+    </nav>
+
+    {
+      groups.map((g) => (
+        <section class="glossary-group mt-10" id={`cat-${g.category}`} aria-labelledby={`cat-h-${g.category}`}>
+          <h2 id={`cat-h-${g.category}`} class="text-xl font-black">
+            {g.category}
+          </h2>
+          <div class="mt-4 grid gap-3 md:grid-cols-2">
+            {g.terms.map((t) => {
+              const home = t.home ? pageByPath.get(t.home) : undefined;
+              const used = (usedIn.get(t.id) ?? []).filter((u) => u.href !== home?.href);
+              const related = (t.related ?? []).map((id) => termById.get(id)).filter((r) => r !== undefined);
+              const search = [t.term, t.reading, ...(t.aliases ?? []), t.desc].join(' ').toLowerCase();
+              return (
+                <article class="card glossary-item p-4" id={t.id} data-search={search}>
+                  <h3 class="flex flex-wrap items-baseline gap-x-2">
+                    <span class="text-lg font-black">{t.term}</span>
+                    {t.reading !== t.term && (
+                      <span class="text-xs" style="color:var(--ink-soft)">
+                        {t.reading}
+                      </span>
+                    )}
+                  </h3>
+                  <p class="mt-1 text-sm leading-relaxed">{t.desc}</p>
+                  {home && (
+                    <p class="mt-2 text-sm">
+                      くわしく：<a href={home.href}>{home.title}</a>
+                    </p>
+                  )}
+                  {used.length > 0 && (
+                    <p class="mt-1 text-xs" style="color:var(--ink-soft)">
+                      出てくるページ：
+                      {used.map((u, i) => (
+                        <>
+                          {i > 0 && '、'}
+                          <a href={u.href}>{u.title}</a>
+                        </>
+                      ))}
+                    </p>
+                  )}
+                  {related.length > 0 && (
+                    <p class="mt-1 text-xs" style="color:var(--ink-soft)">
+                      関連：
+                      {related.map((r, i) => (
+                        <>
+                          {i > 0 && '、'}
+                          <a href={`#${r.id}`}>{r.term}</a>
+                        </>
+                      ))}
+                    </p>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))
+    }
+    <p id="glossary-empty" class="mt-10" style="color:var(--ink-soft)" hidden>見つかりませんでした。別の言葉や、ひらがなの読みで試してみてください。</p>
+  </section>
+</Base>
+
+<style>
+  .glossary-sample {
+    text-decoration: underline dotted;
+    text-decoration-color: color-mix(in oklab, var(--cyan) 70%, transparent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+  .glossary-search input {
+    width: min(22rem, calc(100vw - 32px));
+    padding: 0.55em 0.9em;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+  }
+  .glossary-chip {
+    padding: 0.2em 0.8em;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .glossary-group,
+  .glossary-item {
+    scroll-margin-top: 7rem;
+  }
+  .glossary-item:target {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+  }
+</style>
+
+<script>
+  const q = document.querySelector<HTMLInputElement>('#glossary-q');
+  const count = document.querySelector<HTMLElement>('#glossary-count');
+  const empty = document.querySelector<HTMLElement>('#glossary-empty');
+  const items = [...document.querySelectorAll<HTMLElement>('.glossary-item')];
+  const groups = [...document.querySelectorAll<HTMLElement>('.glossary-group')];
+  q?.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const it of items) {
+      const hit = words.every((w) => (it.dataset.search ?? '').includes(w));
+      it.hidden = !hit;
+      if (hit) shown++;
+    }
+    for (const g of groups) g.hidden = !g.querySelector('.glossary-item:not([hidden])');
+    if (count) count.textContent = words.length ? `${shown} / ${items.length} 語` : `${items.length} 語`;
+    if (empty) empty.hidden = shown > 0;
+  });
+</script>

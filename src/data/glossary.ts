@@ -1,0 +1,612 @@
+/**
+ * 用語集。本文では <Term id="..."> で参照し、タップすると短い説明が出る。
+ * 一覧は /glossary/ に出る。
+ *
+ * - desc は高校生が読んでわかる言葉で、1〜3 文。式や記号はなるべく使わない。
+ * - aliases は本文での言い回しのちがい（例：鋼 / 鋼板）。用語集の検索でも使う。
+ * - home はその語をくわしく解説しているページ。用語集から「くわしく」でリンクする。
+ *   そのページの本文では、その語に <Term> を付けなくてよい。
+ */
+export type GlossaryCategory =
+  | 'バイクの部品'
+  | '工法'
+  | '加工と道具'
+  | '材料と力'
+  | '鋳造の現場'
+  | '品質と設計'
+  | '単位';
+
+export interface GlossaryTerm {
+  id: string;
+  term: string;
+  /** ひらがなの読み（並べ替えと、読みの表示に使う） */
+  reading: string;
+  category: GlossaryCategory;
+  desc: string;
+  aliases?: string[];
+  /** くわしく解説しているページ（例：process/engine-forge） */
+  home?: string;
+  /** 関連する用語の id */
+  related?: string[];
+}
+
+export const glossaryCategories: GlossaryCategory[] = [
+  'バイクの部品',
+  '工法',
+  '加工と道具',
+  '材料と力',
+  '鋳造の現場',
+  '品質と設計',
+  '単位',
+];
+
+export const glossary: GlossaryTerm[] = [
+  // ---------------- バイクの部品 ----------------
+  {
+    id: 'crankshaft',
+    term: 'クランクシャフト',
+    reading: 'くらんくしゃふと',
+    category: 'バイクの部品',
+    desc: 'ピストンの上下の動き（往復運動）を、回転運動に変えるエンジンの中心の軸。くり返し曲げられ、ねじられるので、鍛造でつくられることが多い。',
+    related: ['conrod', 'piston', 'journal'],
+  },
+  {
+    id: 'conrod',
+    term: 'コンロッド',
+    reading: 'こんろっど',
+    category: 'バイクの部品',
+    desc: 'コネクティングロッドの略。ピストンとクランクシャフトをつなぐ棒。ピストン側の穴を小端（しょうたん）、クランク側の穴を大端（だいたん）という。',
+    related: ['piston', 'crankshaft'],
+  },
+  {
+    id: 'piston',
+    term: 'ピストン',
+    reading: 'ぴすとん',
+    category: 'バイクの部品',
+    desc: 'シリンダーの中を往復する、円筒形の部品。燃料が燃えたときのガスの圧力を受けて押し下げられる。',
+    related: ['cylinder', 'piston-ring', 'conrod'],
+  },
+  {
+    id: 'piston-ring',
+    term: 'ピストンリング',
+    reading: 'ぴすとんりんぐ',
+    category: 'バイクの部品',
+    desc: 'ピストンの外周の溝にはめる金属の輪。燃焼ガスがすき間から漏れるのを防ぎ、シリンダーの壁に残る油の量を調整する。',
+    related: ['piston', 'cylinder'],
+  },
+  {
+    id: 'cylinder',
+    term: 'シリンダー',
+    reading: 'しりんだー',
+    category: 'バイクの部品',
+    desc: 'ピストンが往復する筒。内面はピストンリングとこすれ合うので、すり減りにくく、油を保てる面に仕上げる。',
+    related: ['piston', 'cylinder-head', 'honing'],
+  },
+  {
+    id: 'cylinder-head',
+    term: 'シリンダーヘッド',
+    reading: 'しりんだーへっど',
+    category: 'バイクの部品',
+    desc: 'シリンダーの上にふたをする部品。燃料が燃える部屋（燃焼室）、空気と排気ガスの通り道、バルブやカムが収まる。',
+    related: ['cylinder', 'valve', 'cam'],
+  },
+  {
+    id: 'crankcase',
+    term: 'クランクケース',
+    reading: 'くらんくけーす',
+    category: 'バイクの部品',
+    desc: 'クランクシャフトや変速機のギアを収める、エンジンの「箱」。バイクでは上下または左右に分かれていて、合わせてボルトで締める。アルミのダイカストでつくることが多い。',
+    related: ['crankshaft', 'diecast'],
+  },
+  {
+    id: 'valve',
+    term: 'バルブ',
+    reading: 'ばるぶ',
+    category: 'バイクの部品',
+    desc: '燃焼室の空気の入口（吸気）と出口（排気）を開け閉めする、きのこの形をした弁。カムに押されて開き、ばねの力で閉じる。',
+    related: ['cam', 'cylinder-head'],
+  },
+  {
+    id: 'cam',
+    term: 'カム',
+    reading: 'かむ',
+    category: 'バイクの部品',
+    desc: '回転する軸についた、卵形の出っ張り。回るたびに決まったタイミングでバルブを押し下げ、回転運動を往復運動に変える。',
+    related: ['valve'],
+  },
+  {
+    id: 'journal',
+    term: 'ジャーナル',
+    reading: 'じゃーなる',
+    category: 'バイクの部品',
+    desc: '軸のうち、軸受けに支えられて回転する部分。クランクシャフトでは、軸受けに乗る部分をジャーナル、コンロッドがつながる部分をピンと呼び分ける。',
+    related: ['bearing', 'crankshaft'],
+  },
+  {
+    id: 'bearing',
+    term: '軸受け',
+    reading: 'じくうけ',
+    category: 'バイクの部品',
+    desc: '回転する軸を支え、なめらかに回す部品。ベアリングともいう。玉やころが転がるものと、油の膜で軸を浮かせて支えるもの（すべり軸受け、エンジンでは「メタル」）がある。',
+    aliases: ['軸受け', 'ベアリング'],
+    related: ['journal'],
+  },
+  {
+    id: 'pivot',
+    term: 'ピボット',
+    reading: 'ぴぼっと',
+    category: 'バイクの部品',
+    desc: '回転の中心になる軸。バイクでは、スイングアームがフレームに取り付けられ、上下に動くときの中心の軸を指すことが多い。',
+  },
+  {
+    id: 'damper',
+    term: 'ダンパー',
+    reading: 'だんぱー',
+    category: 'バイクの部品',
+    desc: '動く速さに応じた抵抗を生んで、揺れを早く収める装置。油が小さな穴を通るときの抵抗を使う。ばねと組み合わせたものがショック（ショックアブソーバー）。',
+  },
+  {
+    id: 'caster',
+    term: 'キャスター角',
+    reading: 'きゃすたーかく',
+    category: 'バイクの部品',
+    desc: 'ハンドルを切ったときに前輪が回る軸（操舵軸）が、真上の向きからどれだけ後ろに傾いているかの角度。角度が大きい（寝ている）ほど、まっすぐ走る安定性が増す。',
+    related: ['trail'],
+  },
+  {
+    id: 'trail',
+    term: 'トレール',
+    reading: 'とれーる',
+    category: 'バイクの部品',
+    desc: '操舵軸をまっすぐ地面まで延ばした点と、前輪が地面に触れている点との距離。大きいほど直進は安定するが、ハンドルの動きは重くなる。',
+    related: ['caster'],
+  },
+
+  // ---------------- 工法 ----------------
+  {
+    id: 'press',
+    term: 'プレス',
+    reading: 'ぷれす',
+    category: '工法',
+    desc: '大きな力で金型を押しつけて、金属の板を曲げたり、絞ったり、打ち抜いたりする加工。その機械をプレス機という。',
+    aliases: ['プレス'],
+    home: 'process/tank-press',
+    related: ['die', 'deep-draw'],
+  },
+  {
+    id: 'deep-draw',
+    term: '深絞り',
+    reading: 'ふかしぼり',
+    category: '工法',
+    desc: '平らな板をパンチで型の穴に押し込んで、底のある容器の形にする加工。燃料タンクのような大きな曲面もこれでつくる。',
+    home: 'process/tank-press',
+    related: ['press', 'die'],
+  },
+  {
+    id: 'tandem-line',
+    term: 'タンデムライン',
+    reading: 'たんでむらいん',
+    category: '工法',
+    desc: 'プレス機を何台も一列に並べ、1 台に 1 工程ずつ受け持たせて、材料を順に送っていく生産ライン。',
+    related: ['transfer-press'],
+  },
+  {
+    id: 'transfer-press',
+    term: 'トランスファープレス',
+    reading: 'とらんすふぁーぷれす',
+    category: '工法',
+    desc: '1 台の大きなプレス機の中に、いくつもの工程の金型を並べ、自動の搬送装置で材料を次の金型へ送っていく方式。',
+    related: ['tandem-line'],
+  },
+  {
+    id: 'casting',
+    term: '鋳造',
+    reading: 'ちゅうぞう',
+    category: '工法',
+    desc: '金属を溶かして型に流し込み、冷やし固めて形をつくる方法。複雑な形を一度につくれる。できたものを鋳物（いもの）という。',
+    aliases: ['鋳造'],
+    home: 'process/engine-diecast',
+    related: ['diecast', 'melt', 'forging'],
+  },
+  {
+    id: 'diecast',
+    term: 'ダイカスト',
+    reading: 'だいかすと',
+    category: '工法',
+    desc: '溶かしたアルミなどを、鋼の金型に高速・高圧で押し込んで固める鋳造法。薄くて複雑な部品を、寸法をそろえて大量につくれる。',
+    home: 'process/engine-diecast',
+    related: ['casting', 'die'],
+  },
+  {
+    id: 'forging',
+    term: '鍛造',
+    reading: 'たんぞう',
+    category: '工法',
+    desc: '金属を金型ではさんで押しつぶしたり、たたいたりして形をつくる加工。形をつくると同時に、中の巣がつぶれ、結晶が細かくなって強くなる。',
+    aliases: ['鍛造'],
+    home: 'process/engine-forge',
+    related: ['hot-cold', 'casting'],
+  },
+  {
+    id: 'hot-cold',
+    term: '熱間・冷間',
+    reading: 'ねっかん・れいかん',
+    category: '工法',
+    desc: '金属を加工するときの温度による呼び分け。真っ赤になるまで加熱して柔らかくしてから加工するのが熱間、室温のまま加工するのが冷間。その中間の温度は温間という。',
+    aliases: ['熱間', '冷間'],
+    related: ['forging'],
+  },
+  {
+    id: 'cae',
+    term: 'CAE',
+    reading: 'しーえーいー',
+    category: '工法',
+    desc: 'Computer Aided Engineering の略。材料の変形、溶けた金属の流れ、熱の伝わり方などをコンピューターでシミュレーションし、ものをつくる前に設計を確かめること。',
+  },
+
+  // ---------------- 加工と道具 ----------------
+  {
+    id: 'die',
+    term: '金型',
+    reading: 'かながた',
+    category: '加工と道具',
+    desc: '同じ形の製品を大量につくるための、鋼などでできた型。プレス、ダイカスト、鍛造などで使う。精密につくるほど製品の形がそろうが、1 つ数百万〜数千万円かかることもある。',
+    related: ['punch-die'],
+  },
+  {
+    id: 'punch-die',
+    term: 'パンチとダイ',
+    reading: 'ぱんちとだい',
+    category: '加工と道具',
+    desc: 'プレスの金型のうち、押し込む凸の側をパンチ、それを受けるくぼんだ側をダイという。ダイ肩は、ダイの入口の丸めた角のこと。',
+    aliases: ['ダイ肩'],
+    related: ['die', 'deep-draw'],
+  },
+  {
+    id: 'turning',
+    term: '旋削',
+    reading: 'せんさく',
+    category: '加工と道具',
+    desc: '工作物（削られるもの）を回転させ、刃物を当てて削る加工。旋盤で行う。軸や円筒のような丸い部品に向く。',
+    related: ['bite', 'milling'],
+  },
+  {
+    id: 'milling',
+    term: 'フライス削り',
+    reading: 'ふらいすけずり',
+    category: '加工と道具',
+    desc: '刃物のほうを回転させ、固定した工作物を動かしながら、平らな面や溝を削る加工。フライス盤やマシニングセンタで行う。',
+    aliases: ['フライス削り', 'フライス盤'],
+    related: ['endmill', 'turning'],
+  },
+  {
+    id: 'boring',
+    term: '中ぐり',
+    reading: 'なかぐり',
+    category: '加工と道具',
+    desc: 'すでにあいている穴を、内側から刃物で削り広げて、正確な大きさと位置に仕上げる加工。',
+  },
+  {
+    id: 'grinding',
+    term: '研削',
+    reading: 'けんさく',
+    category: '加工と道具',
+    desc: '高速で回る砥石（といし）で、表面を少しずつ削る加工。硬い材料も削れて、とくに高い精度やなめらかな面が出せる。',
+    related: ['honing', 'lapping'],
+  },
+  {
+    id: 'honing',
+    term: 'ホーニング',
+    reading: 'ほーにんぐ',
+    category: '加工と道具',
+    desc: '砥石を穴の内面に押し当て、回しながら上下に往復させて仕上げる加工。シリンダーの内面を、真円で、油をためる細かい溝のある面に仕上げる。',
+    related: ['grinding', 'cylinder'],
+  },
+  {
+    id: 'lapping',
+    term: 'ラップ仕上げ',
+    reading: 'らっぷしあげ',
+    category: '加工と道具',
+    desc: '工具と工作物のあいだに細かい砥粒（研磨の粉）を入れてこすり合わせ、ごくわずかずつ削って、なめらかで精密な面にする仕上げ。',
+    related: ['grinding'],
+  },
+  {
+    id: 'bite',
+    term: 'バイト',
+    reading: 'ばいと',
+    category: '加工と道具',
+    desc: '旋盤で使う刃物。棒の先に刃がついていて、回転する工作物に当てて削る。',
+    related: ['turning'],
+  },
+  {
+    id: 'endmill',
+    term: 'エンドミル',
+    reading: 'えんどみる',
+    category: '加工と道具',
+    desc: 'フライス盤やマシニングセンタで使う、ドリルに似た回転する刃物。先端だけでなく側面にも刃があり、横に動かして溝や輪郭を削れる。',
+    related: ['milling'],
+  },
+  {
+    id: 'jig',
+    term: '治具',
+    reading: 'じぐ',
+    category: '加工と道具',
+    desc: '加工・溶接・組立のときに、部品を決まった位置にしっかり固定したり、刃物を案内したりする道具。毎回同じ位置で作業できるので、品質がそろう。',
+  },
+  {
+    id: 'spindle',
+    term: '主軸',
+    reading: 'しゅじく',
+    category: '加工と道具',
+    desc: '工作機械で、刃物（または工作物）を取り付けて回転させる軸。回るほどモーターや軸受けが発熱し、その熱による伸びが精度の敵になる。',
+  },
+  {
+    id: 'surface-plate',
+    term: '定盤',
+    reading: 'じょうばん',
+    category: '加工と道具',
+    desc: '測定やすり合わせの基準にする、きわめて平らにつくった台。鋳鉄や石でできている。',
+  },
+  {
+    id: 'setup-change',
+    term: '段取り替え',
+    reading: 'だんどりがえ',
+    category: '加工と道具',
+    desc: 'つくる品物を切り替えるときに、刃物・治具・金型などを交換して調整する作業。その間は生産が止まるので、短くする工夫が大切。',
+  },
+
+  // ---------------- 材料と力 ----------------
+  {
+    id: 'steel',
+    term: '鋼',
+    reading: 'こう（はがね）',
+    category: '材料と力',
+    desc: '鉄に炭素をわずか（約 2 % まで）加えた材料。炭素の量と熱処理で、硬さやねばり強さを大きく変えられる。うすく延ばした板を鋼板（こうはん）という。',
+    aliases: ['鋼板', '鋼'],
+    related: ['heat-treatment'],
+  },
+  {
+    id: 'alloy',
+    term: '合金',
+    reading: 'ごうきん',
+    category: '材料と力',
+    desc: '金属に、ほかの金属や元素を混ぜて性質を変えた材料。たとえばダイカスト用の ADC12 は、アルミにケイ素と銅を加えて、流れやすく強くした合金。',
+  },
+  {
+    id: 'heat-treatment',
+    term: '熱処理',
+    reading: 'ねつしょり',
+    category: '材料と力',
+    desc: '加熱する温度や冷やし方を工夫して、金属の硬さ・強さ・ねばり強さを変える処理。同じ材料でも、熱処理しだいで別物のような性質になる。',
+    related: ['quench-temper', 't6'],
+  },
+  {
+    id: 'quench-temper',
+    term: '焼入れ・焼戻し',
+    reading: 'やきいれ・やきもどし',
+    category: '材料と力',
+    desc: '鋼を高温から急に冷やして硬くするのが焼入れ。そのままだと硬いがもろいので、もう一度ほどほどの温度に加熱して、ねばり強さを取り戻すのが焼戻し。2 つを合わせて調質という。',
+    aliases: ['焼入れ・焼戻し', '焼入れ焼戻し'],
+    related: ['heat-treatment'],
+  },
+  {
+    id: 't6',
+    term: 'T6',
+    reading: 'てぃーしっくす',
+    category: '材料と力',
+    desc: 'アルミ合金の熱処理の種類を表す記号の一つ。高温に加熱して成分を溶け込ませてから急に冷やし、そのあと低めの温度で時間をかけて温めて（人工時効）強くする。',
+    related: ['heat-treatment'],
+  },
+  {
+    id: 'stress',
+    term: '応力',
+    reading: 'おうりょく',
+    category: '材料と力',
+    desc: '材料の中の、面積あたりにかかる力。力 ÷ 面積で求める。同じ力でも、細い棒ほど応力は大きく、壊れやすい。単位は Pa（パスカル）で、工学ではよく MPa を使う。',
+    aliases: ['応力'],
+    related: ['strain', 'tensile-strength', 'mpa'],
+  },
+  {
+    id: 'strain',
+    term: 'ひずみ',
+    reading: 'ひずみ',
+    category: '材料と力',
+    desc: '材料がもとの長さに対して、どれだけの割合で伸び縮みしたかを表す量。100 mm の棒が 1 mm 伸びたら、ひずみは 0.01（1 %）。',
+    related: ['stress', 'elastic-plastic'],
+  },
+  {
+    id: 'elastic-plastic',
+    term: '弾性と塑性',
+    reading: 'だんせいとそせい',
+    category: '材料と力',
+    desc: '力を取り去るともとに戻る性質（変形）が弾性、戻らずに形が残る性質が塑性。ばねは弾性を、プレスや鍛造は塑性を利用している。',
+    aliases: ['弾性', '塑性'],
+    related: ['yield', 'springback'],
+  },
+  {
+    id: 'yield',
+    term: '降伏',
+    reading: 'こうふく',
+    category: '材料と力',
+    desc: '材料に力をかけていったとき、弾性の変形から、もとに戻らない塑性の変形に変わり始めること。そのときの応力を降伏点（降伏応力）という。',
+    aliases: ['降伏'],
+    related: ['elastic-plastic', 'tensile-strength'],
+  },
+  {
+    id: 'tensile-strength',
+    term: '引張強さ',
+    reading: 'ひっぱりつよさ',
+    category: '材料と力',
+    desc: '材料を引っ張ったときに耐えられる、最大の応力。これを超えると、材料はくびれてちぎれる。',
+    related: ['stress', 'yield'],
+  },
+  {
+    id: 'springback',
+    term: 'スプリングバック',
+    reading: 'すぷりんぐばっく',
+    category: '材料と力',
+    desc: '曲げたり絞ったりした板を型から外すと、弾性の分だけ少し戻ってしまう現象。戻る量を見込んで、金型の形をあらかじめずらしておく。',
+    related: ['elastic-plastic'],
+  },
+  {
+    id: 'fatigue',
+    term: '疲労破壊',
+    reading: 'ひろうはかい',
+    category: '材料と力',
+    desc: '1 回では壊れない小さな力でも、何万回・何億回とくり返しかかるうちに、小さな亀裂が少しずつ進んで壊れる現象。エンジンや足回りの部品で最も気をつける壊れ方の一つ。',
+    aliases: ['疲労破壊', '疲労強度'],
+  },
+  {
+    id: 'lubrication',
+    term: '潤滑',
+    reading: 'じゅんかつ',
+    category: '材料と力',
+    desc: '油などを間に入れて、すべりをよくし、摩擦やすり減りを減らすこと。',
+  },
+  {
+    id: 'seizure',
+    term: '焼き付き',
+    reading: 'やきつき',
+    category: '材料と力',
+    desc: 'エンジンなどで油の膜が切れ、金属どうしが直接こすれて熱をもち、くっついて動かなくなること。ダイカストでは、溶けたアルミが金型の表面にくっつくことを焼付きという。',
+    aliases: ['焼き付き', '焼付き'],
+  },
+  {
+    id: 'thermal-expansion',
+    term: '線膨張係数',
+    reading: 'せんぼうちょうけいすう',
+    category: '材料と力',
+    desc: '温度が 1 ℃（1 K）上がったとき、長さがもとの何倍だけ伸びるかを表す値。鋼は約 12×10⁻⁶、アルミは約 23×10⁻⁶ で、アルミは鋼のおよそ 2 倍伸び縮みする。',
+  },
+
+  // ---------------- 鋳造の現場 ----------------
+  {
+    id: 'melt',
+    term: '溶湯',
+    reading: 'ようとう',
+    category: '鋳造の現場',
+    desc: '溶けた金属のこと。鋳造の現場では金属の液体を「湯」と呼び、型に流し込むことを注湯（ちゅうとう）という。',
+    related: ['casting', 'runner'],
+  },
+  {
+    id: 'solidification',
+    term: '凝固',
+    reading: 'ぎょうこ',
+    category: '鋳造の現場',
+    desc: '液体が冷えて固体になること。アルミなど多くの金属は、固まるときに体積が数 % 縮む。',
+    related: ['porosity'],
+  },
+  {
+    id: 'porosity',
+    term: '巣',
+    reading: 'す',
+    category: '鋳造の現場',
+    desc: '鋳物の中にできてしまう小さな空洞。巻き込んだ空気やガスによるものをガス巣、固まるときの縮みによるものを引け巣という。',
+    aliases: ['ガス巣'],
+    related: ['solidification'],
+  },
+  {
+    id: 'runner',
+    term: '湯道',
+    reading: 'ゆみち',
+    category: '鋳造の現場',
+    desc: '溶湯を製品の部分まで導く通り道。製品への入口をゲートという。固まった湯道は切り離して、また溶かして使う。',
+    related: ['melt'],
+  },
+  {
+    id: 'cast-skin',
+    term: '鋳肌',
+    reading: 'いはだ',
+    category: '鋳造の現場',
+    desc: '鋳造したままで、削っていない鋳物の表面。',
+  },
+  {
+    id: 'wall-thickness',
+    term: '肉厚',
+    reading: 'にくあつ',
+    category: '鋳造の現場',
+    desc: '部品の壁や板の部分の厚さ。厚さが薄いことを薄肉、厚いことを厚肉という。',
+    aliases: ['薄肉', '肉厚'],
+  },
+  {
+    id: 'rib',
+    term: 'リブ',
+    reading: 'りぶ',
+    category: '鋳造の現場',
+    desc: '薄い壁が曲がったりゆがんだりしないように付ける、ひれのような細長い出っ張り。肉厚を増やさずに部品を丈夫にできる。',
+  },
+  {
+    id: 'projected-area',
+    term: '投影面積',
+    reading: 'とうえいめんせき',
+    category: '鋳造の現場',
+    desc: 'ものに真上から光を当てたときにできる影の面積。ダイカストでは、金型が開く向きから見た製品（と湯道）の面積で、金型を押し開こうとする力の大きさを決める。',
+  },
+
+  // ---------------- 品質と設計 ----------------
+  {
+    id: 'surface-roughness',
+    term: '表面粗さ',
+    reading: 'ひょうめんあらさ',
+    category: '品質と設計',
+    desc: '面の細かな凸凹の大きさ。Ra は凸凹の高さの平均（算術平均粗さ）、Rz はいちばん高い山といちばん深い谷の差（最大高さ）。どちらも µm で表す。',
+    aliases: ['面の粗さ', '表面粗さ'],
+  },
+  {
+    id: 'safety-factor',
+    term: '安全率',
+    reading: 'あんぜんりつ',
+    category: '品質と設計',
+    desc: '計算で求めた必要な値に対して、どれだけ余裕をもたせるかの倍率。材料のばらつきや、想定外の力に備える。',
+  },
+  {
+    id: 'pokayoke',
+    term: 'ポカヨケ',
+    reading: 'ぽかよけ',
+    category: '品質と設計',
+    desc: 'うっかりミス（ポカ）が起きても、不良品にならないようにするしかけ。向きを間違えるとはまらない部品の形や、締めた本数が足りないと次へ進めない装置など。',
+  },
+  {
+    id: 'nominal-diameter',
+    term: '呼び径',
+    reading: 'よびけい',
+    category: '品質と設計',
+    desc: 'ねじの大きさを表す代表の直径。「M8」は呼び径 8 mm のメートルねじという意味。',
+  },
+  {
+    id: 'seat',
+    term: '座面',
+    reading: 'ざめん',
+    category: '品質と設計',
+    desc: 'ボルトの頭やナットが、締め付ける部品に当たる面。',
+  },
+  {
+    id: 'torque',
+    term: 'トルク',
+    reading: 'とるく',
+    category: '品質と設計',
+    desc: 'ものを回そうとする力の大きさ。物理で習う力のモーメントと同じで、力 × うでの長さで表す。単位は N·m（ニュートンメートル）。',
+    aliases: ['トルク'],
+    home: 'process/engine-assy',
+  },
+
+  // ---------------- 単位 ----------------
+  {
+    id: 'mpa',
+    term: 'MPa',
+    reading: 'めがぱすかる',
+    category: '単位',
+    desc: '圧力や応力の単位、メガパスカル。1 MPa = 100 万 Pa = 1 N/mm²（1 mm² あたり 1 N）。大気圧は約 0.1 MPa。',
+    aliases: [],
+  },
+  {
+    id: 'micrometer',
+    term: 'µm',
+    reading: 'まいくろめーとる',
+    category: '単位',
+    desc: '長さの単位、マイクロメートル。1 µm は 1 mm の 1000 分の 1。髪の毛の太さが約 70 µm。',
+    aliases: ['µm'],
+  },
+];
+
+export const glossaryById = new Map(glossary.map((t) => [t.id, t]));
