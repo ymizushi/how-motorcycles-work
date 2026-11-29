@@ -86,7 +86,7 @@ export const areas: Area[] = [
     pos: { col: 3, row: 1 },
     processes: [
       { id: 'press', name: 'プレス（深絞り）', slug: 'tank-press' },
-      { id: 'seam', name: 'シーム溶接' },
+      { id: 'seam', name: 'シーム溶接', slug: 'tank-seam' },
       { id: 'polish', name: '研磨' },
     ],
   },
@@ -134,7 +134,7 @@ export const areas: Area[] = [
     summary: '走る・止まる・曲がるを、全数で確かめる。',
     pos: { col: 0, row: 2 },
     processes: [
-      { id: 'final', name: '完成車検査' },
+      { id: 'final', name: '完成車検査', slug: 'inspection-final' },
       { id: 'qa', name: '品質保証・SPC', slug: 'inspection-qa' },
     ],
   },
@@ -147,7 +147,7 @@ export const areas: Area[] = [
     pos: { col: 1, row: 2 },
     processes: [
       { id: 'logistics', name: '物流' },
-      { id: 'recycle', name: 'リサイクル' },
+      { id: 'recycle', name: 'リサイクル', slug: 'beyond-recycle' },
     ],
   },
 ];
