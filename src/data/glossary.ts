@@ -727,6 +727,16 @@ export const glossary: GlossaryTerm[] = [
     desc: '長さの単位、マイクロメートル。1 µm は 1 mm の 1000 分の 1。髪の毛の太さが約 70 µm。',
     aliases: ['µm'],
   },
+  {
+    id: 'vernier-caliper',
+    term: 'ノギス',
+    reading: 'のぎす',
+    category: '加工と道具',
+    desc: '1 本で外側・内側・段差・深さをはかれる長さの測定器。本尺と、すべって動く副尺（バーニヤ）の目盛りを組み合わせて、0.05 mm や 0.02 mm まで読み取る。',
+    aliases: ['バーニヤ', '副尺'],
+    home: 'mechanism/vernier-caliper',
+    related: ['micrometer'],
+  },
 ];
 
 export const glossaryById = new Map(glossary.map((t) => [t.id, t]));
