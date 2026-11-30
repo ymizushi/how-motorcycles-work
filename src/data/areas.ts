@@ -119,7 +119,7 @@ export const areas: Area[] = [
     no: 7,
     name: '組み立て',
     en: 'ASSEMBLY',
-    summary: '数百点の部品を、決められた時間内に一台へ。',
+    summary: 'たくさんの部品を、決められた時間内に一台へ。',
     pos: { col: 0, row: 1 },
     processes: [
       { id: 'line', name: 'ライン方式', slug: 'assembly-line' },
