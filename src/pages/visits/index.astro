@@ -42,6 +42,9 @@ const prefectures = [...new Set(entries.map((e) => e.data.prefecture))];
           <button type="button" class="filter" data-kind="factory">
             工場
           </button>
+          <button type="button" class="filter" data-kind="building">
+            建物
+          </button>
           {prefectures.length > 1 && (
             <select id="visit-pref" aria-label="都道府県で絞り込む" class="filter">
               <option value="all">すべての地域</option>

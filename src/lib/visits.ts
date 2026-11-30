@@ -1,4 +1,4 @@
-export const KIND_LABEL = { factory: '工場見学', museum: '博物館' } as const;
+export const KIND_LABEL = { factory: '工場見学', museum: '博物館', building: '建物見学' } as const;
 
 /** "2025-10" → "2025年10月"、"2025" → "2025年" */
 export function visitedLabel(v: string): string {
