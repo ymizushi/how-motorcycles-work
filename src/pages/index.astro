@@ -80,6 +80,11 @@ const depths = [
               <p class="font-black">{a.name} <span aria-hidden="true">→</span></p>
             </a>
             <p class="mt-1 text-xs leading-relaxed" style="color:var(--ink-soft)">{a.summary}</p>
+            {a.loop && (
+              <a href={url(a.loop.href)} class="loop-note mt-2 text-xs font-bold">
+                <span aria-hidden="true">↻</span> {a.loop.text}
+              </a>
+            )}
             <ul class="mt-2 space-y-0.5 text-xs">
               {a.processes.map((p) =>
                 p.slug ? (
@@ -117,6 +122,13 @@ const depths = [
 <style>
   .route-area {
     color: var(--ink);
+  }
+  .loop-note {
+    display: inline-block;
+    padding: 2px 8px;
+    border: 1px dashed var(--accent);
+    border-radius: 999px;
+    color: var(--accent);
   }
   .route-area:hover .font-black,
   .route-area:focus-visible .font-black {
