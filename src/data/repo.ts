@@ -1,6 +1,6 @@
 /** このサイトのソースを置いている GitHub リポジトリ */
 export const REPO = {
-  url: 'https://github.com/ymizushi/making-motorcycle',
+  url: 'https://github.com/ymizushi/how-motorcycles-work',
   branch: 'main',
 } as const;
 
