@@ -43,6 +43,8 @@ export interface Tour {
   status: string;
   /** 関連するこのサイトのページ（例：process/assembly-line） */
   related?: string[];
+  /** このサイトの見学レポートの slug（src/content/visits/<slug>.mdx） */
+  report?: string;
   url: string;
 }
 
@@ -95,6 +97,7 @@ export const tours: Tour[] = [
     fee: '入館無料',
     status: '2026 年 11 月 16 日〜12 月 4 日は休館（2 階の改修）。12 月 5 日・6 日にリニューアルのイベント',
     related: ['process/frame-cast', 'process/assembly-line'],
+    report: 'yamaha-iwata',
     url: 'https://global.yamaha-motor.com/jp/showroom/cp/',
   },
   {
@@ -317,6 +320,7 @@ export const shareholderTours = [
     detail:
       '100 株以上の株主が入会できる（会費無料）。2025 年は二輪車組立工場の視察会を開催。2026 年の予定は公式ページに出ていない。',
     url: 'https://global.yamaha-motor.com/jp/ir/individual/club/',
+    report: 'yamaha-iwata',
   },
 ];
 
