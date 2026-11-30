@@ -14,6 +14,13 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'ignore',
+  // 多言語対応の土台。日本語が既定で、URL に接頭辞を付けない（いまの URL のまま）。
+  // 英語のページは /en/ 以下に置く（まだ無い）。UI 文字列は src/i18n/ui.ts。
+  i18n: {
+    defaultLocale: 'ja',
+    locales: ['ja', 'en'],
+    routing: { prefixDefaultLocale: false },
+  },
   integrations: [react(), mdx()],
   vite: {
     plugins: [tailwindcss()],
