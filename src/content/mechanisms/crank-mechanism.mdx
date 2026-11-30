@@ -1,0 +1,170 @@
+---
+title: クランク機構とピストンの慣性力
+question: ピストンの往復が、なぜなめらかな回転になる？
+lead: ピストンの上下の動きは、コンロッドとクランクで回転に変わる。でも、ピストンは 1 回転ごとに止まっては動きだすので、大きな慣性力が生まれる。三角関数で動きを書くと、その正体と、打ち消す工夫が見えてくる。
+category: エンジン
+keywords:
+  - 三角関数
+  - 慣性力
+  - 二項定理（近似）
+  - 運動方程式
+subjects:
+  - 数学Ⅱ：三角関数、加法定理（2 倍角）
+  - 数学Ⅲ：微分（合成関数の微分）、近似式
+  - 物理基礎・物理：運動方程式、慣性力、等速円運動
+departments:
+  - 機械工学科（機構学、機械力学、内燃機関）
+  - 航空宇宙・自動車系学科（エンジン設計）
+relatedProcesses:
+  - engine-forge
+  - engine-machining
+  - engine-assy
+references:
+  - kind: company
+    title: ニュートンの「運動 3 法則」にみる“技と術”
+    author: ヤマハ発動機（技術紹介）
+    url: https://global.yamaha-motor.com/jp/design_technology/technology/spread/011/
+    note: クランクを回すのは燃焼の力だけでなく、ピストンの慣性力がクランクを回す力（慣性トルク）もある。クランク 1 回転の中で慣性力は増えたり減ったりするので、慣性トルクは変動する。その変動をなくすのがクロスプレーンクランクシャフトの狙い（YZF-R1、MT-10）
+  - kind: company
+    title: 砂漠で培ったムラのないトルク
+    author: ヤマハ発動機（技術紹介）
+    url: https://global.yamaha-motor.com/jp/design_technology/technology/power_source/003/
+    note: 直列 2 気筒の 270 度クランク。トルク特性は 90 度 V 型エンジンと基本的に同じで、前後に短い直列 2 気筒で実現。1995 年の TRX850 に搭載、MT-07 などに受けつがれる
+  - kind: paper
+    title: バランサシャフトによる単シリンダ往復機械の 1 次および 2 次振動の低減
+    author: 西畠裕人・岡部匡・濱畑貴之・後藤大地
+    publisher: 宮崎大学工学部紀要, 第 43 号, pp.159-163
+    url: https://miyazaki-u.repo.nii.ac.jp/record/2597/files/engineering43_159-163.pdf
+    note: 不つり合い慣性力には、クランクの回転に同期する 1 次成分と、その偶数倍の高次成分がある。単気筒ではカウンタウエイトによる部分的なつり合わせでは 1 次成分を完全には消せない。クランクと同じ速さで逆に回る 1 次バランサと、2 倍の速さで回る 2 次バランスシャフトで打ち消す
+  - kind: paper
+    title: シリンダーオフセット有無に依存せず利用可能な二輪車用エンジンのピストン慣性力の計算式及びその導出方法の提案
+    author: 武本和久（本田技研工業）
+    publisher: 日本機械学会 2023 年度年次大会 講演論文集
+    year: 2023
+    url: https://doi.org/10.1299/jsmemecj.2023.S113-01
+    note: 二輪車のエンジンではシリンダーオフセットを採用する例が増えているが、その計算式の妥当性を確かめた文献はなかった。近似展開（テイラーの定理、二項定理）の方法を、二輪車用エンジンの量産実績をもとに検証
+  - kind: company
+    title: X-ADV 主要諸元
+    author: 本田技研工業
+    year: 2026
+    url: https://www.honda.co.jp/content/dam/site/www/X-ADV/cq_img/pdf/X-ADV_SPEC_SP_2026.pdf
+    note: 水冷 4 ストローク直列 2 気筒、総排気量 745 cm³、内径 × 行程 77.0 × 80.0 mm、最高出力 43 kW / 6,750 rpm（2026 年 1 月現在）
+order: 4
+---
+
+import Depth from '../../components/Depth.astro';
+import Tex from '../../components/Tex.astro';
+import Cite from '../../components/Cite.astro';
+import CrankSim from '../../components/sim/CrankSim.tsx';
+import Quiz from '../../components/Quiz.tsx';
+import Term from '../../components/Term.astro';
+
+## どこの話？
+
+<Depth level={1} title="往復を回転に変える">
+
+エンジンの中では、燃料が燃えて<Term id="piston">ピストン</Term>が押し下げられます。ピストンの往復運動を回転運動に変えるのが、コンロッド（連接棒）と<Term id="crankshaft">クランクシャフト</Term>の組み合わせです。この形を<strong>スライダ・クランク機構</strong>といい、自動車やバイクのエンジンに使われています<Cite n={3} />。
+
+ピストンは、いちばん上（<strong>上死点</strong>）といちばん下（<strong>下死点</strong>）で一瞬止まり、向きを変えます。1 分間に何千回も止まっては動きだすので、ピストンには大きな<strong>慣性力</strong>がかかります。この力はエンジンを揺らし、クランクの回り方にもむらをつくります<Cite n={[1, 3]} />。
+
+</Depth>
+
+<Depth level={1} title="燃える力だけで回っているわけではない">
+
+ヤマハ発動機は、クランクを回しているのは燃焼による力だけではなく、ピストンの慣性力がクランクを回す力（<strong>慣性トルク</strong>）もある、と説明しています。クランク 1 回転の間に慣性力は増えたり減ったりするので、慣性トルクも変動します<Cite n={1} />。なめらかな回転は、この変動とどうつき合うかで決まるのです。
+
+</Depth>
+
+## ピストンの位置を三角関数で書く
+
+<Depth level={2} title="位置の式">
+
+クランクの半径を <Tex tex="r" />（行程の半分）、コンロッドの長さを <Tex tex="l" />、クランクの回転角を <Tex tex="\theta" />（上死点で 0）とします。クランクの中心からピストンピンまでの距離 <Tex tex="x" /> は、三平方の定理から
+
+<Tex block tex="x(\theta) = r\cos\theta + \sqrt{l^2 - r^2\sin^2\theta}" />
+
+です。たとえば Honda の X-ADV のエンジンは行程 80.0 mm なので<Cite n={5} />、<Tex tex="r = 40" /> mm です。
+
+</Depth>
+
+<Depth level={2} title="近似すると、1 次と 2 次が見える">
+
+<Tex tex="\lambda = r/l" />（<strong>連桿比</strong>）とおくと、根号の中は <Tex tex="l^2(1 - \lambda^2\sin^2\theta)" /> です。<Tex tex="\lambda" /> が小さいとき、<Tex tex="\sqrt{1-u} \approx 1 - u/2" />（二項定理による近似）を使うと
+
+<Tex block tex="x \approx r\cos\theta + l - \frac{r\lambda}{2}\sin^2\theta = l - \frac{r\lambda}{4} + r\left(\cos\theta + \frac{\lambda}{4}\cos 2\theta\right)" />
+
+（2 倍角の公式 <Tex tex="\sin^2\theta = (1-\cos 2\theta)/2" /> を使いました）。クランクが一定の角速度 <Tex tex="\omega" /> で回るとき（<Tex tex="\theta = \omega t" />）、2 回微分すると加速度は
+
+<Tex block tex="a = \ddot{x} \approx -r\omega^2\left(\cos\theta + \lambda\cos 2\theta\right)" />
+
+になります。<Tex tex="\cos\theta" /> はクランクと同じ速さでくり返す<strong>1 次</strong>の成分、<Tex tex="\cos 2\theta" /> は 2 倍の速さでくり返す<strong>2 次</strong>の成分です。正確には、さらに 4 次、6 次……と偶数倍の成分が続きますが、次数が高いほど小さくなります<Cite n={3} />。
+
+このような近似の式は設計の基礎として使われています。Honda の研究者は、シリンダーの中心線をクランクの中心からずらした<strong>シリンダーオフセット</strong>のエンジンでも使える式を、テイラーの定理や二項定理による近似の方法を検証して提案しています<Cite n={4} />。
+
+</Depth>
+
+<CrankSim client:visible />
+
+<Depth level={2} title="慣性力はどれくらい？">
+
+往復する部分（ピストンなど）の質量を <Tex tex="m" /> とすると、慣性力は <Tex tex="F = ma" /> です。加速度は <Tex tex="r\omega^2" /> に比例するので、<strong>回転数が 2 倍になると、慣性力は 4 倍</strong>になります。上のシミュレーターで、回転数を上げてみましょう。行程 80 mm、6,750 rpm なら、上死点での加速度は重力加速度の 1,000 倍をこえます。
+
+上死点では <Tex tex="\cos\theta = \cos 2\theta = 1" /> で、1 次と 2 次がたし合わされるので <Tex tex="r\omega^2(1+\lambda)" />、下死点では <Tex tex="\cos\theta = -1,\ \cos 2\theta = 1" /> なので <Tex tex="r\omega^2(1-\lambda)" /> です。上死点のほうが大きいのは、コンロッドが斜めになる効果（2 次の成分）のためです。
+
+</Depth>
+
+## 打ち消す工夫
+
+<Depth level={3} title="カウンタウエイトとバランサ">
+
+クランクの反対側におもり（<strong>カウンタウエイト</strong>）をつけると、慣性力の一部を打ち消せます。ただし単気筒では、カウンタウエイトだけでは 1 次の成分を完全には消せず、2 次以上の成分も残ります<Cite n={3} />。
+
+そこで、回転するおもりを別の軸につけた<strong>バランサ</strong>を使います。宮崎大学の研究では、クランクと同じ速さで逆向きに回る 1 次バランサと、クランクの <strong>2 倍の速さ</strong>で回る 2 次バランスシャフトを組み合わせ、1 次と 2 次の不つり合い慣性力をつり合わせる装置をつくって、振動を大きく減らせることを実験で確かめています<Cite n={3} />。2 次の成分は <Tex tex="\cos 2\theta" /> でくり返すので、打ち消すおもりも 2 倍の速さで回す必要があるのです。
+
+</Depth>
+
+<Depth level={3} title="クランクの角度で、トルクのむらを整える">
+
+気筒が 2 つ以上あるエンジンでは、クランクピンの角度（クランクの位相）を変えることで、慣性力やトルクの出方を設計できます<Cite n={3} />。
+
+- ヤマハ発動機の直列 2 気筒の <strong>270 度クランク</strong>は、トルク特性が 90 度 V 型エンジンと基本的に同じで、それを前後に短い直列 2 気筒で実現しました。1995 年の TRX850 に搭載され、MT-07 などに受けつがれています<Cite n={2} />。
+- 直列 4 気筒の<strong>クロスプレーンクランクシャフト</strong>は、慣性トルクの変動をなくし、燃焼によるトルクをリニアに引き出すことを狙っています<Cite n={1} />。
+
+</Depth>
+
+## 高校の勉強とのつながり
+
+<Depth level={1}>
+
+- ピストンの位置の式は、<strong>三平方の定理と三角関数</strong>だけで書けます。
+- <Tex tex="\sin^2\theta = (1-\cos 2\theta)/2" /> は、数学Ⅱの<strong>2 倍角の公式</strong>そのものです。これが「2 次の振動」の正体です。
+- 等速円運動の加速度 <Tex tex="r\omega^2" /> が、ピストンの加速度の大きさの目安になります。
+
+</Depth>
+
+## ミニクイズ
+
+<Quiz
+  client:visible
+  stampId="mech-crank-mechanism"
+  items={[
+    {
+      q: 'エンジンの回転数を 2 倍にすると、ピストンの慣性力はおよそ何倍になる？',
+      choices: ['2 倍', '4 倍', '変わらない'],
+      answer: 1,
+      explain: '加速度は rω² に比例するので、角速度 ω が 2 倍なら加速度も慣性力も 4 倍になります。',
+    },
+    {
+      q: 'ピストンの加速度の大きさが大きいのは、上死点と下死点のどちら？',
+      choices: ['上死点', '下死点', '同じ'],
+      answer: 0,
+      explain: '上死点では 1 次と 2 次の成分がたし合わされて rω²(1+λ)、下死点では rω²(1−λ) になります。',
+    },
+    {
+      q: '2 次の不つり合い慣性力を打ち消すバランスシャフトは、クランクの何倍の速さで回す？',
+      choices: ['1/2 倍', '1 倍', '2 倍'],
+      answer: 2,
+      explain: '2 次の成分は cos 2θ でくり返すので、クランクの 2 倍の速さで回すおもりで打ち消します。',
+    },
+  ]}
+/>

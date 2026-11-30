@@ -5,22 +5,8 @@ import { url } from '../../lib/url';
 
 const entries = (await getCollection('mechanisms', (e) => !e.data.draft)).sort((a, b) => a.data.order - b.data.order);
 
-/** これから追加したいテーマ（準備中として表示） */
-const upcoming = [
-  {
-    category: 'エンジン',
-    title: 'クランク機構',
-    question: 'ピストンの往復が、なぜなめらかな回転になる？',
-    keywords: ['三角関数', '慣性力'],
-  },
-  {
-    category: '車体',
-    title: 'キャスター角とトレール',
-    question: '手を離しても、なぜまっすぐ走れる？',
-    keywords: ['モーメント', 'ジャイロ効果'],
-  },
-  { category: '駆動', title: 'ギヤ比と加速', question: 'ローギヤは、なぜ力強い？', keywords: ['トルク', '仕事率'] },
-];
+/** これから追加したいテーマ（準備中として表示）。いまは無し */
+const upcoming: { category: string; title: string; question: string; keywords: string[] }[] = [];
 ---
 
 <Base title="しくみラボ" description="バイクの「なぜそう動くのか」を、物理と数学で掘り下げるページ集。">

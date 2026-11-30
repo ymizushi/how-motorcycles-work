@@ -1,0 +1,150 @@
+---
+title: ギヤ比と加速
+question: ローギヤは、なぜ力強い？
+lead: エンジンの回転は、変速機と 2 回の減速を通って後輪に伝わる。ギヤで回転を遅くすると、そのぶんトルクは大きくなる。仕事率は変わらないまま、「力」と「速さ」を交換しているのがギヤ。
+category: 駆動
+keywords:
+  - トルク
+  - 仕事率
+  - 比
+  - 運動方程式
+subjects:
+  - 数学Ⅰ：比と比例
+  - 物理基礎：仕事と仕事率、運動方程式
+  - 物理：剛体の回転（力のモーメント）
+departments:
+  - 機械工学科（機械要素、機械力学）
+  - 航空宇宙・自動車系学科（パワートレイン）
+relatedProcesses:
+  - engine-machining
+  - engine-assy
+references:
+  - kind: company
+    title: X-ADV 主要諸元
+    author: 本田技研工業
+    year: 2026
+    url: https://www.honda.co.jp/content/dam/site/www/X-ADV/cq_img/pdf/X-ADV_SPEC_SP_2026.pdf
+    note: 電子式 6 段変速（DCT）。変速比 1 速 2.666、2 速 1.904、3 速 1.454、4 速 1.178、5 速 0.967、6 速 0.815。減速比（1 次 / 2 次）1.921 / 2.235。最大トルク 69 N·m / 4,750 rpm、車両重量 237 kg、後輪 160/60R15（2026 年 1 月現在）
+  - kind: company
+    title: デュアル・クラッチ・トランスミッション DCT
+    author: 本田技研工業（技術紹介）
+    url: https://global.honda/jp/tech/Dual_Clutch_Transmission_DCT/
+    note: マニュアルトランスミッションの構造をそのままに、クラッチ操作とシフト操作を自動化。1・3・5 速と発進用のクラッチと、2・4・6 速用のクラッチの 2 つ。2010 年 VFR1200F に二輪車で初めて搭載。2018 年 Gold Wing Tour では 7 速にし、低速側をクロスレシオにして変速のショックを減らし、7 速をワイドレシオにして高速巡航時のエンジン回転数を抑えた
+  - kind: company
+    title: モーターサイクル用タイヤ カタログ（2021）
+    author: ブリヂストン
+    year: 2021
+    url: https://www.bridgestone.co.jp/products/tire/mc/catalogue/pdf/Shop_2021_web.pdf
+    note: サイズごとの外径。120/70ZR17 は 600〜603 mm、160/60ZR17 は 624 mm、180/55ZR17 は 629 mm
+order: 6
+---
+
+import Depth from '../../components/Depth.astro';
+import Tex from '../../components/Tex.astro';
+import Cite from '../../components/Cite.astro';
+import GearSim from '../../components/sim/GearSim.tsx';
+import Quiz from '../../components/Quiz.tsx';
+import Term from '../../components/Term.astro';
+
+## どこの話？
+
+<Depth level={1} title="エンジンから後輪まで、3 回ギヤを通る">
+
+エンジンの回転は、そのまま後輪に伝わるわけではありません。チェーンで後輪を回すバイクでは、次の 3 か所で回転の速さが変わります。
+
+1. <strong>1 次減速</strong>：クランクシャフトから変速機へ。
+2. <strong>変速機</strong>：1 速、2 速……と、走る速さに合わせて比を切りかえる。
+3. <strong>2 次減速</strong>：変速機から後輪へ（チェーンなど）。
+
+たとえば Honda の X-ADV の主要諸元には、1 次減速比 1.921、2 次減速比 2.235、変速比は 1 速 2.666 から 6 速 0.815 までが載っています<Cite n={1} />。比が 2 なら、入る側が 2 回転するあいだに、出る側は 1 回転します。
+
+</Depth>
+
+<Depth level={1} title="遅くすると、力が大きくなる">
+
+ギヤで回転を遅くすると、そのぶん回す力（<Term id="torque">トルク</Term>）は大きくなります。自転車で坂を上るとき、軽いギヤにするとペダルは楽になりますが、たくさんこがないと進みません。バイクのローギヤ（1 速）も同じで、<strong>力強いかわりに、速さは出ない</strong>のです。
+
+</Depth>
+
+## 総減速比と駆動力
+
+<Depth level={2} title="3 つの比をかけ算する">
+
+3 つの比をかけたものを<strong>総減速比</strong> <Tex tex="i" /> といいます。
+
+<Tex block tex="i = i_1 \times i_g \times i_2" />
+
+X-ADV の 1 速なら <Tex tex="1.921 \times 2.666 \times 2.235 \approx 11.4" />、6 速なら <Tex tex="1.921 \times 0.815 \times 2.235 \approx 3.50" /> です<Cite n={1} />。1 速では、エンジンが 11.4 回転するあいだに後輪が 1 回転します。
+
+エンジンのトルクを <Tex tex="T" />、ギヤやチェーンで失われずに伝わる割合（伝達効率）を <Tex tex="\eta" />、後輪の半径を <Tex tex="r" /> とすると、後輪が地面を押す力（駆動力）<Tex tex="F" /> と、車の速さ <Tex tex="v" /> は
+
+<Tex block tex="F = \frac{T\,i\,\eta}{r}, \qquad v = \frac{2\pi r\,n}{60\,i}" />
+
+です（<Tex tex="n" /> はエンジンの回転数 [rpm]）。総減速比 <Tex tex="i" /> が大きいほど駆動力は大きく、速さは小さくなります。後輪の半径は、タイヤの外径の半分くらいです。ブリヂストンのカタログでは、たとえば 180/55ZR17 のタイヤの外径は 629 mm です<Cite n={3} />。
+
+</Depth>
+
+<GearSim client:visible />
+
+<Depth level={2} title="仕事率は変わらない">
+
+駆動力と速さをかけると
+
+<Tex block tex="F v = \frac{T\,i\,\eta}{r}\cdot\frac{2\pi r\,n}{60\,i} = \eta\cdot T\cdot\frac{2\pi n}{60}" />
+
+となり、<Tex tex="i" /> も <Tex tex="r" /> も消えます。右辺の <Tex tex="T \cdot 2\pi n/60" /> は、エンジンが出している<strong>仕事率</strong>（出力）です。つまりギヤは、エネルギーを増やすのではなく、同じ仕事率のまま「力」と「速さ」の割り振りを変えているだけなのです。
+
+そして、運動方程式 <Tex tex="ma = F" /> から、同じ質量なら駆動力が大きいほど加速度は大きくなります。発進でローギヤを使うのは、このためです。
+
+</Depth>
+
+## 現場の目
+
+<Depth level={3} title="ギヤの比をどう並べるか">
+
+ギヤの比の並べ方も設計です。Honda は 2018 年の Gold Wing Tour で、変速機を 7 速にし、低い段どうしの比を近づけて（<strong>クロスレシオ</strong>）変速のショックを減らし、7 速は比を大きく離して（<strong>ワイドレシオ</strong>）、高速で巡航するときのエンジン回転数を抑えたと説明しています<Cite n={2} />。
+
+</Depth>
+
+<Depth level={3} title="切りかえのあいだも、力を伝える">
+
+ふつうの変速機では、ギヤを切りかえるとき、クラッチを切るので一瞬駆動力がとぎれます。Honda の <strong>DCT</strong>（デュアル・クラッチ・トランスミッション）は、1・3・5 速（と発進）用と、2・4・6 速用の 2 つのクラッチをもち、変速のときの駆動力のとぎれを抑えて、なめらかに加速・減速できるようにしています。2010 年の VFR1200F で、二輪車に初めて搭載されました<Cite n={2} />。X-ADV もこの DCT を使っています<Cite n={1} />。
+
+</Depth>
+
+## 高校の勉強とのつながり
+
+<Depth level={1}>
+
+- 総減速比は、<strong>比のかけ算</strong>です。歯車が何段つながっても、比をかければ全体の比がわかります。
+- <Tex tex="Fv = " /> 一定 は、物理基礎の<strong>仕事率</strong> <Tex tex="P = Fv" /> そのものです。
+- 駆動力から加速度を求めるのは、<strong>運動方程式</strong> <Tex tex="ma = F" /> です。
+
+</Depth>
+
+## ミニクイズ
+
+<Quiz
+  client:visible
+  stampId="mech-gear-ratio"
+  items={[
+    {
+      q: '1 次減速比 2、変速比 1.5、2 次減速比 3 のとき、総減速比は？',
+      choices: ['6.5', '9', '3'],
+      answer: 1,
+      explain: '総減速比は 3 つの比のかけ算なので、2 × 1.5 × 3 = 9 です。',
+    },
+    {
+      q: '同じエンジン回転数で 1 速から 2 速にすると、駆動力と速さはどうなる？',
+      choices: ['駆動力が増え、速さが減る', '駆動力が減り、速さが増える', 'どちらも増える'],
+      answer: 1,
+      explain: '2 速は総減速比が小さいので、駆動力は小さく、速さは大きくなります。',
+    },
+    {
+      q: 'ギヤを変えても（効率を無視すれば）変わらないのは？',
+      choices: ['駆動力', '速さ', '駆動力 × 速さ（仕事率）'],
+      answer: 2,
+      explain: 'Fv = T × 2πn/60 で、総減速比が消えます。ギヤは力と速さを交換しているだけです。',
+    },
+  ]}
+/>
