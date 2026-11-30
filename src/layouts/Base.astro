@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import 'katex/dist/katex.min.css';
 import DepthSwitch from '../components/DepthSwitch.astro';
+import { localizedUrl, toLocale, translator } from '../i18n/ui';
 import { url } from '../lib/url';
 
 interface Props {
@@ -12,27 +13,24 @@ interface Props {
   /** 読者がまだ深さを選んでいないときの初期の深さ */
   defaultDepth?: 1 | 2 | 3;
 }
-const {
-  title,
-  description = '設計から出荷まで、バイクがつくられ、動くしくみを工学の目で見学するWebコンテンツ。',
-  showDepth = false,
-  defaultDepth = 1,
-} = Astro.props;
-const siteName = 'バイクのしくみ';
+const locale = toLocale(Astro.currentLocale);
+const t = translator(locale);
+const { title, description = t('site.description'), showDepth = false, defaultDepth = 1 } = Astro.props;
+const siteName = t('site.name');
 const fullTitle = title === siteName ? siteName : `${title}｜${siteName}`;
 const path = Astro.url.pathname;
 const nav = [
-  { href: url('map/'), label: '工場マップ', match: '/map' },
-  { href: url('parts/'), label: '分解ビュー', match: '/parts' },
-  { href: url('mechanism/'), label: 'しくみラボ', match: '/mechanism' },
-  { href: url('visits/'), label: 'リアル見学', match: '/visits' },
-  { href: url('glossary/'), label: '用語集', match: '/glossary' },
-  { href: url('about/'), label: 'このサイトについて', match: '/about' },
+  { href: localizedUrl('map/', locale), label: t('nav.map'), match: '/map' },
+  { href: localizedUrl('parts/', locale), label: t('nav.parts'), match: '/parts' },
+  { href: localizedUrl('mechanism/', locale), label: t('nav.mechanism'), match: '/mechanism' },
+  { href: localizedUrl('visits/', locale), label: t('nav.visits'), match: '/visits' },
+  { href: localizedUrl('glossary/', locale), label: t('nav.glossary'), match: '/glossary' },
+  { href: localizedUrl('about/', locale), label: t('nav.about'), match: '/about' },
 ];
 ---
 
 <!doctype html>
-<html lang="ja" data-depth={String(defaultDepth)} data-default-depth={String(defaultDepth)}>
+<html lang={locale} data-depth={String(defaultDepth)} data-default-depth={String(defaultDepth)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -54,10 +52,10 @@ const nav = [
     </script>
   </head>
   <body>
-    <a href="#main" class="sr-only focus:not-sr-only">本文へスキップ</a>
+    <a href="#main" class="sr-only focus:not-sr-only">{t('a11y.skip')}</a>
     <header class="sticky top-0 z-30 border-b backdrop-blur" style="border-color:var(--line);background:color-mix(in oklab,var(--paper) 86%,transparent)">
       <div class="container-x flex flex-wrap items-center gap-x-6 gap-y-2 py-3">
-        <a href={url()} class="flex items-center gap-2 no-underline">
+        <a href={localizedUrl('', locale)} class="flex items-center gap-2 no-underline">
           <svg width="40" height="27" viewBox="0 0 48 32" aria-hidden="true">
             <!-- スポーツバイクの車体と、エンジンの位置の歯車（＝しくみ）。public/favicon.svg と同じ形 -->
             <circle cx="10" cy="24" r="5.6" fill="none" stroke="currentColor" stroke-width="3.2"></circle>
@@ -72,7 +70,7 @@ const nav = [
           </svg>
           <span class="font-black tracking-wide">{siteName}</span>
         </a>
-        <nav class="flex flex-wrap gap-x-4 gap-y-1 text-sm" aria-label="メイン">
+        <nav class="flex flex-wrap gap-x-4 gap-y-1 text-sm" aria-label={t('nav.label')}>
           {
             nav.map((n) => (
               <a
@@ -96,8 +94,8 @@ const nav = [
 
     <footer class="mt-24 border-t py-10 text-sm" style="border-color:var(--line);color:var(--ink-soft)">
       <div class="container-x flex flex-wrap justify-between gap-4">
-        <p>© バイクのしくみ プロジェクト ── 架空の工場・架空の車種で、ものづくりの原理を紹介しています。</p>
-        <p>出典のない数値は、想定・仮の値として明記しています。</p>
+        <p>{t('footer.project')}</p>
+        <p>{t('footer.numbers')}</p>
       </div>
     </footer>
   </body>

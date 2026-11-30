@@ -1,12 +1,15 @@
 ---
+import { toLocale, translator } from '../i18n/ui';
+
+const t = translator(toLocale(Astro.currentLocale));
 const levels = [
-  { v: '1', label: '見る', hint: '高校生向け', color: 'var(--d1)' },
-  { v: '2', label: '理解する', hint: '工学部生向け', color: 'var(--d2)' },
-  { v: '3', label: '現場の目', hint: '製造業の方向け', color: 'var(--d3)' },
+  { v: '1', label: t('depth.1'), hint: t('depth.1.hint'), color: 'var(--d1)' },
+  { v: '2', label: t('depth.2'), hint: t('depth.2.hint'), color: 'var(--d2)' },
+  { v: '3', label: t('depth.3'), hint: t('depth.3.hint'), color: 'var(--d3)' },
 ];
 ---
 
-<div class="depth-switch" role="radiogroup" aria-label="解説の深さ">
+<div class="depth-switch" role="radiogroup" aria-label={t('depth.aria')}>
   <span class="tag hidden sm:inline">DEPTH</span>
   {
     levels.map((l) => (
