@@ -110,8 +110,8 @@ export const areas: Area[] = [
     summary: 'ハーネス・ECU・センサで車体に神経を通す。',
     pos: { col: 1, row: 1 },
     processes: [
-      { id: 'harness', name: 'ワイヤーハーネス' },
-      { id: 'ecu', name: 'ECU・センサ' },
+      { id: 'harness', name: 'ワイヤーハーネス', slug: 'electric-harness' },
+      { id: 'ecu', name: 'ECU・センサ', slug: 'electric-ecu' },
     ],
   },
   {
@@ -123,7 +123,7 @@ export const areas: Area[] = [
     pos: { col: 0, row: 1 },
     processes: [
       { id: 'line', name: 'ライン方式', slug: 'assembly-line' },
-      { id: 'cell', name: 'セル方式' },
+      { id: 'cell', name: 'セル方式', slug: 'assembly-cell' },
     ],
   },
   {
@@ -146,7 +146,7 @@ export const areas: Area[] = [
     summary: '届けて、使われて、また素材へ還る。',
     pos: { col: 1, row: 2 },
     processes: [
-      { id: 'logistics', name: '物流' },
+      { id: 'logistics', name: '物流', slug: 'beyond-logistics' },
       { id: 'recycle', name: 'リサイクル', slug: 'beyond-recycle' },
     ],
   },
