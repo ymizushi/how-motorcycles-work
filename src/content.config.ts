@@ -92,7 +92,8 @@ const visits = defineCollection({
       title: z.string(),
       /** 施設名（正式名称） */
       place: z.string(),
-      kind: z.enum(['factory', 'museum']),
+      /** factory：工場見学、museum：博物館、building：建物の見学（建築ツアーなど） */
+      kind: z.enum(['factory', 'museum', 'building']),
       /** 都道府県 */
       prefecture: z.string(),
       /** 訪問時期（例：2025-10）。日付まで書かなくてよい */
