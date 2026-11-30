@@ -131,6 +131,15 @@ export function smoothShape(points: V2[]): THREE.Shape {
   return s;
 }
 
+/** 直線でつないだ閉じた輪郭（スプラインのはみ出しがない） */
+export function polyShape(points: V2[]): THREE.Shape {
+  const s = new THREE.Shape();
+  s.moveTo(points[0][0], points[0][1]);
+  for (const [x, y] of points.slice(1)) s.lineTo(x, y);
+  s.closePath();
+  return s;
+}
+
 /** つる巻きばね */
 export class Helix extends THREE.Curve<THREE.Vector3> {
   constructor(
