@@ -1,0 +1,171 @@
+---
+title: キャスター角とトレール
+question: 手を離しても、なぜまっすぐ走れる？
+lead: バイクは倒れそうになる側にハンドルが切れることで、倒れずに走る。そのための前輪まわりの形が、キャスター角とトレール。ただし、安定して走れる理由はそれだけではないことも、実験でわかってきた。
+category: 車体
+keywords:
+  - 三角関数
+  - 力のモーメント
+  - 安定性
+subjects:
+  - 数学Ⅰ：三角比（tan、cos）
+  - 物理基礎：力のモーメント、重心
+  - 物理：剛体のつり合い
+departments:
+  - 機械工学科（機械力学、車両運動力学）
+  - 航空宇宙・自動車系学科（車両設計）
+relatedProcesses:
+  - design-cad
+  - design-proto
+  - frame-weld
+references:
+  - kind: company
+    title: 二輪操舵システムの開発（自動二輪車の低速走行時における安定性評価）
+    author: 辻井栄一郎・木村哲也・安藤裕介（ヤマハ発動機）
+    publisher: ヤマハ発動機技報, No.47
+    year: 2011
+    url: https://global.yamaha-motor.com/jp/design_technology/technical/thesis/pdf/browse/47gr01.pdf
+    note: 二輪は倒れようとする側に操舵することで転倒せずに走る。トレール T = R·tan C − O / cos C（タイヤの断面形状は無視）。キャスター角が小さくなるとトレールも小さくなる。キャスター角とトレールで、極低速での車両の特性が変わる。二輪操舵機構は可変キャスターと等価（中立 31°・152 mm、同相 39°・213.9 mm、逆相 21.5°・90.5 mm）
+  - kind: paper
+    title: A Bicycle Can Be Self-Stable Without Gyroscopic or Caster Effects
+    author: J. D. G. Kooijman, J. P. Meijaard, J. M. Papadopoulos, A. Ruina, A. L. Schwab
+    publisher: Science, Vol.332, pp.339-342
+    year: 2011
+    url: https://repository.tudelft.nl/record/uuid:c4ea3469-55d9-46d6-9536-3a9b39fcc26c
+    note: 乗り手のいない自転車が自分でハンドルを切って立ち直るのは、前輪のジャイロ効果か、前輪の接地点が操舵軸より後ろにあること（キャスター効果）によると考えられてきた。逆回転する車輪でジャイロ効果を消し、トレールを負にした自転車でも、2.3 m/s より速ければ自立して走れた。前輪側の重心の位置や操舵軸の傾きなどが、複雑に関係しあって安定性を決める
+  - kind: web
+    title: Why does a moving bicycle not fall over? TU Delft casts aside some old theories
+    author: Delft University of Technology（EurekAlert! ニュースリリース）
+    year: 2011
+    url: https://www.eurekalert.org/news-releases/908183
+    note: トレールは、前輪の接地点が操舵軸より後ろにある距離。ジャイロ効果とトレールは助けにはなるが、安定に欠かせないものではない。質量の配分、とくにハンドルまわりの重心の位置が大切
+  - kind: company
+    title: CBR650F / CB650F FACT BOOK 車体（3）
+    author: 本田技研工業
+    year: 2014
+    url: https://www.honda.co.jp/factbook/motor/CBR650F-CB650F/201404/p12.pdf
+    note: キャスター角 25.5° とトレール 101 mm で、軽快で安心感のある素直なハンドリング。ホイールベース 1,450 mm
+  - kind: company
+    title: 400X FACT BOOK 車体（1）
+    author: 本田技研工業
+    year: 2019
+    url: https://www.honda.co.jp/factbook/motor/400X/201903/P07.pdf
+    note: 19 インチの前輪を採用し、キャスター角を 27°30′（従来モデル比 + 約 1°）にして、フラットダートの走破性とオンロードの走行性能を両立。ハンドル切れ角 38°
+  - kind: company
+    title: X-ADV 主要諸元
+    author: 本田技研工業
+    year: 2026
+    url: https://www.honda.co.jp/content/dam/site/www/X-ADV/cq_img/pdf/X-ADV_SPEC_SP_2026.pdf
+    note: キャスター角 27°00′、トレール量 104 mm、前輪 120/70R17、後輪 160/60R15（2026 年 1 月現在）
+  - kind: company
+    title: モーターサイクル用タイヤ カタログ（2021）
+    author: ブリヂストン
+    year: 2021
+    url: https://www.bridgestone.co.jp/products/tire/mc/catalogue/pdf/Shop_2021_web.pdf
+    note: サイズごとの外径。120/70ZR17 は 600〜603 mm、180/55ZR17 は 629 mm
+order: 5
+---
+
+import Depth from '../../components/Depth.astro';
+import Tex from '../../components/Tex.astro';
+import Cite from '../../components/Cite.astro';
+import TrailSim from '../../components/sim/TrailSim.tsx';
+import Quiz from '../../components/Quiz.tsx';
+import Term from '../../components/Term.astro';
+
+## どこの話？
+
+<Depth level={1} title="倒れる側に、ハンドルが切れる">
+
+二輪車は、走っていて倒れそうになると、倒れる側にハンドルが切れて、前輪がその下に入りこむことで倒れずに走っている、と考えられています<Cite n={[1, 2]} />。乗る人がハンドルを動かさなくても、バイクの形そのものが、そうなるように設計されているのです。
+
+その形を決める 2 つの数が、<Term id="caster">キャスター角</Term>と<Term id="trail">トレール</Term>です。
+
+- <strong>キャスター角</strong>：ハンドルを切ったときに前輪が回る軸（操舵軸）が、真上の向きからどれだけ後ろに傾いているか。
+- <strong>トレール</strong>：操舵軸を地面までのばした点と、前輪が地面に触れている点の距離<Cite n={3} />。
+
+</Depth>
+
+<Depth level={1} title="カタログにも載っている">
+
+キャスター角とトレールは、バイクのカタログの主要諸元にも載っています。たとえば Honda の X-ADV は、キャスター角 27°00′、トレール量 104 mm です<Cite n={6} />。Honda は CBR650F について、キャスター角 25.5° とトレール 101 mm で「軽快で安心感のある素直なハンドリング」を実現したと説明しています<Cite n={4} />。400X では、19 インチの前輪とキャスター角 27°30′（従来より約 1° 大きく）を組み合わせて、未舗装路の走りやすさと舗装路の走行性能を両立させました<Cite n={5} />。
+
+</Depth>
+
+## トレールを三角比で計算する
+
+<Depth level={2} title="キャスター角・オフセット・半径から">
+
+前輪の半径を <Tex tex="R" />、キャスター角を <Tex tex="C" />、操舵軸から前輪の中心までの距離（<strong>オフセット</strong>）を <Tex tex="O" /> とすると、トレール <Tex tex="T" /> は
+
+<Tex block tex="T = R\tan C - \frac{O}{\cos C}" />
+
+で計算できます（タイヤの断面の丸みは無視）<Cite n={1} />。
+
+- 第 1 項 <Tex tex="R\tan C" />：操舵軸が前輪の中心を通るとしたときのトレール。キャスター角が大きいほど増える。
+- 第 2 項 <Tex tex="O/\cos C" />：前輪の中心を操舵軸より前に出すぶん、トレールは減る。
+
+ヤマハ発動機の技報でも、キャスター角が小さくなるとトレールも小さくなる、と説明されています<Cite n={1} />。前輪の大きさも効きます。ブリヂストンのカタログでは、120/70ZR17 のタイヤの外径は 600〜603 mm です<Cite n={7} />。
+
+</Depth>
+
+<TrailSim client:visible />
+
+<Depth level={2} title="なぜトレールがあると、まっすぐに戻る？">
+
+前輪は、地面から摩擦の力を受けます。トレールが正（接地点が操舵軸より後ろ）なら、横から力がかかったとき、その力は操舵軸のまわりに<strong>前輪を進む向きにそろえる</strong>モーメント（力 × うでの長さ）を生みます。家具の脚についたキャスター（車輪）が、押した向きに自然とそろうのと同じで、前輪の接地点がキャスターのように操舵軸の後ろについていくことが、自転車が自分で立ち直る理由としてよく挙げられてきました<Cite n={2} />。トレールが長いほど、うでが長くなります。
+
+</Depth>
+
+## トレールだけでは説明できない
+
+<Depth level={3} title="負のトレールでも自立する自転車">
+
+自転車が乗り手なしでも倒れずに走れるのは、前輪のジャイロ効果か、トレールによるキャスター効果のおかげだと、長く考えられてきました。2011 年、オランダのデルフト工科大学などの研究チームは、逆向きに回る車輪を追加してジャイロ効果を打ち消し、さらにトレールを<strong>負</strong>（接地点が操舵軸より前）にした自転車をつくりました。それでも、この自転車は 2.3 m/s より速く走ると、横から押されても自分で立ち直りました<Cite n={2} />。
+
+研究チームは、ジャイロ効果やトレールは安定を助けるが、欠かせないものではない、と説明しています。前輪側の重心の位置や操舵軸の傾きなど、いろいろな設計の値が複雑に関係しあって安定性が決まるのです<Cite n={[2, 3]} />。
+
+</Depth>
+
+<Depth level={3} title="キャスターを変えると、低速の走りが変わる">
+
+二輪車は、高速だけでなく、極低速でも不安定になりやすいことがわかっています。ヤマハ発動機は、ハンドルと連動して後輪にも舵角をつける二輪操舵の機構をつくり、それが<strong>キャスター角やトレールを変えることと等価</strong>であることを計算で示しました（中立で 31°・152 mm に対して、同じ向きに切ると 39°・213.9 mm、逆向きだと 21.5°・90.5 mm に相当）。10 km/h の直進で比べると、逆向きに切るほどハンドルを操作する力（操舵トルク）が小さく、ライダーも軽く感じたと報告しています<Cite n={1} />。
+
+</Depth>
+
+## 高校の勉強とのつながり
+
+<Depth level={1}>
+
+- トレールの式は、<strong>三角比</strong>（tan と cos）だけでできています。図をかいて、自分で導いてみましょう。
+- 前輪を進む向きにそろえる働きは、物理の<strong>力のモーメント</strong>（力 × うでの長さ）で考えられます。
+- 「何が安定性を決めるか」を、条件を 1 つずつ消した実験で確かめるのは、科学の方法そのものです。
+
+</Depth>
+
+## ミニクイズ
+
+<Quiz
+  client:visible
+  stampId="mech-caster-trail"
+  items={[
+    {
+      q: 'オフセットを変えずにキャスター角を大きくすると、トレールはどうなる？',
+      choices: ['増える', '減る', '変わらない'],
+      answer: 0,
+      explain: 'T = R tan C − O / cos C を C で微分すると (R − O sin C) / cos²C になり、オフセットが前輪の半径より小さければ正なので、トレールは増えます。',
+    },
+    {
+      q: 'キャスター角を変えずに、オフセットだけ大きくすると？',
+      choices: ['トレールが増える', 'トレールが減る', '変わらない'],
+      answer: 1,
+      explain: '前輪の中心を操舵軸より前に出すほど、O / cos C のぶんだけトレールは減ります。',
+    },
+    {
+      q: '2011 年の実験で、ジャイロ効果を消し、トレールを負にした自転車はどうなった？',
+      choices: ['すぐに倒れた', 'ある速さ以上なら自分で立ち直った', 'まったく走らなかった'],
+      answer: 1,
+      explain: '2.3 m/s より速いと、横から押されても自分で立ち直りました。重心の位置などほかの設計の値も安定性に効いています。',
+    },
+  ]}
+/>
