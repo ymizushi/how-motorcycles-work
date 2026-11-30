@@ -19,6 +19,8 @@ export type Area = {
   summary: string;
   /** マップ上の配置（グリッド座標, 列×行） */
   pos: { col: number; row: number };
+  /** エリアの中でくり返す流れがあるときの説明（例：試作・評価から設計へ戻る） */
+  loop?: { text: string; href: string };
   processes: Process[];
 };
 
@@ -30,6 +32,7 @@ export const areas: Area[] = [
     en: 'DESIGN',
     summary: '要求仕様をまとめ、CAD/CAEで形と強さを決める。',
     pos: { col: 0, row: 0 },
+    loop: { text: '試作・評価の結果で設計を見直し、くり返す', href: 'process/design-proto/#design-loop' },
     processes: [
       { id: 'spec', name: '要求仕様', slug: 'design-spec' },
       { id: 'cad', name: 'CAD・CAE解析', slug: 'design-cad' },
