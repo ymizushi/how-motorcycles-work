@@ -134,6 +134,13 @@ const sorted = [...tours].sort(
                   ))}
               </p>
             )}
+            {t.report && (
+              <p class="mt-2 text-sm">
+                <a href={url(`visits/${t.report}/`)} class="font-bold" style="color:var(--accent)">
+                  見学レポートを読む →
+                </a>
+              </p>
+            )}
           </article>
         ))
       }
@@ -153,6 +160,11 @@ const sorted = [...tours].sort(
             <a class="mt-2 inline-block" href={s.url} target="_blank" rel="noopener noreferrer">
               公式ページ ↗
             </a>
+            {'report' in s && s.report && (
+              <a class="mt-2 ml-4 inline-block font-bold" href={url(`visits/${s.report}/`)} style="color:var(--accent)">
+                見学レポートを読む →
+              </a>
+            )}
           </li>
         ))
       }
