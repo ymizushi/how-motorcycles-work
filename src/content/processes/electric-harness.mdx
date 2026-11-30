@@ -1,0 +1,228 @@
+---
+title: ワイヤーハーネス
+area: electric
+process: harness
+lead: 電線を必要な長さに切り、端子をつけ、束ねて、車体の形に合わせた一本の部品にする。電気と信号を車体のすみずみへ届ける、バイクの「神経」をつくる工程。
+subjects:
+  - 物理基礎：電気抵抗、オームの法則、ジュール熱
+  - 化学基礎：酸化と還元、イオン化傾向（電池のしくみ）
+  - 数学Ⅰ：比例と反比例
+departments:
+  - 電気電子工学科（電気回路、電気機器）
+  - 材料工学科（金属材料、腐食）
+  - 機械工学科・経営工学科（生産システム、組立の最適化）
+references:
+  - kind: company
+    title: 自動車用ワイヤーハーネス（製品情報）
+    author: 住友電装
+    url: https://www.sws.co.jp/product/wireharness.html
+    note: 機器をつなぎ、電力や信号を車内のすみずみまで伝える製品がワイヤーハーネス。人間に例えると血管や神経に相当する。自動車では 1 台あたり 20〜30 kg にもなる
+  - kind: company
+    title: Wire Harnesses
+    author: Yazaki North America
+    url: https://www.yazaki-na.com/products-capabilities/wire-harnesses/
+    note: 車両のワイヤーハーネスは人間の神経系に相当し、電気と情報を車両のすべてのシステムと部品に届ける。1929 年からワイヤーハーネスの設計と開発にとり組む。電線からコネクタまでを設計・製造
+  - kind: paper
+    title: アルミハーネス拡大に向けた開発
+    author: 小林宏平・宮本賢次・伊藤貴章・髙田裕・大井勇人
+    publisher: SEI テクニカルレビュー, 第 194 号, pp.8-13
+    year: 2019
+    url: https://sei.co.jp/technology/tr/bn194/pdf/194-03.pdf
+    note: 銅線は端子のワイヤバレル（U 字形の部分）で包んでかしめる圧着で接続する。セレーションで酸化膜を破る。標準アルミ電線は導電率 60 % IACS で、銅線から概ね 1 サイズアップで置きかえられる。アルミの比重は銅の 1/3。銅とアルミの異種金属接触腐食と防食。すべてアルミにすると約 25 % 以上軽くなる
+  - kind: standard
+    title: ASTM B193-87 Standard Test Method for Resistivity of Electrical Conductor Materials
+    author: American Society for Testing and Materials
+    year: 1987
+    url: https://archive.org/details/gov.law.astm.b193.1987
+    note: 万国標準軟銅（IACS）は 1913 年に IEC が採用した値で、20 ℃ で 1/58 Ω·mm²/m を導電率 100 % とする
+  - kind: standard
+    title: JIS C 3664:2007 絶縁ケーブルの導体
+    author: 日本工業標準調査会 審議（日本規格協会 発行）
+    year: 2007
+    url: https://webdesk.jsa.or.jp/preview/pre_jis_c_03664_000_000_2007_j_ed10_ch.pdf
+    note: 規格のプレビュー。IEC 60228:2004 と一致する規格。公称断面積 0.5〜2500 mm² の導体の構成と特性を規定。公称断面積は導体のサイズを特定するための値で、各サイズは最大導体抵抗の規定を満たさなければならない
+  - kind: paper
+    title: 自動車用ワイヤーハーネスの組立治具台における組立作業の最適化
+    author: 平野芳也・小林正和・東正毅（豊田工業大学）
+    publisher: 日本機械学会 設計工学・システム部門講演会講演論文集 2012
+    year: 2012
+    url: https://doi.org/10.1299/jsmedsd.2012.22._2217-1_
+    note: 組立治具台（図板）の上に治具を並べてハーネスを組み立てる。配線が近いと作業しにくく、治具の配置で作業時間が変わる。遺伝的アルゴリズムで治具の配置を、巡回セールスマン問題として組立の順序を最適化
+  - kind: paper
+    title: A Systematic Literature Review of Computer Vision Applications in Robotized Wire Harness Assembly
+    author: H. Wang ほか
+    publisher: Advanced Engineering Informatics
+    year: 2024
+    url: https://arxiv.org/abs/2309.13744
+    note: 自動車産業では、ワイヤーハーネスの組み付けは今も人の手で行われている。ハーネスは変形しやすい線状の物体（deformable linear object）で、ロボットで扱うことが難しい
+  - kind: company
+    title: 小型二輪車用 FI システム（技術紹介）
+    author: 中村友治・長谷川貴彦・鈴木雅巳・中村倫久・澤田雄一郎（ヤマハ発動機）
+    publisher: ヤマハ発動機技報, No.35
+    year: 2003
+    url: https://global.yamaha-motor.com/jp/design_technology/technical/publish/pdf/browse/35gs_02.pdf
+    note: インジェクタのキャップで燃料の通路と電気配線を 1 部品にし、転倒検出の機能を ECU にとりこむなど、部品の数を減らしたことが部品コストだけでなく配線の削減にも役立った
+  - kind: company
+    title: 小型二輪車用低価格カードエッジ ECU の開発
+    author: Y. Takeda・K. Inose・M. Harada・K. Sugano（本田技研工業）
+    publisher: Honda R&D Technical Review, Vol.32 No.1, pp.14-22
+    year: 2020
+    url: https://doi.org/10.69239/hondatechnicalreview.2020_32_1_3
+    note: 小型二輪車では、バッテリから ECU への電源の経路にあるスイッチやコネクタの接点が、衝撃や振動で一瞬はなれて電流がとぎれることがある。防水のコネクタ、振動を抑える機構
+---
+
+import Depth from '../../components/Depth.astro';
+import Tex from '../../components/Tex.astro';
+import Cite from '../../components/Cite.astro';
+import Figures from '../../components/Figures.astro';
+import WireDropSim from '../../components/sim/WireDropSim.tsx';
+import Quiz from '../../components/Quiz.tsx';
+
+## 何をしている工程？
+
+<Depth level={1} title="電線を束ねた、一本の部品">
+
+バッテリ、ライト、スイッチ、センサ、[ECU](../electric-ecu/)……。バイクにはたくさんの電気の部品があります。それらをつなぎ、電力や信号を車体のすみずみまで届けるのが<strong>ワイヤーハーネス</strong>です。たくさんの電線を束ねて、一つの部品にしたものです<Cite n={1} />。
+
+ハーネスをつくる会社は、ハーネスを人間の<strong>神経</strong>や血管にたとえています<Cite n={[1, 2]} />。目に見えるところにはあまり出てきませんが、これがないとエンジンもライトも動きません。
+
+</Depth>
+
+<Depth level={1} title="切る・つける・束ねる">
+
+ハーネスは、おおまかに次のようにしてつくります。
+
+1. <strong>切る</strong>：電線を、決められた長さに切って、先の被覆をむく。
+2. <strong>端子をつける</strong>：電線の先に金属の端子をつける。銅の電線では、端子の U 字形の部分（ワイヤバレル）で電線を包み、強く押しつぶしてつなぐ<strong>圧着</strong>が使われます<Cite n={3} />。
+3. <strong>束ねて組み立てる</strong>：端子をコネクタにさしこみ、電線を車体の形に合わせて束ね、テープやチューブで保護する。
+
+3 は、実物大の配線図を描いた板（<strong>図板</strong>、組立治具台）の上で行います。図板には電線をかけるための治具が並んでいて、作業者はその上に電線を通していきます<Cite n={6} />。
+
+</Depth>
+
+## なぜこの工程？
+
+<Depth level={1}>
+
+電線を 1 本ずつ車体に通していたら、組立の時間がかかるうえ、つなぎまちがいも起きます。あらかじめ車体の形に合わせて束ねた一本の部品にしておけば、[組み立て](../assembly-line/)ではコネクタをさしこんで固定するだけで済みます。
+
+一方で、部品が多いほど電線も増えます。ヤマハ発動機は小型二輪車の燃料噴射システムを開発したとき、インジェクタのキャップで燃料の通路と電気配線を一つの部品にしたり、転倒を検出する機能を ECU にとりこんだりして、部品の数を減らしました。それが部品のコストだけでなく、<strong>配線を減らす</strong>ことにも役立ったと報告しています<Cite n={8} />。ハーネスは、つなぐ部品の設計とセットで考えるものなのです。
+
+</Depth>
+
+## 原理：電線の太さはどう決める？
+
+<Depth level={2} title="電線にも抵抗がある">
+
+電線は電気を通しやすい金属でできていますが、抵抗はゼロではありません。長さ <Tex tex="L" />、断面積 <Tex tex="A" /> の電線の抵抗 <Tex tex="R" /> は、材料で決まる<strong>抵抗率</strong> <Tex tex="\rho" /> を使って
+
+<Tex block tex="R = \rho\,\frac{L}{A}" />
+
+と表せます。電流 <Tex tex="I" /> が流れると、電線の両端で <Tex tex="\Delta V = IR" /> だけ電圧が下がり（<strong>電圧降下</strong>）、<Tex tex="P = I^2R" /> の熱が出ます。長くて細い電線に大きな電流を流すほど、電圧が下がり、熱くなるわけです。
+
+銅の抵抗率の基準は、1913 年に IEC（国際電気標準会議）が採用した<strong>万国標準軟銅</strong>（IACS）で、20 ℃ で <Tex tex="\rho = 1/58\ \Omega\cdot\mathrm{mm^2/m}" /> です。これを導電率 100 % とします<Cite n={4} />。
+
+電線の太さは、導体の<strong>公称断面積</strong>（mm²）で表します。JIS C 3664 では、公称断面積はサイズを特定するための値で、それぞれのサイズは決められた最大の導体抵抗を満たさなければならない、とされています<Cite n={5} />。
+
+</Depth>
+
+<Depth level={2} title="銅か、アルミか">
+
+ハーネスを軽くするために、導体を銅からアルミにかえる開発も進んでいます。住友電工の標準アルミ電線は導電率 60 % IACS で、銅の電線より電気を通しにくいので、<strong>およそ 1 サイズ太く</strong>して置きかえます。それでも、アルミの比重は銅の 1/3 なので、大きく軽くできます。すべての銅電線をアルミにすると、ハーネスは約 25 % 以上軽くなると見こまれています<Cite n={3} />。
+
+ただし、アルミにはむずかしさもあります<Cite n={3} />。
+
+- 表面に、電気を通さない硬い<strong>酸化膜</strong>ができる。端子の内側の溝（セレーション）で酸化膜を破らないと、うまくつながらない。
+- 銅の端子とアルミの電線が触れたところに塩水などがつくと、電池ができてアルミが溶け出す（<strong>異種金属接触腐食</strong>）。
+
+</Depth>
+
+<WireDropSim client:visible />
+
+## 現場の目
+
+<Depth level={3} title="図板の上の、人の手">
+
+ハーネスは曲がりやすく、形が決まらない<strong>線状の物体</strong>です。そのため、車両の組立で行うハーネスの組み付けは今も人の手で行われていて、ロボットにまかせることは難しいとされています<Cite n={7} />。
+
+図板の上での組立も、人の作業です。治具の並べ方によって、配線どうしが近すぎて作業しにくくなったり、手の動く距離が長くなったりします。豊田工業大学の研究では、治具の配置と組み立てる順序を、遺伝的アルゴリズムや巡回セールスマン問題として最適化しています<Cite n={6} />。
+
+</Depth>
+
+<Depth level={3} title="振動と水に負けない">
+
+二輪車の電気の部品は、エンジンやフレームのすき間で、振動や水にさらされます。Honda は、小型二輪車ではバッテリから ECU への電源の経路にあるスイッチやコネクタの接点が、衝撃や振動で一瞬はなれて電流がとぎれることがあると説明しています。そのため、防水のコネクタや、振動で端子がこすれないようにする機構を開発しました<Cite n={9} />。
+
+ハーネスの品質は、電線そのものより、<strong>端子とコネクタ</strong>の接続で決まることが多いのです。
+
+</Depth>
+
+## 数字で見る
+
+<Figures
+  items={[
+    { value: '1/58', unit: 'Ω·mm²/m', label: '万国標準軟銅の抵抗率', note: '20 ℃、導電率 100 % の基準' },
+    { value: '60', unit: '% IACS', label: '標準アルミ電線の導電率', note: '銅の電線から約 1 サイズアップで置きかえ' },
+    { value: '1/3', label: 'アルミの比重（銅に対して）', note: '太くしても軽くできる' },
+    { value: '25', unit: '% 以上', label: 'すべてアルミにしたときの軽量化', note: '自動車用ハーネスの見こみ' },
+  ]}
+/>
+
+## 現場のリアル：よくある課題と対策
+
+<Depth level={3}>
+
+| 課題 | 起きること | 対策の例 |
+|---|---|---|
+| 細い電線に大きな電流 | 電圧が下がり、電線が熱くなる | 電流と長さから、必要な太さを選ぶ<Cite n={[4, 5]} /> |
+| アルミの酸化膜 | 端子とうまくつながらない | セレーションで酸化膜を破る、超音波溶接<Cite n={3} /> |
+| 銅とアルミの接触部の塩水 | アルミが溶け出す | 防食剤で露出した銅を保護する<Cite n={3} /> |
+| 振動 | コネクタの接点が一瞬はなれる | 振動を抑える機構、防水のコネクタ<Cite n={9} /> |
+| 治具の並べ方 | 作業しにくく、時間がかかる | 治具の配置と組立順序の最適化<Cite n={6} /> |
+
+</Depth>
+
+## 高校の勉強とのつながり
+
+<Depth level={1}>
+
+- <Tex tex="R = \rho L/A" /> は、抵抗が長さに<strong>比例</strong>し、断面積に<strong>反比例</strong>することを表しています。
+- 電圧降下はオームの法則 <Tex tex="V = IR" />、電線の発熱は<strong>ジュール熱</strong> <Tex tex="P = I^2R" /> です。電流が 2 倍になると、熱は 4 倍になります。
+- 異種金属接触腐食は、化学で習う<strong>電池</strong>と同じしくみです。イオン化傾向の大きいアルミが陽極になって溶け出します。
+
+</Depth>
+
+## ほかのページへ
+
+<Depth level={1}>
+
+ハーネスがつなぐ先の頭脳は[ECU・センサ](../electric-ecu/)へ。ハーネスを車体にとりつけるのは[組み立て](../assembly-line/)、電線の材料になる金属の話は[アルミ合金](../material-alloy/)へ。
+
+</Depth>
+
+## ミニクイズ
+
+<Quiz
+  client:visible
+  stampId="electric-harness"
+  items={[
+    {
+      q: '同じ材料で、電線の長さを 2 倍、断面積も 2 倍にすると、抵抗はどうなる？',
+      choices: ['2 倍', '変わらない', '1/2'],
+      answer: 1,
+      explain: 'R = ρL/A なので、L と A がどちらも 2 倍なら抵抗は変わりません。',
+    },
+    {
+      q: '銅の電線をアルミの電線に置きかえるとき、太さはどうする？',
+      choices: ['細くする', '同じにする', 'およそ 1 サイズ太くする'],
+      answer: 2,
+      explain: 'アルミは銅より電気を通しにくい（標準アルミ電線で 60 % IACS）ので、太くして置きかえます。比重が小さいので、それでも軽くできます。',
+    },
+    {
+      q: '車両の組立で、ハーネスの組み付けをロボットにまかせにくい理由は？',
+      choices: ['重すぎるから', '曲がりやすく形が決まらないから', '電気が流れているから'],
+      answer: 1,
+      explain: 'ハーネスは変形しやすい線状の物体で、ロボットが形をとらえて扱うことが難しいためです。',
+    },
+  ]}
+/>

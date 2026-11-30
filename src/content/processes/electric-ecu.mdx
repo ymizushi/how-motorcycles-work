@@ -1,0 +1,223 @@
+---
+title: ECU・センサ
+area: electric
+process: ecu
+lead: センサで空気の量やエンジンの状態をはかり、ECU（エンジン制御ユニット）が燃料を噴く量と点火の時期を計算する。手のひらほどの基板が、エンジンの燃え方を決めている。
+subjects:
+  - 物理基礎・物理：気体の状態方程式、電気回路
+  - 化学基礎：物質量と化学反応式（燃焼）
+  - 情報Ⅰ：センサと制御、プログラム（条件分岐）
+departments:
+  - 電気電子工学科（電子回路、制御工学）
+  - 機械工学科（内燃機関、熱力学）
+  - 情報工学科（組込みシステム）
+references:
+  - kind: company
+    title: 小型二輪車用 FI システム（技術紹介）
+    author: 中村友治・長谷川貴彦・鈴木雅巳・中村倫久・澤田雄一郎（ヤマハ発動機）
+    publisher: ヤマハ発動機技報, No.35
+    year: 2003
+    url: https://global.yamaha-motor.com/jp/design_technology/technical/publish/pdf/browse/35gs_02.pdf
+    note: FI システムは、センサで検出した空気量、エンジンの状態、環境条件、ライダーの意思をもとに最適な燃料噴射量を算出する。吸気管内の圧力の変化が大気圧やスロットル開度と連動する点に着目し、FJR1300 で 8 個だったセンサを 4 個に。消費電流は最大 5 A 強から 1.7 A に。台湾の YP125FI に搭載
+  - kind: company
+    title: 電子制御フューエルインジェクション（FI）
+    author: ヤマハ発動機（技術紹介）
+    url: https://global.yamaha-motor.com/jp/design_technology/technology/electronic/002/
+    note: 1982 年 XJ750D がヤマハの FI の第一歩。1993 年 GTS1000 で O2 フィードバック制御による三元触媒採用の FI を実用化。O2 センサは排出ガス中の残留酸素濃度から燃焼状態を判断する
+  - kind: company
+    title: 電子制御スロットル
+    author: ヤマハ発動機（技術紹介）
+    url: https://global.yamaha-motor.com/jp/design_technology/technology/electronic/003/
+    note: アクセル操作をセンサで検出し、ECU で演算してモーターでスロットルバルブを動かす。従来のワイヤー式はアクセル操作とほぼ 1:1 でバルブが開閉。二輪では 2006 年 YZF-R6 の YCC-T
+  - kind: company
+    title: 小型二輪車用空冷エンジンの電子制御燃料噴射の制御システム
+    author: 玉木健二・國府志朗・赤松俊二（本田技研工業）
+    publisher: Honda R&D Technical Review, Vol.16 No.1, pp.145-
+    year: 2004
+    url: https://doi.org/10.69239/hondatechnicalreview.2004_16_1_19
+    note: 125 cm³ クラス空冷単気筒（行程容積 124.8 cm³）。スロットルボデーと ECU を一体にしたモジュールに、スロットル開度・吸気負圧・吸気温度のセンサを内蔵、外部にオイル温度センサ。燃料供給圧力 250 kPa。バッテリが完全放電でもキックで始動できる電源制御（リレーで電気負荷を切り離す）
+  - kind: company
+    title: 小型二輪車用統合型フューエルインジェクションシステムの開発
+    author: 赤松俊二・上田稔・林徹・大内勝博（本田技研工業）
+    publisher: Honda R&D Technical Review, Vol.17 No.2, pp.1-7
+    year: 2005
+    url: https://global.honda/jp/technical-review/papers/10002946/
+    note: 論文の要旨。インジェクタ、燃料ポンプ、ECU の小型高効率化。インジェクタは排気量 50〜900 cm³ に対応、燃料ポンプの消費電流を 25 % 低減、ECU は回路を統合したカスタム IC と筐体の標準化で小型軽量化と低コスト化
+  - kind: company
+    title: 小型二輪車用低価格カードエッジ ECU の開発
+    author: Y. Takeda・K. Inose・M. Harada・K. Sugano（本田技研工業）
+    publisher: Honda R&D Technical Review, Vol.32 No.1, pp.14-22
+    year: 2020
+    url: https://doi.org/10.69239/hondatechnicalreview.2020_32_1_3
+    note: 半導体の製法のトランスファ成形とカードエッジコネクタを ECU に適用。従来の ECU（オスコネクタ込み 113 g）に対し、開発品は 50 g。生産性 5 倍以上、コネクタと合わせて 20 % のコスト低減、IPX7 相当の防水。2018 年モデルから単気筒の小型二輪車に量産適用
+  - kind: company
+    title: NOx 吸着反応型三元触媒システムの開発
+    author: 大野弘志・鷹嘴年克・高岡伸明・坂主政浩・杉浦賢司（本田技研工業）
+    publisher: HONDA R&D Technical Review, Vol.11 No.2, pp.45-
+    year: 1999
+    url: https://doi.org/10.69239/hondatechnicalreview.1999_11_2_7
+    note: 三元触媒は排気中の HC・CO・NOx を同時に浄化し、理論空燃比の排気ガスに対して高い浄化性能を発揮するが、空気過剰のリーンバーンでは三元触媒による浄化は期待できない
+  - kind: public
+    title: Air fuel ratio definition（講習資料）
+    author: FAA Safety Team（FAASTeam）
+    url: https://www.faasafety.gov/files/events/WP/WP25/2026/WP25143284/Air_fuel_ratio_definition_(1).pdf
+    note: 完全燃焼のための理想的な空燃比を理論空燃比という。ガソリンエンジンではおよそ 14.7:1（燃料 1 kg を燃やしきるのに空気 14.7 kg）。これより大きいとリーン（薄い）、小さいとリッチ（濃い）
+---
+
+import Depth from '../../components/Depth.astro';
+import Tex from '../../components/Tex.astro';
+import Cite from '../../components/Cite.astro';
+import Figures from '../../components/Figures.astro';
+import InjectionSim from '../../components/sim/InjectionSim.tsx';
+import Quiz from '../../components/Quiz.tsx';
+
+## 何をしている工程？
+
+<Depth level={1} title="センサ・ECU・アクチュエータ">
+
+いまのバイクのエンジンの多くは、<strong>電子制御燃料噴射</strong>（FI）で動いています。FI は、センサとアクチュエータ（インジェクタや点火コイルなど、実際に動くもの）と <strong>ECU</strong>（エンジン制御ユニット）からなる電子制御のシステムです<Cite n={1} />。
+
+1. <strong>はかる</strong>：センサで、吸い込む空気の量、エンジンの状態、まわりの環境、ライダーの意思（スロットルの開き方）を検出する。
+2. <strong>計算する</strong>：ECU が、ちょうどよい燃料の量を計算する。
+3. <strong>動かす</strong>：燃料ポンプで圧力をととのえた燃料を、インジェクタで正確に噴く。
+
+ヤマハ発動機の技報は、FI の動きをこのように説明しています<Cite n={1} />。
+
+</Depth>
+
+<Depth level={1} title="小型二輪車の FI に使うセンサ">
+
+Honda が 125 cm³ クラスの空冷単気筒エンジンのために開発した FI は、スロットルボデー（空気の通り道）と ECU を一体にしたモジュールに、次のセンサを入れています<Cite n={4} />。
+
+- <strong>スロットル開度センサ</strong>：スロットルがどれだけ開いているか
+- <strong>吸気圧センサ</strong>：吸気管の中の圧力
+- <strong>吸気温度センサ</strong>：吸い込む空気の温度
+- <strong>エンジンオイル温度センサ</strong>：エンジンの温まり具合（空冷なので、冷却水ではなくオイルの温度をはかる）
+
+ECU は、これらとクランクの回転の信号から、燃料の量、噴くタイミング、点火の時期を決めます<Cite n={4} />。
+
+</Depth>
+
+## なぜこの工程？
+
+<Depth level={1}>
+
+FI の目的は、空気と燃料の比率である<strong>空燃比</strong>を、正確に制御することです<Cite n={1} />。ガソリンを燃やしきるのにちょうどよい空燃比を<strong>理論空燃比</strong>といい、およそ 14.7（燃料 1 kg に空気 14.7 kg）です<Cite n={8} />。
+
+排気ガスをきれいにする<strong>三元触媒</strong>は、HC（炭化水素）・CO（一酸化炭素）・NOx（窒素酸化物）の 3 つを同時に浄化できますが、それは理論空燃比の排気ガスに対してです。空気が多すぎると、三元触媒による NOx の浄化は期待できません<Cite n={7} />。だから空燃比を理論空燃比のまわりに保つ必要があり、FI と三元触媒は組み合わせて使われます<Cite n={1} />。
+
+ヤマハ発動機は 1982 年の XJ750D を FI の第一歩とし、1993 年の GTS1000 で、排気ガス中の酸素の濃さをはかる <strong>O2 センサ</strong>で空燃比を補正する FI と三元触媒の組み合わせを実用化しました<Cite n={2} />。
+
+</Depth>
+
+## 原理：空気の量から、燃料の量を決める
+
+<Depth level={2} title="吸気の圧力と温度で、空気の量がわかる">
+
+1 回の吸気でシリンダに入る空気の質量 <Tex tex="m" /> は、気体の状態方程式を使って見積もれます。吸気管の圧力を <Tex tex="p" />、絶対温度を <Tex tex="T" />、シリンダの容積を <Tex tex="V" />、乾燥空気の気体定数を <Tex tex="R" />（約 287 J/(kg·K)）、どれだけ空気が入るかの割合（充てん効率）を <Tex tex="\eta" /> とすると、
+
+<Tex block tex="m = \eta\,\frac{pV}{RT}, \qquad m_{\text{燃料}} = \frac{m}{14.7}" />
+
+圧力が高いほど、温度が低いほど、空気は多く入ります。ECU は、この空気の量に合わせて燃料の量を決め、インジェクタを開く<strong>時間</strong>に直して噴きます。吸気の圧力と温度をはかるセンサがあるのは、このためです。
+
+ヤマハ発動機は、単気筒エンジンでは吸気管の中の圧力の変化が大気圧やスロットル開度と連動することに着目し、圧力の情報をいろいろな目的に使うことで、大型車で 8 個だったセンサを 4 個に減らしました<Cite n={1} />。
+
+</Depth>
+
+<InjectionSim client:visible />
+
+<Depth level={2} title="ライダーの手と、スロットル">
+
+ふつうのスロットルは、グリップとスロットルバルブがワイヤーでつながっていて、アクセルの操作とほぼ 1:1 でバルブが開きます。<strong>電子制御スロットル</strong>では、アクセルの操作をセンサで検出し、ECU が計算して、モーターでバルブを動かします<Cite n={3} />。ライダーの手の動きも、センサが読みとる信号の一つなのです。
+
+</Depth>
+
+## 現場の目
+
+<Depth level={3} title="小さなバイクほど、条件はきびしい">
+
+小型二輪車の FI には、四輪車にはなく、大型二輪車よりきびしい制約があります<Cite n={1} />。
+
+- <strong>コスト</strong>：車両が安いので、システムも安くしなければならない。センサを減らし、部品を一体にする<Cite n={1} />。
+- <strong>電力</strong>：エンジンが小さく、発電機も大きくできない。ヤマハ発動機は燃料系の消費電流を、最大 5 A 強から 1.7 A に下げた<Cite n={1} />。Honda も燃料ポンプの消費電流を 25 % 減らした<Cite n={5} />。
+- <strong>キックで始動</strong>：バッテリが上がっていても、キックでエンジンをかけられる必要がある。Honda は、ECU がバッテリの電圧を見て、低いときはリレーでほかの電気負荷を切り離し、キックで発電した電力を燃料噴射と点火に集める制御をつくった<Cite n={4} />。
+
+</Depth>
+
+<Depth level={3} title="ECU を「つくりやすく」する">
+
+ECU は電子部品をのせた基板を、水や振動から守るケースに入れた部品です。Honda は、半導体のパッケージをつくる<strong>トランスファ成形</strong>で基板ごと樹脂で固め、基板の端をそのままコネクタの端子にする<strong>カードエッジ</strong>の ECU を開発しました。射出成形は温度と圧力が高く、電子部品をいためてしまうので、低い温度と圧力で成形できるトランスファ成形を選んだといいます<Cite n={6} />。オスのコネクタとケースをなくして部品を減らし、生産性は 5 倍以上、コネクタと合わせて 20 % のコスト低減を達成しています<Cite n={6} />。防水は IPX7 相当で、2018 年モデルから単気筒の小型二輪車に使われています<Cite n={6} />。
+
+設計の工夫が、そのまま工場の生産性に効いてくる例です。
+
+</Depth>
+
+## 数字で見る
+
+<Figures
+  items={[
+    { value: '14.7', label: 'ガソリンの理論空燃比（およそ）', note: '燃料 1 kg に空気 14.7 kg' },
+    { value: '8 → 4', unit: '個', label: 'FI のセンサの数', note: 'ヤマハ発動機の大型車と小型車' },
+    { value: '5 A 強 → 1.7', unit: 'A', label: '燃料系の消費電流', note: 'ヤマハ発動機の小型二輪車用 FI' },
+    { value: '5', unit: '倍以上', label: 'カードエッジ ECU の生産性', note: 'Honda、従来の ECU と比べて' },
+  ]}
+/>
+
+## 現場のリアル：よくある課題と対策
+
+<Depth level={3}>
+
+| 課題 | 起きること | 対策の例 |
+|---|---|---|
+| センサが多い | コストが高く、配線も増える | 一つのセンサの情報を多目的に使う<Cite n={1} /> |
+| 発電量が小さい | 電気が足りない | 燃料ポンプやインジェクタの消費電流を下げる<Cite n={[1, 5]} /> |
+| バッテリ上がり | FI が起動せず、始動できない | リレーで電気負荷を切り離し、キックの電力を集める<Cite n={4} /> |
+| 空冷エンジンの温度 | 冷却水の温度で補正できない | オイルの温度をはかる場所を選ぶ<Cite n={4} /> |
+| 水と振動 | ECU やコネクタが故障する | 防水構造、振動を抑えるコネクタ<Cite n={6} /> |
+
+</Depth>
+
+## 高校の勉強とのつながり
+
+<Depth level={1}>
+
+- 空気の量の見積もりは、物理の<strong>気体の状態方程式</strong> <Tex tex="pV = nRT" /> そのものです。
+- 理論空燃比は、化学の<strong>化学反応式と物質量</strong>から計算できます。燃料の分子 1 個を燃やしきるのに必要な酸素の分子の数が決まっているからです。
+- 「バッテリの電圧が低ければ、リレーで負荷を切り離す」という ECU の動きは、プログラムの<strong>条件分岐</strong>です。
+
+</Depth>
+
+## ほかのページへ
+
+<Depth level={1}>
+
+ECU とセンサをつなぐ配線は[ワイヤーハーネス](../electric-harness/)へ。燃料を噴く相手のエンジンは[エンジン組立](../engine-assy/)へ。樹脂の成形のもう一つの代表的な方法は[射出成形](../exterior-mold/)で解説しています。
+
+</Depth>
+
+## ミニクイズ
+
+<Quiz
+  client:visible
+  stampId="electric-ecu"
+  items={[
+    {
+      q: 'ガソリンの理論空燃比は、およそいくつ？',
+      choices: ['1', '14.7', '100'],
+      answer: 1,
+      explain: '燃料 1 kg を燃やしきるのに、空気がおよそ 14.7 kg 必要です。',
+    },
+    {
+      q: '吸い込む空気の温度が下がると、同じ圧力で 1 回に入る空気の質量はどうなる？',
+      choices: ['増える', '減る', '変わらない'],
+      answer: 0,
+      explain: 'm = ηpV/(RT) なので、絶対温度 T が下がると空気の質量は増えます。そのぶん燃料も増やします。',
+    },
+    {
+      q: '三元触媒がよく働くのは、どんな空燃比の排気ガス？',
+      choices: ['空気がとても多い（リーン）', '理論空燃比のまわり', '燃料がとても多い（リッチ）'],
+      answer: 1,
+      explain: '三元触媒は理論空燃比の排気ガスに対して、HC・CO・NOx を同時に浄化できます。',
+    },
+  ]}
+/>
