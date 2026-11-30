@@ -68,15 +68,31 @@ const depths = [
 
   <section class="container-x py-10">
     <h2 class="text-2xl font-black">見学ルート</h2>
+    <p class="mt-2" style="color:var(--ink-soft)">エリア名から工場マップへ、工程名からそれぞれのページへ進めます。</p>
     <ol class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
       {
         areas.map((a) => (
-          <li class="card p-4">
-            <p class="mono text-xs" style="color:var(--ink-soft)">
-              {String(a.no).padStart(2, '0')} · {a.en}
-            </p>
-            <p class="font-black">{a.name}</p>
+          <li class="card route-card flex flex-col p-4">
+            <a href={url(`map/#area-${a.id}`)} class="route-area no-underline">
+              <p class="mono text-xs" style="color:var(--ink-soft)">
+                {String(a.no).padStart(2, '0')} · {a.en}
+              </p>
+              <p class="font-black">{a.name} <span aria-hidden="true">→</span></p>
+            </a>
             <p class="mt-1 text-xs leading-relaxed" style="color:var(--ink-soft)">{a.summary}</p>
+            <ul class="mt-2 space-y-0.5 text-xs">
+              {a.processes.map((p) =>
+                p.slug ? (
+                  <li>
+                    <a href={url(`process/${p.slug}/`)} style="color:var(--accent)" class="font-bold">
+                      {p.name}
+                    </a>
+                  </li>
+                ) : (
+                  <li style="color:var(--ink-soft)">{p.name}</li>
+                ),
+              )}
+            </ul>
           </li>
         ))
       }
@@ -97,3 +113,14 @@ const depths = [
     </a>
   </section>
 </Base>
+
+<style>
+  .route-area {
+    color: var(--ink);
+  }
+  .route-area:hover .font-black,
+  .route-area:focus-visible .font-black {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+</style>
