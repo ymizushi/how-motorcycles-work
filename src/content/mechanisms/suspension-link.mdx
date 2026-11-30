@@ -63,6 +63,7 @@ import Depth from '../../components/Depth.astro';
 import Tex from '../../components/Tex.astro';
 import Cite from '../../components/Cite.astro';
 import LinkageSim from '../../components/sim/LinkageSim.tsx';
+import LinkageView3D from '../../components/three/LinkageView3D.tsx';
 import Quiz from '../../components/Quiz.tsx';
 import Term from '../../components/Term.astro';
 
@@ -98,6 +99,18 @@ import Term from '../../components/Term.astro';
 下のシミュレーターで、タイロッドの長さを変えてみましょう。
 
 <LinkageSim client:visible />
+
+## 3D で見る：どの部品が動くのか
+
+<Depth level={1} title="横から見えない「左右の部品」まで見る">
+
+横から見た図では重なって見える部品も、立体で回してみると並び方がわかります。スイングアームの下にロッカー（青い三角の板）がぶら下がり、その一つの角からタイロッドがフレームへ、もう一つの角からショックが上へのびています。
+
+ローダウンリンクは、この**タイロッドを長いものに取りかえる**部品です。長くなると、ロッカーの向きが変わり、ライダーが乗ったときに後輪がフレームに近い位置でつり合うようになります。そのぶん、車体が下がります。後輪を上下させて、ロッカーの回り方とショックの縮み方を見てみましょう。
+
+</Depth>
+
+<LinkageView3D client:only="react" />
 
 ## ばねの硬さは「レバー比の2乗」で効く
 
