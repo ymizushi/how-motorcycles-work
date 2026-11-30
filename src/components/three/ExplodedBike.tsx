@@ -1,7 +1,7 @@
 import { ContactShadows, Environment, Lightformer, OrbitControls } from '@react-three/drei';
-import { Canvas, type ThreeEvent, useFrame } from '@react-three/fiber';
+import { Canvas, type ThreeEvent, useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type * as THREE from 'three';
+import * as THREE from 'three';
 import { areaById } from '../../data/areas';
 import { url } from '../../lib/url';
 import { PARTS, type PartDef } from './bikeParts';
@@ -57,6 +57,7 @@ function PartGroup({
   return (
     <group
       ref={ref}
+      name={`part:${def.id}`}
       onClick={(e: ThreeEvent<MouseEvent>) => {
         e.stopPropagation();
         onSelect(def.id);
@@ -70,6 +71,16 @@ function PartGroup({
       {model}
     </group>
   );
+}
+
+/** 開発中だけ、部品の干渉チェック用にシーンを window に出す（本番ビルドには入らない） */
+function DevExpose({ setExplode }: { setExplode: (v: number) => void }) {
+  const { scene, camera, gl } = useThree();
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    (window as unknown as { __bike: unknown }).__bike = { scene, camera, gl, THREE, setExplode };
+  }, [scene, camera, gl, setExplode]);
+  return null;
 }
 
 /** 写真スタジオ風のライティング（外部 HDR を読み込まず、その場で環境マップを生成） */
@@ -120,9 +131,10 @@ export default function ExplodedBike() {
             onPointerMissed={() => setHovered(null)}
           >
             <Studio />
+            <DevExpose setExplode={setExplode} />
             <ambientLight intensity={0.25} />
             <directionalLight position={[3, 5, 2]} intensity={1.2} />
-            <group position={[0.05, -0.68, 0]}>
+            <group position={[0.05, -0.68, 0]} name="bike-root">
               {PARTS.map((p) => (
                 <PartGroup
                   key={p.id}
