@@ -82,11 +82,13 @@ import Term from '../../components/Term.astro';
 たい焼きは、型に生地を流し込んで、はさんで焼きます。ダイカストも、2つに割れる<strong><Term id="steel">鋼</Term>の<Term id="die">金型</Term></strong>に、<strong>溶かしたアルミ（約 650〜700 °C）</strong>を流し込んで固めます。
 
 違うのは勢いです。アルミは金型に触れた瞬間から冷えて固まり始めるので、<Term id="piston">ピストン</Term>で<strong>一瞬（数十ミリ秒）</strong>のうちに押し込み、そのまま強い圧力をかけて固めます<Cite n={[1, 2]} />。
-金型を開いて取り出したら、また閉じて次の1個。エンジンの<Term id="crankcase">クランクケース</Term>のような大物でも、1分前後で1個ずつできあがります。
+金型を開いて取り出したら、また閉じて次の1個。このくり返しで、エンジンの<Term id="crankcase">クランクケース</Term>のような部品を量産します。
 
 </Depth>
 
 <Depth level={1} title="1サイクルの流れ">
+
+参考文献 1・2 の入門書にある一般的な流れです<Cite n={[1, 2]} />。
 
 1. <strong>型を閉じる</strong>：数百トンの力で金型を締めつける
 2. <strong>注湯</strong>：溶けたアルミを射出スリーブ（筒）に流し込む
@@ -129,7 +131,7 @@ import Term from '../../components/Term.astro';
 <Tex block tex="F = p \times A" />
 
 たとえば、クランクケースの片側（<Term id="runner">湯道</Term>・オーバーフロー込みで<Term id="projected-area">投影面積</Term> <Tex tex="A = 900\ \text{cm}^2 = 9.0\times10^{4}\ \text{mm}^2" />）に、
-<Tex tex="p = 60\ \text{MPa}" /> をかけると
+<Tex tex="p = 60\ \text{MPa}" /> をかけると（どちらも計算のための想定の値）
 
 <Tex block tex="F = 60\ \text{N/mm}^2 \times 9.0\times10^{4}\ \text{mm}^2 = 5.4\times10^{6}\ \text{N} \approx 550\ \text{t}" />
 
@@ -178,10 +180,10 @@ import Term from '../../components/Term.astro';
 
 <Figures
   items={[
-    { value: '650–700', unit: '°C', label: 'アルミ溶湯の温度', note: 'ADC12 などのダイカスト用合金の一般的な目安' },
-    { value: '数十', unit: 'MPa', label: '鋳造圧力', note: '増圧後。大気圧の数百倍' },
-    { value: '数十', unit: 'ms', label: '充填にかかる時間', note: '金型のすき間が満たされるまで' },
-    { value: '数百–千', unit: 't', label: 'マシンの型締力', note: '二輪エンジン部品の規模感。四輪の車体用には 6,000 t 超も' },
+    { value: '650–700', unit: '°C', label: 'アルミ溶湯の温度', note: '一般的な目安（参考文献 1・2）' },
+    { value: '数十', unit: 'ms', label: '充填にかかる時間', note: '一般的な目安（参考文献 1・2）' },
+    { value: '≈550', unit: 't', label: '金型を押し開く力', note: 'このページの計算例（900 cm²、60 MPa）' },
+    { value: '4', unit: '倍', label: '肉厚 2 倍のときの凝固時間', note: 'シボリノフの式' },
   ]}
 />
 
@@ -197,8 +199,7 @@ import Term from '../../components/Term.astro';
 | 焼付き | 製品の表面が荒れる、型に付着 | 金型温度の管理、離型剤、型の表面処理 |
 | バリ | 合わせ目からはみ出した薄い膜 | 型締力の確保、型の合わせ面の保守、増圧タイミング |
 
-巣は外から見えないので、<strong>X 線（CT）検査</strong>や、切断して断面を見る検査で確かめます。とくに、あとで機械加工する面に巣が出ると、オイル漏れにつながります。
-「どこに巣が出やすいか」は、いまは鋳造 <Term id="cae">CAE</Term>（流れと凝固のシミュレーション）で、金型をつくる前に予測するのがふつうです<Cite n={1} />。
+この表は、参考文献 1・2 の入門書にある欠陥と対策の説明をもとにまとめたものです<Cite n={[1, 2]} />。巣は外から見えないので、X 線で透かして見たり、切断して断面を見たりして確かめます。
 
 </Depth>
 
