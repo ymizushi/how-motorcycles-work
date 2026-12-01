@@ -303,6 +303,7 @@ export const tours: Tour[] = [
     fee: '大人 500 円、高校・大学生 300 円、小・中学生 200 円',
     status: '開館中',
     related: ['mechanism/mother-machine', 'process/engine-machining'],
+    report: 'mazak-museum',
     url: 'https://machine-tools-museum.mazak.com/',
   },
 ];
